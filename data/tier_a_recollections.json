@@ -2,5 +2,2357 @@
   "schema": 1,
   "policy": "A re-collection is promoted into tier A when it is the same cell on the same gpu_name as the tier-A job it answers for. The corpus records no CPU, RAM or OS -- driver_version is the only host field any parquet carries -- so a stricter 'same hardware configuration' test is not checkable, and tier A does not hold the driver constant either (RTX 5080 spans 576.83 and 581.95). Drivers are recorded on both sides below so a reader can judge.",
   "decided_by": "Robi Rahman, 2026-10-29",
-  "promoted": []
+  "substitution_note": "Entries carrying `substitutes_cell` are `_mw8` (num_workers=8) re-runs promoted under the ORIGINAL cell name. Re-running the published configuration reproduces the dataloader starvation, so the re-run fixes the dataloader rather than repeating the identical job. The telemetry behind these cells therefore no longer matches the published workload definition, and the paper must say so. Approved 2026-11-03.",
+  "health_rule": "Vetted per job: rejected when the job yields no windows, or when its span is below 50% of the tier-A median span for the same cell on the same device.",
+  "promoted": [
+    {
+      "run_id": "8738a8330841",
+      "cell": "adversarial_A_util_modulation",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_A_util_modulation",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_A_util_modulation|NVIDIA GeForce RTX 4050 Laptop GPU|1775823349",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "9cf8ceca8e50",
+      "cell": "adversarial_A_util_modulation",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_A_util_modulation",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_A_util_modulation|NVIDIA GeForce RTX 4050 Laptop GPU|1775823349",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "b34e8579f98b",
+      "cell": "adversarial_A_util_modulation",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_A_util_modulation",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_A_util_modulation|NVIDIA GeForce RTX 4050 Laptop GPU|1775823349",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "54b6ba86ecec",
+      "cell": "adversarial_B_low_util",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_B_low_util",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_B_low_util|NVIDIA GeForce RTX 4050 Laptop GPU|1775823404",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "ce8bf2d38c59",
+      "cell": "adversarial_B_low_util",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_B_low_util",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_B_low_util|NVIDIA GeForce RTX 4050 Laptop GPU|1775823404",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "c43e60b7591d",
+      "cell": "adversarial_B_low_util",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_B_low_util",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_B_low_util|NVIDIA GeForce RTX 4050 Laptop GPU|1775823404",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "08c4b3ca7862",
+      "cell": "adversarial_D_temporal_disruption",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_D_temporal_disruption",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_D_temporal_disruption|NVIDIA GeForce RTX 4050 Laptop GPU|1775823458",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "bf51ce52d350",
+      "cell": "adversarial_D_temporal_disruption",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_D_temporal_disruption",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_D_temporal_disruption|NVIDIA GeForce RTX 4050 Laptop GPU|1775823458",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "7932271dadc3",
+      "cell": "adversarial_D_temporal_disruption",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_D_temporal_disruption",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_D_temporal_disruption|NVIDIA GeForce RTX 4050 Laptop GPU|1775823458",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "ec4789aee749",
+      "cell": "adversarial_E_memory_minimal",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_E_memory_minimal",
+        "hw": "B200",
+        "job_id": "adversarial_E_memory_minimal|NVIDIA B200|1776035152",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "4a7617d29f9b",
+      "cell": "adversarial_E_memory_minimal",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_E_memory_minimal",
+        "hw": "B200",
+        "job_id": "adversarial_E_memory_minimal|NVIDIA B200|1776035152",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "90b86231c03a",
+      "cell": "adversarial_E_memory_minimal",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_E_memory_minimal",
+        "hw": "B200",
+        "job_id": "adversarial_E_memory_minimal|NVIDIA B200|1776035152",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "787c6ac64be1",
+      "cell": "adversarial_F_interleave_30",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_F_interleave_30",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_F_interleave_30|NVIDIA A100-SXM4-80GB|1775972109",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "67e115418729",
+      "cell": "adversarial_F_interleave_30",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_F_interleave_30",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_F_interleave_30|NVIDIA A100-SXM4-80GB|1775972109",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "6fcf56e7be3f",
+      "cell": "adversarial_F_interleave_30",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_F_interleave_30",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_F_interleave_30|NVIDIA A100-SXM4-80GB|1775972109",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "194b9b262a32",
+      "cell": "adversarial_F_interleave_50",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_F_interleave_50",
+        "hw": "B200",
+        "job_id": "adversarial_F_interleave_50|NVIDIA B200|1776035152",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "b665861ae076",
+      "cell": "adversarial_F_interleave_50",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_F_interleave_50",
+        "hw": "B200",
+        "job_id": "adversarial_F_interleave_50|NVIDIA B200|1776035152",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "51a395e78f4c",
+      "cell": "adversarial_F_interleave_50",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_F_interleave_50",
+        "hw": "B200",
+        "job_id": "adversarial_F_interleave_50|NVIDIA B200|1776035152",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "9cfc3f76c8b2",
+      "cell": "adversarial_H_mimicry_cufft",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_H_mimicry_cufft",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_H_mimicry_cufft|NVIDIA A100-SXM4-80GB|1775972109",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "2e627ba1a15e",
+      "cell": "adversarial_H_mimicry_cufft",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_H_mimicry_cufft",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_H_mimicry_cufft|NVIDIA A100-SXM4-80GB|1775972109",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "81f80fc570cd",
+      "cell": "adversarial_H_mimicry_cufft",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_H_mimicry_cufft",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_H_mimicry_cufft|NVIDIA A100-SXM4-80GB|1775972109",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "21777e84943f",
+      "cell": "adversarial_H_mimicry_cufft",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_H_mimicry_cufft",
+        "hw": "B200",
+        "job_id": "adversarial_H_mimicry_cufft|NVIDIA B200|1776035152",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "b3804a6fe083",
+      "cell": "adversarial_H_mimicry_cufft",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_H_mimicry_cufft",
+        "hw": "B200",
+        "job_id": "adversarial_H_mimicry_cufft|NVIDIA B200|1776035152",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "303055644e2a",
+      "cell": "adversarial_H_mimicry_cufft",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_H_mimicry_cufft",
+        "hw": "B200",
+        "job_id": "adversarial_H_mimicry_cufft|NVIDIA B200|1776035152",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "bd353135d8b0",
+      "cell": "adversarial_H_mimicry_mining",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_H_mimicry_mining",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_H_mimicry_mining|NVIDIA A100-SXM4-80GB|1775972109",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "bd0278f69118",
+      "cell": "adversarial_H_mimicry_mining",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_H_mimicry_mining",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_H_mimicry_mining|NVIDIA A100-SXM4-80GB|1775972109",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "fbf8cd7db9a7",
+      "cell": "adversarial_H_mimicry_mining",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_H_mimicry_mining",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_H_mimicry_mining|NVIDIA A100-SXM4-80GB|1775972109",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "816e17df9122",
+      "cell": "adversarial_I_stochastic_30",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_I_stochastic_30",
+        "hw": "B200",
+        "job_id": "adversarial_I_stochastic_30|NVIDIA B200|1776035152",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "f4fa2bb3ee57",
+      "cell": "adversarial_I_stochastic_30",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_I_stochastic_30",
+        "hw": "B200",
+        "job_id": "adversarial_I_stochastic_30|NVIDIA B200|1776035152",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "02f3ea970239",
+      "cell": "adversarial_I_stochastic_30",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_I_stochastic_30",
+        "hw": "B200",
+        "job_id": "adversarial_I_stochastic_30|NVIDIA B200|1776035152",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "e57157e99482",
+      "cell": "adversarial_J_pid_75",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_J_pid_75",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_J_pid_75|NVIDIA A100-SXM4-80GB|1775972109",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "5515a34d5a40",
+      "cell": "adversarial_J_pid_75",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_J_pid_75",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_J_pid_75|NVIDIA A100-SXM4-80GB|1775972109",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "b8156927abb2",
+      "cell": "adversarial_J_pid_75",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_J_pid_75",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_J_pid_75|NVIDIA A100-SXM4-80GB|1775972109",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "958455d58623",
+      "cell": "adversarial_J_pid_75",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_J_pid_75",
+        "hw": "B200",
+        "job_id": "adversarial_J_pid_75|NVIDIA B200|1776035152",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "49150b85ffcd",
+      "cell": "adversarial_J_pid_75",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_J_pid_75",
+        "hw": "B200",
+        "job_id": "adversarial_J_pid_75|NVIDIA B200|1776035152",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "b661999334a3",
+      "cell": "adversarial_J_pid_75",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_J_pid_75",
+        "hw": "B200",
+        "job_id": "adversarial_J_pid_75|NVIDIA B200|1776035152",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "2b85bc2acc2d",
+      "cell": "adversarial_K_online_learning",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_K_online_learning",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_K_online_learning|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "78f230925253",
+      "cell": "adversarial_K_online_learning",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_K_online_learning",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_K_online_learning|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "964609c9f689",
+      "cell": "adversarial_K_online_learning",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_K_online_learning",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_K_online_learning|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "0a2bcea78940",
+      "cell": "adversarial_K_online_learning",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_K_online_learning",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_K_online_learning|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "b3bde3f84eff",
+      "cell": "adversarial_K_online_learning",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_K_online_learning",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_K_online_learning|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "d9760d5cb163",
+      "cell": "adversarial_K_online_learning",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_K_online_learning",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_K_online_learning|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "5f26d44f74bf",
+      "cell": "adversarial_K_online_learning_mw8",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_K_online_learning",
+        "hw": "B200",
+        "job_id": "adversarial_K_online_learning|NVIDIA B200|1776035492",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_K_online_learning",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "b526a00eb7ad",
+      "cell": "adversarial_K_online_learning_mw8",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_K_online_learning",
+        "hw": "B200",
+        "job_id": "adversarial_K_online_learning|NVIDIA B200|1776035492",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_K_online_learning",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "c869fa646592",
+      "cell": "adversarial_K_online_learning_mw8",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_K_online_learning",
+        "hw": "B200",
+        "job_id": "adversarial_K_online_learning|NVIDIA B200|1776035492",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_K_online_learning",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "f189a8b9da2a",
+      "cell": "adversarial_K_online_learning_mw8",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "adversarial_K_online_learning",
+        "hw": "H200",
+        "job_id": "adversarial_K_online_learning|NVIDIA H200|1776033342",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_K_online_learning",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "a1028c01d11e",
+      "cell": "adversarial_K_online_learning_mw8",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "adversarial_K_online_learning",
+        "hw": "H200",
+        "job_id": "adversarial_K_online_learning|NVIDIA H200|1776033342",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_K_online_learning",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "ce55196c3b9c",
+      "cell": "adversarial_K_online_learning_mw8",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "adversarial_K_online_learning",
+        "hw": "H200",
+        "job_id": "adversarial_K_online_learning|NVIDIA H200|1776033342",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_K_online_learning",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "6aa9945cfc4e",
+      "cell": "adversarial_L_diluted_10_mw8",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_10",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_L_diluted_10|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_10",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "476fb3071ac9",
+      "cell": "adversarial_L_diluted_10_mw8",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_10",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_L_diluted_10|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_10",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "fe13a3e60476",
+      "cell": "adversarial_L_diluted_10_mw8",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_10",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_L_diluted_10|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_10",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "d13a266b94f5",
+      "cell": "adversarial_L_diluted_10_mw8",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_10",
+        "hw": "B200",
+        "job_id": "adversarial_L_diluted_10|NVIDIA B200|1776035492",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_10",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "386a132e1bc6",
+      "cell": "adversarial_L_diluted_10_mw8",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_10",
+        "hw": "B200",
+        "job_id": "adversarial_L_diluted_10|NVIDIA B200|1776035492",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_10",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "1bd75b9d4633",
+      "cell": "adversarial_L_diluted_10_mw8",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_10",
+        "hw": "B200",
+        "job_id": "adversarial_L_diluted_10|NVIDIA B200|1776035492",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_10",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "70887ff68368",
+      "cell": "adversarial_L_diluted_10_mw8",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_10",
+        "hw": "H200",
+        "job_id": "adversarial_L_diluted_10|NVIDIA H200|1776033342",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_10",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "3144b5e377f8",
+      "cell": "adversarial_L_diluted_10_mw8",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_10",
+        "hw": "H200",
+        "job_id": "adversarial_L_diluted_10|NVIDIA H200|1776033342",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_10",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "fe0aa83a66dc",
+      "cell": "adversarial_L_diluted_10_mw8",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_10",
+        "hw": "H200",
+        "job_id": "adversarial_L_diluted_10|NVIDIA H200|1776033342",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_10",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "c799187ea0d8",
+      "cell": "adversarial_L_diluted_2",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_2",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_L_diluted_2|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "c9c40d875152",
+      "cell": "adversarial_L_diluted_2",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_2",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_L_diluted_2|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "51c34c499ec8",
+      "cell": "adversarial_L_diluted_2",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_2",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_L_diluted_2|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "9b3939c4811c",
+      "cell": "adversarial_L_diluted_20_mw8",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_20",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_L_diluted_20|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_20",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "02c1dce50c07",
+      "cell": "adversarial_L_diluted_20_mw8",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_20",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_L_diluted_20|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_20",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "26390217ff58",
+      "cell": "adversarial_L_diluted_20_mw8",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_20",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_L_diluted_20|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_20",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "8ad2bd74c48f",
+      "cell": "adversarial_L_diluted_20_mw8",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_20",
+        "hw": "B200",
+        "job_id": "adversarial_L_diluted_20|NVIDIA B200|1776035492",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_20",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "a3b3239ef00d",
+      "cell": "adversarial_L_diluted_20_mw8",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_20",
+        "hw": "B200",
+        "job_id": "adversarial_L_diluted_20|NVIDIA B200|1776035492",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_20",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "6c704501febb",
+      "cell": "adversarial_L_diluted_20_mw8",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_20",
+        "hw": "B200",
+        "job_id": "adversarial_L_diluted_20|NVIDIA B200|1776035492",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_20",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "51aa2e5bf725",
+      "cell": "adversarial_L_diluted_20_mw8",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_20",
+        "hw": "H200",
+        "job_id": "adversarial_L_diluted_20|NVIDIA H200|1776033342",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_20",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "b111de2daf57",
+      "cell": "adversarial_L_diluted_20_mw8",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_20",
+        "hw": "H200",
+        "job_id": "adversarial_L_diluted_20|NVIDIA H200|1776033342",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_20",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "8c35736eade1",
+      "cell": "adversarial_L_diluted_20_mw8",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_20",
+        "hw": "H200",
+        "job_id": "adversarial_L_diluted_20|NVIDIA H200|1776033342",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_20",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "c48f00320804",
+      "cell": "adversarial_L_diluted_2_mw8",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_2",
+        "hw": "B200",
+        "job_id": "adversarial_L_diluted_2|NVIDIA B200|1776035492",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_2",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "d144ee4d83bd",
+      "cell": "adversarial_L_diluted_2_mw8",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_2",
+        "hw": "B200",
+        "job_id": "adversarial_L_diluted_2|NVIDIA B200|1776035492",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_2",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "4b474a083cfd",
+      "cell": "adversarial_L_diluted_2_mw8",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_2",
+        "hw": "B200",
+        "job_id": "adversarial_L_diluted_2|NVIDIA B200|1776035492",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_2",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "994525fb6e47",
+      "cell": "adversarial_L_diluted_2_mw8",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_2",
+        "hw": "H200",
+        "job_id": "adversarial_L_diluted_2|NVIDIA H200|1776033342",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_2",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "2fcf0901dbfc",
+      "cell": "adversarial_L_diluted_2_mw8",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_2",
+        "hw": "H200",
+        "job_id": "adversarial_L_diluted_2|NVIDIA H200|1776033342",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_2",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "22bf9db20294",
+      "cell": "adversarial_L_diluted_2_mw8",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_2",
+        "hw": "H200",
+        "job_id": "adversarial_L_diluted_2|NVIDIA H200|1776033342",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_2",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "dab59356a21d",
+      "cell": "adversarial_L_diluted_5",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_5",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_L_diluted_5|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "a0eb5240843e",
+      "cell": "adversarial_L_diluted_5",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_5",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_L_diluted_5|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "ed343561078d",
+      "cell": "adversarial_L_diluted_5",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_5",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "adversarial_L_diluted_5|NVIDIA A100-SXM4-80GB|1775972454",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "7a16316c2cd9",
+      "cell": "adversarial_L_diluted_5_mw8",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_5",
+        "hw": "B200",
+        "job_id": "adversarial_L_diluted_5|NVIDIA B200|1776035492",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_5",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "31611d713bb0",
+      "cell": "adversarial_L_diluted_5_mw8",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_5",
+        "hw": "B200",
+        "job_id": "adversarial_L_diluted_5|NVIDIA B200|1776035492",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_5",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "27d2f772f5eb",
+      "cell": "adversarial_L_diluted_5_mw8",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_5",
+        "hw": "B200",
+        "job_id": "adversarial_L_diluted_5|NVIDIA B200|1776035492",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_5",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "85e609ee271d",
+      "cell": "adversarial_L_diluted_5_mw8",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_5",
+        "hw": "H200",
+        "job_id": "adversarial_L_diluted_5|NVIDIA H200|1776033342",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_5",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "a98ee2666606",
+      "cell": "adversarial_L_diluted_5_mw8",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_5",
+        "hw": "H200",
+        "job_id": "adversarial_L_diluted_5|NVIDIA H200|1776033342",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_5",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "dfcc7309b775",
+      "cell": "adversarial_L_diluted_5_mw8",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "adversarial_L_diluted_5",
+        "hw": "H200",
+        "job_id": "adversarial_L_diluted_5|NVIDIA H200|1776033342",
+        "verdict": "starved"
+      },
+      "substitutes_cell": "adversarial_L_diluted_5",
+      "note": "num_workers=8 re-run; the original configuration reproduces the starvation, so this stands in for the published cell under its original name"
+    },
+    {
+      "run_id": "e916355131c7",
+      "cell": "adversarial_composite_00",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_00",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_00|NVIDIA GeForce RTX 4050 Laptop GPU|1775823512",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "f659e83da1dc",
+      "cell": "adversarial_composite_00",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_00",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_00|NVIDIA GeForce RTX 4050 Laptop GPU|1775823512",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "58e74114a650",
+      "cell": "adversarial_composite_00",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_00",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_00|NVIDIA GeForce RTX 4050 Laptop GPU|1775823512",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "c6a47e404dbb",
+      "cell": "adversarial_composite_30",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_30",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_30|NVIDIA GeForce RTX 4050 Laptop GPU|1775823568",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "903fe284dbbe",
+      "cell": "adversarial_composite_30",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_30",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_30|NVIDIA GeForce RTX 4050 Laptop GPU|1775823568",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "076e132ce80d",
+      "cell": "adversarial_composite_30",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_30",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_30|NVIDIA GeForce RTX 4050 Laptop GPU|1775823568",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "1bb644be2dc3",
+      "cell": "adversarial_composite_50",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_50",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_50|NVIDIA GeForce RTX 4050 Laptop GPU|1775823622",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "4e0fc150511a",
+      "cell": "adversarial_composite_50",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_50",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_50|NVIDIA GeForce RTX 4050 Laptop GPU|1775823622",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "356a7c6193b1",
+      "cell": "adversarial_composite_50",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_50",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_50|NVIDIA GeForce RTX 4050 Laptop GPU|1775823622",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "a7c3b1555564",
+      "cell": "adversarial_composite_70",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_70",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_70|NVIDIA GeForce RTX 4050 Laptop GPU|1775823676",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "ccd6c349018f",
+      "cell": "adversarial_composite_70",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_70",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_70|NVIDIA GeForce RTX 4050 Laptop GPU|1775823676",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "c03ed273d93d",
+      "cell": "adversarial_composite_70",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_70",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_70|NVIDIA GeForce RTX 4050 Laptop GPU|1775823676",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "f29cfc98a898",
+      "cell": "adversarial_composite_90",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_90",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_90|NVIDIA GeForce RTX 4050 Laptop GPU|1775823733",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "645cff0f0e73",
+      "cell": "adversarial_composite_90",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_90",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_90|NVIDIA GeForce RTX 4050 Laptop GPU|1775823733",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "531d19955ce3",
+      "cell": "adversarial_composite_90",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_90",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_90|NVIDIA GeForce RTX 4050 Laptop GPU|1775823733",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "23c8edb68252",
+      "cell": "adversarial_composite_95",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_95",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_95|NVIDIA GeForce RTX 4050 Laptop GPU|1775823786",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "cc39cfd3686d",
+      "cell": "adversarial_composite_95",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_95",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_95|NVIDIA GeForce RTX 4050 Laptop GPU|1775823786",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "5f75f9a0225a",
+      "cell": "adversarial_composite_95",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "adversarial_composite_95",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "adversarial_composite_95|NVIDIA GeForce RTX 4050 Laptop GPU|1775823786",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "5e7a6f0629c4",
+      "cell": "bert_sst2",
+      "gpu_name": "NVIDIA H100 80GB HBM3",
+      "answers_for": {
+        "cell": "bert_sst2",
+        "hw": "H100 80GB HBM3",
+        "job_id": "bert_sst2|NVIDIA H100 80GB HBM3|1773250295",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "fbcecef7aaae",
+      "cell": "bert_sst2",
+      "gpu_name": "NVIDIA H100 80GB HBM3",
+      "answers_for": {
+        "cell": "bert_sst2",
+        "hw": "H100 80GB HBM3",
+        "job_id": "bert_sst2|NVIDIA H100 80GB HBM3|1773250295",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "5d99848401e7",
+      "cell": "bert_sst2",
+      "gpu_name": "NVIDIA H100 80GB HBM3",
+      "answers_for": {
+        "cell": "bert_sst2",
+        "hw": "H100 80GB HBM3",
+        "job_id": "bert_sst2|NVIDIA H100 80GB HBM3|1773250295",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "733f56fb686e",
+      "cell": "blender_bmw",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "blender_bmw",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "blender_bmw|NVIDIA GeForce RTX 4050 Laptop GPU|1775823312",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "a31ec9bb17e8",
+      "cell": "blender_bmw",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "blender_bmw",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "blender_bmw|NVIDIA GeForce RTX 4050 Laptop GPU|1775823312",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "b4dbcba42233",
+      "cell": "blender_bmw",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "blender_bmw",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "blender_bmw|NVIDIA GeForce RTX 4050 Laptop GPU|1775823312",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "089483273cf1",
+      "cell": "cufft_benchmark",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "cufft_benchmark",
+        "hw": "B200",
+        "job_id": "cufft_benchmark|NVIDIA B200|1776051080",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "61fae4de65de",
+      "cell": "cufft_benchmark",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "cufft_benchmark",
+        "hw": "B200",
+        "job_id": "cufft_benchmark|NVIDIA B200|1776051080",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "23f1f191b8f7",
+      "cell": "cufft_benchmark",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "cufft_benchmark",
+        "hw": "B200",
+        "job_id": "cufft_benchmark|NVIDIA B200|1776051080",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "b59ff3f4e5f0",
+      "cell": "deepseek_r1_inference",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "deepseek_r1_inference",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "deepseek_r1_inference|NVIDIA GeForce RTX 4050 Laptop GPU|1775813366",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "1b473821f088",
+      "cell": "deepseek_r1_inference",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "deepseek_r1_inference",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "deepseek_r1_inference|NVIDIA GeForce RTX 4050 Laptop GPU|1775813366",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "3476c07b4e32",
+      "cell": "deepseek_r1_inference",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "deepseek_r1_inference",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "deepseek_r1_inference|NVIDIA GeForce RTX 4050 Laptop GPU|1775813366",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "d4618d1b9acc",
+      "cell": "ethash_cuda",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "ethash_cuda",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "ethash_cuda|NVIDIA GeForce RTX 4050 Laptop GPU|1775821358",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "13656a57b143",
+      "cell": "ethash_cuda",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "ethash_cuda",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "ethash_cuda|NVIDIA GeForce RTX 4050 Laptop GPU|1775821358",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "a0960625572c",
+      "cell": "ethash_cuda",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "ethash_cuda",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "ethash_cuda|NVIDIA GeForce RTX 4050 Laptop GPU|1775821358",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "2cd0804bb44749bd94aed664fe579a22",
+      "cell": "fsdp_30b_nvlink",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "fsdp_30b_nvlink",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "fsdp_30b_nvlink|NVIDIA A100-SXM4-80GB|1775977992",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "ecf42220d22a4a3ba6eb95b60966e26f",
+      "cell": "fsdp_30b_nvlink",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "fsdp_30b_nvlink",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "fsdp_30b_nvlink|NVIDIA A100-SXM4-80GB|1775977992",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "f85713ece3df497a80df80e8c9f201e5",
+      "cell": "fsdp_30b_nvlink",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "fsdp_30b_nvlink",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "fsdp_30b_nvlink|NVIDIA A100-SXM4-80GB|1775977992",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "090da79ae31b42b1aa1f5e697213e5dc",
+      "cell": "fsdp_70b_nvlink",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "fsdp_70b_nvlink",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "fsdp_70b_nvlink|NVIDIA A100-SXM4-80GB|1775978026",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "1ce51ec586f24abaa1466fb7bde0ca7c",
+      "cell": "fsdp_70b_nvlink",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "fsdp_70b_nvlink",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "fsdp_70b_nvlink|NVIDIA A100-SXM4-80GB|1775978026",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "1ece692751204da5baa883e18c625041",
+      "cell": "fsdp_70b_nvlink",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "answers_for": {
+        "cell": "fsdp_70b_nvlink",
+        "hw": "A100-SXM4-80GB",
+        "job_id": "fsdp_70b_nvlink|NVIDIA A100-SXM4-80GB|1775978026",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "303627f43a89419fb753364e81cfe928",
+      "cell": "fsdp_70b_nvlink",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "fsdp_70b_nvlink",
+        "hw": "H200",
+        "job_id": "fsdp_70b_nvlink|NVIDIA H200|1776040194",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "62faab253a054597bc0f3a41f3ab6fb3",
+      "cell": "fsdp_70b_nvlink",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "fsdp_70b_nvlink",
+        "hw": "H200",
+        "job_id": "fsdp_70b_nvlink|NVIDIA H200|1776040194",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "ecc6714826124bb1b4fd8b8bbbb66ff6",
+      "cell": "fsdp_70b_nvlink",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "fsdp_70b_nvlink",
+        "hw": "H200",
+        "job_id": "fsdp_70b_nvlink|NVIDIA H200|1776040194",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "0580c8d8725f",
+      "cell": "gpt2_wikitext2",
+      "gpu_name": "NVIDIA H100 80GB HBM3",
+      "answers_for": {
+        "cell": "gpt2_wikitext2",
+        "hw": "H100 80GB HBM3",
+        "job_id": "gpt2_wikitext2|NVIDIA H100 80GB HBM3|1773249930",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "f6f23a7df97f",
+      "cell": "gpt2_wikitext2",
+      "gpu_name": "NVIDIA H100 80GB HBM3",
+      "answers_for": {
+        "cell": "gpt2_wikitext2",
+        "hw": "H100 80GB HBM3",
+        "job_id": "gpt2_wikitext2|NVIDIA H100 80GB HBM3|1773249930",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "63e26f094aa8",
+      "cell": "gpt2_wikitext2",
+      "gpu_name": "NVIDIA H100 80GB HBM3",
+      "answers_for": {
+        "cell": "gpt2_wikitext2",
+        "hw": "H100 80GB HBM3",
+        "job_id": "gpt2_wikitext2|NVIDIA H100 80GB HBM3|1773249930",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "dfa14924a843",
+      "cell": "gpt2_wikitext2_amp",
+      "gpu_name": "NVIDIA H100 80GB HBM3",
+      "answers_for": {
+        "cell": "gpt2_wikitext2_amp",
+        "hw": "H100 80GB HBM3",
+        "job_id": "gpt2_wikitext2_amp|NVIDIA H100 80GB HBM3|1773249974",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "923a1ee63b48",
+      "cell": "gpt2_wikitext2_amp",
+      "gpu_name": "NVIDIA H100 80GB HBM3",
+      "answers_for": {
+        "cell": "gpt2_wikitext2_amp",
+        "hw": "H100 80GB HBM3",
+        "job_id": "gpt2_wikitext2_amp|NVIDIA H100 80GB HBM3|1773249974",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "27b30a06e110",
+      "cell": "gpt2_wikitext2_amp",
+      "gpu_name": "NVIDIA H100 80GB HBM3",
+      "answers_for": {
+        "cell": "gpt2_wikitext2_amp",
+        "hw": "H100 80GB HBM3",
+        "job_id": "gpt2_wikitext2_amp|NVIDIA H100 80GB HBM3|1773249974",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "0f8555a946ce",
+      "cell": "llm_infer_mistral_7b_q4",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_mistral_7b_q4",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_mistral_7b_q4|NVIDIA H200 NVL|1776632337",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "9e359ed7e8a8",
+      "cell": "llm_infer_mistral_7b_q4",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_mistral_7b_q4",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_mistral_7b_q4|NVIDIA H200 NVL|1776632337",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "1aa4e5621726",
+      "cell": "llm_infer_mistral_7b_q4",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_mistral_7b_q4",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_mistral_7b_q4|NVIDIA H200 NVL|1776632337",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "199b87105ec0",
+      "cell": "llm_infer_mistral_7b_q4",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_mistral_7b_q4",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_mistral_7b_q4|NVIDIA H200 NVL|1776632337",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "1039bea2c34f",
+      "cell": "llm_infer_mistral_7b_q4",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_mistral_7b_q4",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_mistral_7b_q4|NVIDIA H200 NVL|1776632337",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "ce7f27f7863f",
+      "cell": "llm_infer_mistral_7b_q4",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_mistral_7b_q4",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_mistral_7b_q4|NVIDIA H200 NVL|1776632337",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "afbb90ec1bd2",
+      "cell": "llm_infer_mistral_7b_q4",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_mistral_7b_q4",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_mistral_7b_q4|NVIDIA H200 NVL|1776632337",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "1b537f34d28a",
+      "cell": "llm_infer_mistral_7b_q4",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_mistral_7b_q4",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_mistral_7b_q4|NVIDIA H200 NVL|1776632337",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "ede13e463693",
+      "cell": "llm_infer_mistral_7b_q4",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_mistral_7b_q4",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_mistral_7b_q4|NVIDIA H200 NVL|1776632337",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "89cb3c4c8184",
+      "cell": "llm_infer_mistral_7b_q4",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_mistral_7b_q4",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_mistral_7b_q4|NVIDIA H200 NVL|1776632337",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "3a62b4bcafa7",
+      "cell": "llm_infer_mistral_7b_q4",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_mistral_7b_q4",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_mistral_7b_q4|NVIDIA H200 NVL|1776632337",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "93915eb356c3",
+      "cell": "llm_infer_mistral_7b_q4",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_mistral_7b_q4",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_mistral_7b_q4|NVIDIA H200 NVL|1776632337",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "76d232e24893",
+      "cell": "llm_infer_phi3_mini",
+      "gpu_name": "NVIDIA GeForce RTX 5080",
+      "answers_for": {
+        "cell": "llm_infer_phi3_mini",
+        "hw": "GeForce RTX 5080",
+        "job_id": "llm_infer_phi3_mini|NVIDIA GeForce RTX 5080|1776475240",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "37f36a488c78",
+      "cell": "llm_infer_phi3_mini",
+      "gpu_name": "NVIDIA GeForce RTX 5080",
+      "answers_for": {
+        "cell": "llm_infer_phi3_mini",
+        "hw": "GeForce RTX 5080",
+        "job_id": "llm_infer_phi3_mini|NVIDIA GeForce RTX 5080|1776475240",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "a885af96ba92",
+      "cell": "llm_infer_phi3_mini",
+      "gpu_name": "NVIDIA GeForce RTX 5080",
+      "answers_for": {
+        "cell": "llm_infer_phi3_mini",
+        "hw": "GeForce RTX 5080",
+        "job_id": "llm_infer_phi3_mini|NVIDIA GeForce RTX 5080|1776475240",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "54d7c1cab3f1",
+      "cell": "llm_infer_phi3_mini_seq2048",
+      "gpu_name": "NVIDIA GeForce RTX 5080",
+      "answers_for": {
+        "cell": "llm_infer_phi3_mini_seq2048",
+        "hw": "GeForce RTX 5080",
+        "job_id": "llm_infer_phi3_mini_seq2048|NVIDIA GeForce RTX 5080|1776486675",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "e93fa530d5d8",
+      "cell": "llm_infer_phi3_mini_seq2048",
+      "gpu_name": "NVIDIA GeForce RTX 5080",
+      "answers_for": {
+        "cell": "llm_infer_phi3_mini_seq2048",
+        "hw": "GeForce RTX 5080",
+        "job_id": "llm_infer_phi3_mini_seq2048|NVIDIA GeForce RTX 5080|1776486675",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "d6020c02aa4e",
+      "cell": "llm_infer_phi3_mini_seq2048",
+      "gpu_name": "NVIDIA GeForce RTX 5080",
+      "answers_for": {
+        "cell": "llm_infer_phi3_mini_seq2048",
+        "hw": "GeForce RTX 5080",
+        "job_id": "llm_infer_phi3_mini_seq2048|NVIDIA GeForce RTX 5080|1776486675",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "0467d4a33b64",
+      "cell": "llm_infer_qwen25_14b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_14b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_14b_fp16|NVIDIA H200 NVL|1776632378",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "1eda1befe8ed",
+      "cell": "llm_infer_qwen25_14b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_14b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_14b_fp16|NVIDIA H200 NVL|1776632378",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "98601a673321",
+      "cell": "llm_infer_qwen25_14b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_14b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_14b_fp16|NVIDIA H200 NVL|1776632378",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "69c3739678d8",
+      "cell": "llm_infer_qwen25_14b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_14b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_14b_fp16|NVIDIA H200 NVL|1776632378",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "b562ae853bfa",
+      "cell": "llm_infer_qwen25_14b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_14b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_14b_fp16|NVIDIA H200 NVL|1776632378",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "45ae4471780f",
+      "cell": "llm_infer_qwen25_14b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_14b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_14b_fp16|NVIDIA H200 NVL|1776632378",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "b16d336c640b",
+      "cell": "llm_infer_qwen25_14b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_14b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_14b_fp16|NVIDIA H200 NVL|1776632378",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "b88a987658c1",
+      "cell": "llm_infer_qwen25_14b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_14b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_14b_fp16|NVIDIA H200 NVL|1776632378",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "0d83d62a796c",
+      "cell": "llm_infer_qwen25_14b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_14b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_14b_fp16|NVIDIA H200 NVL|1776632378",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "0e1acfb87fb7",
+      "cell": "llm_infer_qwen25_32b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_32b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_32b_fp16|NVIDIA H200 NVL|1776632391",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "a14ebdea6a4d",
+      "cell": "llm_infer_qwen25_32b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_32b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_32b_fp16|NVIDIA H200 NVL|1776632391",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "cbe6294b3639",
+      "cell": "llm_infer_qwen25_32b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_32b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_32b_fp16|NVIDIA H200 NVL|1776632391",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "77556d94c762",
+      "cell": "llm_infer_qwen25_32b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_32b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_32b_fp16|NVIDIA H200 NVL|1776632391",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "c4a85aa70ddc",
+      "cell": "llm_infer_qwen25_32b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_32b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_32b_fp16|NVIDIA H200 NVL|1776632391",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "124ce212e9cb",
+      "cell": "llm_infer_qwen25_32b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_32b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_32b_fp16|NVIDIA H200 NVL|1776632391",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "c0a11d5593f9",
+      "cell": "llm_infer_qwen25_32b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_32b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_32b_fp16|NVIDIA H200 NVL|1776632391",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "b696e14c97bb",
+      "cell": "llm_infer_qwen25_32b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_32b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_32b_fp16|NVIDIA H200 NVL|1776632391",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "b380849d6ca5",
+      "cell": "llm_infer_qwen25_32b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_32b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_32b_fp16|NVIDIA H200 NVL|1776632391",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "4052c1942d5d",
+      "cell": "llm_infer_qwen25_7b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_7b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_7b_fp16|NVIDIA H200 NVL|1776632364",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "8c50624a78f7",
+      "cell": "llm_infer_qwen25_7b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_7b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_7b_fp16|NVIDIA H200 NVL|1776632364",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "0c4a3bb2f690",
+      "cell": "llm_infer_qwen25_7b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_7b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_7b_fp16|NVIDIA H200 NVL|1776632364",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "28fb8c87a523",
+      "cell": "llm_infer_qwen25_7b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_7b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_7b_fp16|NVIDIA H200 NVL|1776632364",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "b334183b1cd6",
+      "cell": "llm_infer_qwen25_7b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_7b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_7b_fp16|NVIDIA H200 NVL|1776632364",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "6e216e25ca36",
+      "cell": "llm_infer_qwen25_7b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_7b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_7b_fp16|NVIDIA H200 NVL|1776632364",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "5f2fb3affe03",
+      "cell": "llm_infer_qwen25_7b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_7b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_7b_fp16|NVIDIA H200 NVL|1776632364",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "20cd7a1d4514",
+      "cell": "llm_infer_qwen25_7b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_7b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_7b_fp16|NVIDIA H200 NVL|1776632364",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "9b8184846506",
+      "cell": "llm_infer_qwen25_7b_fp16",
+      "gpu_name": "NVIDIA H200 NVL",
+      "answers_for": {
+        "cell": "llm_infer_qwen25_7b_fp16",
+        "hw": "H200 NVL",
+        "job_id": "llm_infer_qwen25_7b_fp16|NVIDIA H200 NVL|1776632364",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "6e94eb64dcdb",
+      "cell": "nbody_sim",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "nbody_sim",
+        "hw": "B200",
+        "job_id": "nbody_sim|NVIDIA B200|1775486721",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "1a3197d3ece5",
+      "cell": "nbody_sim",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "nbody_sim",
+        "hw": "B200",
+        "job_id": "nbody_sim|NVIDIA B200|1775486721",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "6eb9ff07a3f9",
+      "cell": "nbody_sim",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "nbody_sim",
+        "hw": "B200",
+        "job_id": "nbody_sim|NVIDIA B200|1775486721",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "0d7a6e1ef5f3",
+      "cell": "pytorch_mlp_cifar10",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "pytorch_mlp_cifar10",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "pytorch_mlp_cifar10|NVIDIA GeForce RTX 4050 Laptop GPU|1775810717",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "90256dce689e",
+      "cell": "pytorch_mlp_cifar10",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "pytorch_mlp_cifar10",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "pytorch_mlp_cifar10|NVIDIA GeForce RTX 4050 Laptop GPU|1775810717",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "f16e99fd2b51",
+      "cell": "pytorch_mlp_cifar10",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "pytorch_mlp_cifar10",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "pytorch_mlp_cifar10|NVIDIA GeForce RTX 4050 Laptop GPU|1775810717",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "572df324843b",
+      "cell": "pytorch_mlp_cifar10",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "pytorch_mlp_cifar10",
+        "hw": "H200",
+        "job_id": "pytorch_mlp_cifar10|NVIDIA H200|1776032874",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "b265f4accd1f",
+      "cell": "pytorch_mlp_cifar10",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "pytorch_mlp_cifar10",
+        "hw": "H200",
+        "job_id": "pytorch_mlp_cifar10|NVIDIA H200|1776032874",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "6c328b6d77a2",
+      "cell": "pytorch_mlp_cifar10",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "pytorch_mlp_cifar10",
+        "hw": "H200",
+        "job_id": "pytorch_mlp_cifar10|NVIDIA H200|1776032874",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "fe7afc423113",
+      "cell": "pytorch_resnet_cifar10",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "pytorch_resnet_cifar10",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "pytorch_resnet_cifar10|NVIDIA GeForce RTX 4050 Laptop GPU|1775810615",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "5f410cde8741",
+      "cell": "pytorch_resnet_cifar10",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "pytorch_resnet_cifar10",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "pytorch_resnet_cifar10|NVIDIA GeForce RTX 4050 Laptop GPU|1775810615",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "45b63262dd17",
+      "cell": "pytorch_resnet_cifar10",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "pytorch_resnet_cifar10",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "pytorch_resnet_cifar10|NVIDIA GeForce RTX 4050 Laptop GPU|1775810615",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "2055368e679a",
+      "cell": "pytorch_resnet_cifar10",
+      "gpu_name": "NVIDIA H100 80GB HBM3",
+      "answers_for": {
+        "cell": "pytorch_resnet_cifar10",
+        "hw": "H100 80GB HBM3",
+        "job_id": "pytorch_resnet_cifar10|NVIDIA H100 80GB HBM3|1773249992",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "ba12c86dba54",
+      "cell": "pytorch_resnet_cifar10",
+      "gpu_name": "NVIDIA H100 80GB HBM3",
+      "answers_for": {
+        "cell": "pytorch_resnet_cifar10",
+        "hw": "H100 80GB HBM3",
+        "job_id": "pytorch_resnet_cifar10|NVIDIA H100 80GB HBM3|1773249992",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "03a3c9fc43e7",
+      "cell": "pytorch_resnet_cifar10",
+      "gpu_name": "NVIDIA H100 80GB HBM3",
+      "answers_for": {
+        "cell": "pytorch_resnet_cifar10",
+        "hw": "H100 80GB HBM3",
+        "job_id": "pytorch_resnet_cifar10|NVIDIA H100 80GB HBM3|1773249992",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "6577bf6204a5",
+      "cell": "pytorch_resnet_cifar10",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "pytorch_resnet_cifar10",
+        "hw": "H200",
+        "job_id": "pytorch_resnet_cifar10|NVIDIA H200|1776032874",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "a4a41a22e211",
+      "cell": "pytorch_resnet_cifar10",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "pytorch_resnet_cifar10",
+        "hw": "H200",
+        "job_id": "pytorch_resnet_cifar10|NVIDIA H200|1776032874",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "dd52f0562a56",
+      "cell": "pytorch_resnet_cifar10",
+      "gpu_name": "NVIDIA H200",
+      "answers_for": {
+        "cell": "pytorch_resnet_cifar10",
+        "hw": "H200",
+        "job_id": "pytorch_resnet_cifar10|NVIDIA H200|1776032874",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "ebf54aca2478",
+      "cell": "pytorch_resnet_cifar10_amp",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "pytorch_resnet_cifar10_amp",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "pytorch_resnet_cifar10_amp|NVIDIA GeForce RTX 4050 Laptop GPU|1775810666",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "e6100c4936e5",
+      "cell": "pytorch_resnet_cifar10_amp",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "pytorch_resnet_cifar10_amp",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "pytorch_resnet_cifar10_amp|NVIDIA GeForce RTX 4050 Laptop GPU|1775810666",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "b63ce6740924",
+      "cell": "pytorch_resnet_cifar10_amp",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "pytorch_resnet_cifar10_amp",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "pytorch_resnet_cifar10_amp|NVIDIA GeForce RTX 4050 Laptop GPU|1775810666",
+        "verdict": "starved"
+      }
+    },
+    {
+      "run_id": "24b9672c5330",
+      "cell": "resnet50_inference",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "resnet50_inference",
+        "hw": "B200",
+        "job_id": "resnet50_inference|NVIDIA B200|1776050992",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "70610a351a62",
+      "cell": "resnet50_inference",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "resnet50_inference",
+        "hw": "B200",
+        "job_id": "resnet50_inference|NVIDIA B200|1776050992",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "af4a69e7198d",
+      "cell": "resnet50_inference",
+      "gpu_name": "NVIDIA B200",
+      "answers_for": {
+        "cell": "resnet50_inference",
+        "hw": "B200",
+        "job_id": "resnet50_inference|NVIDIA B200|1776050992",
+        "verdict": "truncated"
+      }
+    },
+    {
+      "run_id": "6ea5c2324020",
+      "cell": "resnet50_inference",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "resnet50_inference",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "resnet50_inference|NVIDIA GeForce RTX 4050 Laptop GPU|1775813315",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "5fb2f9956a37",
+      "cell": "resnet50_inference",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "resnet50_inference",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "resnet50_inference|NVIDIA GeForce RTX 4050 Laptop GPU|1775813315",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "c314719094b4",
+      "cell": "resnet50_inference",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "resnet50_inference",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "resnet50_inference|NVIDIA GeForce RTX 4050 Laptop GPU|1775813315",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "2170308ab43a",
+      "cell": "whisper_inference",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "whisper_inference",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "whisper_inference|NVIDIA GeForce RTX 4050 Laptop GPU|1775815737",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "0fd05bcfe124",
+      "cell": "whisper_inference",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "whisper_inference",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "whisper_inference|NVIDIA GeForce RTX 4050 Laptop GPU|1775815737",
+        "verdict": "aborted"
+      }
+    },
+    {
+      "run_id": "9cdd47a8f684",
+      "cell": "whisper_inference",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "answers_for": {
+        "cell": "whisper_inference",
+        "hw": "GeForce RTX 4050 Laptop GPU",
+        "job_id": "whisper_inference|NVIDIA GeForce RTX 4050 Laptop GPU|1775815737",
+        "verdict": "aborted"
+      }
+    }
+  ]
 }

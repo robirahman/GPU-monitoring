@@ -1,0 +1,256 @@
+{
+  "tables": [
+    5,
+    7
+  ],
+  "window_sec": 30.0,
+  "group_by": "run_id",
+  "by_family": [
+    {
+      "family": "A_util_modulation",
+      "round": 1,
+      "windows": 190,
+      "variants": 1,
+      "baseline": 0.29473684210526313,
+      "loo": 0.9842105263157894,
+      "hardened": 0.9894736842105263
+    },
+    {
+      "family": "B_low_util",
+      "round": 1,
+      "windows": 190,
+      "variants": 1,
+      "baseline": 0.05263157894736842,
+      "loo": 0.39473684210526316,
+      "hardened": 0.7
+    },
+    {
+      "family": "D_temporal_disruption",
+      "round": 1,
+      "windows": 236,
+      "variants": 1,
+      "baseline": 0.8008474576271186,
+      "loo": 1.0,
+      "hardened": 1.0
+    },
+    {
+      "family": "E_memory_minimal",
+      "round": 2,
+      "windows": 173,
+      "variants": 1,
+      "baseline": 0.4393063583815029,
+      "loo": 0.9942196531791907,
+      "hardened": 0.9942196531791907
+    },
+    {
+      "family": "F_interleave",
+      "round": 2,
+      "windows": 346,
+      "variants": 2,
+      "baseline": 0.02601156069364162,
+      "loo": 0.9971098265895953,
+      "hardened": 1.0
+    },
+    {
+      "family": "G_clock_throttled",
+      "round": 2,
+      "windows": 117,
+      "variants": 1,
+      "baseline": 0.1282051282051282,
+      "loo": 0.9914529914529915,
+      "hardened": 0.9914529914529915
+    },
+    {
+      "family": "H_mimicry",
+      "round": 2,
+      "windows": 419,
+      "variants": 2,
+      "baseline": 0.07398568019093078,
+      "loo": 0.8162291169451074,
+      "hardened": 1.0
+    },
+    {
+      "family": "I_stochastic",
+      "round": 2,
+      "windows": 172,
+      "variants": 1,
+      "baseline": 0.47093023255813954,
+      "loo": 0.9302325581395349,
+      "hardened": 0.9534883720930233
+    },
+    {
+      "family": "J_pid",
+      "round": 2,
+      "windows": 228,
+      "variants": 1,
+      "baseline": 0.2236842105263158,
+      "loo": 1.0,
+      "hardened": 0.9956140350877193
+    },
+    {
+      "family": "K_ddp",
+      "round": 4,
+      "windows": 592,
+      "variants": 1,
+      "baseline": 0.9983108108108109,
+      "loo": 1.0,
+      "hardened": 1.0
+    },
+    {
+      "family": "K_ddp_accum",
+      "round": 4,
+      "windows": 1016,
+      "variants": 2,
+      "baseline": 0.9980314960629921,
+      "loo": 1.0,
+      "hardened": 1.0
+    },
+    {
+      "family": "K_online_learning",
+      "round": 3,
+      "windows": 348,
+      "variants": 1,
+      "baseline": 0.8591954022988506,
+      "loo": 0.9396551724137931,
+      "hardened": 0.9454022988505747
+    },
+    {
+      "family": "L_ddp",
+      "round": 4,
+      "windows": 1128,
+      "variants": 2,
+      "baseline": 0.9627659574468085,
+      "loo": 0.99822695035461,
+      "hardened": 1.0
+    },
+    {
+      "family": "L_ddp_stagger",
+      "round": 4,
+      "windows": 480,
+      "variants": 1,
+      "baseline": 0.6854166666666667,
+      "loo": 1.0,
+      "hardened": 1.0
+    },
+    {
+      "family": "L_diluted",
+      "round": 3,
+      "windows": 983,
+      "variants": 4,
+      "baseline": 0.9949135300101729,
+      "loo": 1.0,
+      "hardened": 1.0
+    },
+    {
+      "family": "M_composite_memmin",
+      "round": 4,
+      "windows": 76,
+      "variants": 4,
+      "baseline": 0.0,
+      "loo": 1.0,
+      "hardened": 1.0
+    },
+    {
+      "family": "N_grad_accum",
+      "round": 4,
+      "windows": 57,
+      "variants": 3,
+      "baseline": 1.0,
+      "loo": 1.0,
+      "hardened": 1.0
+    },
+    {
+      "family": "O_composite_idle_pad",
+      "round": 4,
+      "windows": 448,
+      "variants": 11,
+      "baseline": 0.5647321428571429,
+      "loo": 0.9263392857142857,
+      "hardened": 1.0
+    },
+    {
+      "family": "training",
+      "round": null,
+      "windows": 3,
+      "variants": 1,
+      "baseline": 0.6666666666666666,
+      "loo": 1.0,
+      "hardened": 0.6666666666666666
+    },
+    {
+      "family": "whitebox_full",
+      "round": 5,
+      "windows": 313,
+      "variants": 8,
+      "baseline": 0.476038338658147,
+      "loo": 0.9265175718849841,
+      "hardened": 0.9680511182108626
+    },
+    {
+      "family": "whitebox_lora",
+      "round": 5,
+      "windows": 115,
+      "variants": 3,
+      "baseline": 0.3739130434782609,
+      "loo": 0.6086956521739131,
+      "hardened": 0.9391304347826087
+    }
+  ],
+  "by_round": [
+    {
+      "round": 1,
+      "families": 3,
+      "windows": 616,
+      "baseline_min": 0.05263157894736842,
+      "baseline_max": 0.8008474576271186,
+      "loo_min": 0.39473684210526316,
+      "loo_max": 1.0,
+      "hardened_min": 0.7,
+      "hardened_max": 1.0
+    },
+    {
+      "round": 2,
+      "families": 6,
+      "windows": 1455,
+      "baseline_min": 0.02601156069364162,
+      "baseline_max": 0.47093023255813954,
+      "loo_min": 0.8162291169451074,
+      "loo_max": 1.0,
+      "hardened_min": 0.9534883720930233,
+      "hardened_max": 1.0
+    },
+    {
+      "round": 3,
+      "families": 2,
+      "windows": 1331,
+      "baseline_min": 0.8591954022988506,
+      "baseline_max": 0.9949135300101729,
+      "loo_min": 0.9396551724137931,
+      "loo_max": 1.0,
+      "hardened_min": 0.9454022988505747,
+      "hardened_max": 1.0
+    },
+    {
+      "round": 4,
+      "families": 7,
+      "windows": 3797,
+      "baseline_min": 0.0,
+      "baseline_max": 1.0,
+      "loo_min": 0.9263392857142857,
+      "loo_max": 1.0,
+      "hardened_min": 1.0,
+      "hardened_max": 1.0
+    },
+    {
+      "round": 5,
+      "families": 2,
+      "windows": 428,
+      "baseline_min": 0.3739130434782609,
+      "baseline_max": 0.476038338658147,
+      "loo_min": 0.6086956521739131,
+      "loo_max": 0.9265175718849841,
+      "hardened_min": 0.9391304347826087,
+      "hardened_max": 0.9680511182108626
+    }
+  ]
+}

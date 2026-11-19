@@ -112,3 +112,88 @@ def apply_quality_exclusions(frame, root=ROOT):
     # Resetting the index must not allocate another full telemetry-frame copy.
     kept.reset_index(drop=True, inplace=True)
     return kept
+
+
+# ── The paper's corpus ────────────────────────────────────────────────────────
+#
+# arXiv:2606.19262 Table 1 lists nine GPU models over four architecture
+# generations, and merges H200 and H200 NVL into a single class. Reproducing a
+# published number means scoring THAT corpus, not whatever the frozen tier
+# happens to hold: tier A also contains AMD RX 9070 XT, AMD Instinct MI300X VF
+# and an `unknown` device -- 406 streams, 21% of the tier -- none of which the
+# paper used. Defined here so every evaluation path shares one definition
+# rather than each re-deriving it.
+PAPER_NINE_GPUS = {
+    "GeForce RTX 4050 Laptop GPU": "RTX 4050 Laptop",
+    "GeForce RTX 5080": "RTX 5080",
+    "GeForce RTX 5090": "RTX 5090",
+    "A100-SXM4-40GB": "A100 SXM4 40GB",
+    "A100-SXM4-80GB": "A100 SXM4 80GB",
+    "H100 80GB HBM3": "H100 80GB",
+    "H100 NVL": "H100 NVL",
+    "H200": "H200 / H200 NVL",
+    "H200 NVL": "H200 / H200 NVL",
+    "B200": "B200",
+}
+
+_VENDOR_PREFIX = re.compile(r"^(?:NVIDIA|AMD|Google)\s+", re.I)
+
+
+def paper_gpu_class(gpu_name):
+    """Table 1 class for a device string, or None when outside the paper's nine."""
+    return PAPER_NINE_GPUS.get(_VENDOR_PREFIX.sub("", str(gpu_name)).strip())
+
+
+def recollection_substitutions(root=ROOT):
+    """``{_mw8 cell: the cell it stands in for}`` from the approved promotions."""
+    f = Path(root) / "data/tier_a_recollections.json"
+    if not f.is_file():
+        return {}
+    return {e["cell"]: e["substitutes_cell"]
+            for e in json.loads(f.read_text()).get("promoted", [])
+            if e.get("substitutes_cell")}
+
+
+def apply_recollection_substitutions(frame, root=ROOT):
+    """Rename approved ``_mw8`` re-runs to the cell they stand in for.
+
+    The published configuration of these cells starves its dataloader, so
+    re-running it reproduces the starvation; the re-run raises num_workers
+    instead. Promoting it under the ORIGINAL name substitutes for the broken
+    run rather than adding a workload -- which is what makes the corrected
+    corpus 162 workloads rather than 167, matching the paper's prose.
+
+    The objective is unchanged (every substituted pair routes to ml_training),
+    but the telemetry behind these cells no longer matches the published
+    workload definition, and the paper has to say so.
+    """
+    subs = recollection_substitutions(root)
+    if not subs or "workload_label" not in frame.columns:
+        return frame
+    lab = frame["workload_label"].astype(str)
+    out = lab.copy()
+    for mw8, orig in subs.items():
+        hit = lab.eq(mw8) | lab.str.startswith(mw8 + "_")
+        if hit.any():
+            out = out.where(~hit, lab.str.replace(mw8, orig, regex=False))
+    frame = frame.copy()
+    frame["workload_label"] = out
+    return frame
+
+
+def restrict_to_paper_corpus(frame, root=ROOT, substitute=True):
+    """Restrict to the nine published GPU models and fold in the substitutions.
+
+    Adds a ``paper_gpu`` column naming the Table 1 class, so H200 and H200 NVL
+    report as one row the way the paper presents them. The column is
+    non-numeric and therefore never reaches ``get_feature_cols``.
+    """
+    if "gpu_name" not in frame.columns:
+        raise KeyError("restrict_to_paper_corpus needs a gpu_name column")
+    cls = frame["gpu_name"].map(paper_gpu_class)
+    kept = frame.loc[cls.notna()].copy()
+    kept["paper_gpu"] = cls.loc[cls.notna()].to_numpy()
+    if substitute:
+        kept = apply_recollection_substitutions(kept, root)
+    kept.reset_index(drop=True, inplace=True)
+    return kept

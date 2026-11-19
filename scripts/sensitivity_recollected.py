@@ -32,27 +32,39 @@ from classifier.threeway_improved import load_all_data, sliding_windows  # noqa:
 from scripts.regen_headline import STRIDE, WINDOW, evaluate  # noqa: E402
 
 DATA = PROJECT_ROOT / "data"
+MANIFEST = PROJECT_ROOT / "docs/camera_ready_manifest_20261022/streams.parquet"
+RECOLLECT = PROJECT_ROOT / "docs/camera_ready_results_20261022/recollection_list.csv"
 
 
-def files(*globs):
-    out = []
-    for g in globs:
-        out += [str(p) for p in sorted(DATA.glob(g))]
-    return sorted(set(out))
+def recollected_files():
+    """Post-freeze streams of the (cell, device) pairs tier A failed to collect.
+
+    Derived rather than globbed: the previous hand-written patterns looked in
+    data/ root only and carried a fixed stamp, so they missed the A100
+    re-collections under data/gcp/<stamp>/ and everything collected after the
+    patterns were written.
+    """
+    man = pd.read_parquet(MANIFEST)
+    broken = pd.read_csv(RECOLLECT)
+    # a starved cell is re-collected under its worker-fed name
+    want = set()
+    for cell, hw in zip(broken.cell, broken.hw):
+        want.add((cell, hw))
+        want.add((cell + "_mw8", hw))
+    # C_followup only. B_rebuttal is the July rebuttal era, a different body of
+    # work that happens to share some cell names; folding it in here would
+    # label it a re-collection of something it never re-collected.
+    later = man[man.tier.eq("C_followup")]
+    hit = later[[(b, h) in want for b, h in zip(later.base, later.hw)]]
+    return sorted({str(PROJECT_ROOT / f) for f in hit.file})
 
 
-# Re-collections, by the stamp in the collector's filename.
-B200_H200 = files("adversarial_*_NVIDIA_B200_*_2026102[89]_*.parquet",
-                  "adversarial_*_NVIDIA_H200_*_2026102[89]_*.parquet")
-A100 = files("adversarial_*_NVIDIA_A100_SXM4_80GB_*_2026102[36]_*.parquet")
-RTX4050 = files("adversarial_*_NVIDIA_GeForce_RTX_4050_Laptop_GPU_*_20261027_*.parquet")
+RECOLLECTED = recollected_files()
 
-# The B200/H200-only configuration was dropped: the question it answered --
-# does one device group matter on its own -- is less useful than the full
-# counterfactual, and it cost an hour of corpus loading to produce.
+
 CONFIGS = [
     ("tier A as collected", None),
-    ("+ every re-collection", B200_H200 + A100 + RTX4050),
+    ("+ every re-collection", RECOLLECTED),
 ]
 
 
@@ -79,8 +91,7 @@ def run(tag, extra):
 
 
 def main() -> int:
-    print(f"re-collected parquets -- B200/H200 {len(B200_H200)}, "
-          f"A100 {len(A100)}, RTX 4050 {len(RTX4050)}")
+    print(f"re-collected streams folded in: {len(RECOLLECTED)}")
     rows = []
     for tag, extra in CONFIGS:
         rows += run(tag, extra)
