@@ -211,11 +211,16 @@ def allocate(device, local_rank, alloc_gb, match_mb, chunk_mb=256):
         for _ in range(3):
             short = match_mb - core_used_mb(local_rank)
             room = MAX_ALLOC_MB - len(bufs) * chunk_mb
-            n = int(min(short, room) // chunk_mb)
-            if n <= 0:
+            want = min(short, room)
+            if want < 8:                   # within 8 MB: matched
                 break
-            for _ in range(n):
-                bufs.append(torch.ones(chunk_mb * 2**18, dtype=torch.float32, device=device))
+            # whole chunks, then the exact remainder: with only 256 MB chunks a 1275 MB
+            # target stopped at ~1061 MB (17% short) -- not a like-for-like control
+            sizes = [chunk_mb] * int(want // chunk_mb)
+            if want % chunk_mb >= 8:
+                sizes.append(int(want % chunk_mb))
+            for mb in sizes:
+                bufs.append(torch.ones(mb * 2**18, dtype=torch.float32, device=device))
             bufs[-1][:1].cpu()
             time.sleep(1.0)                # let the driver's counters catch up
     else:
