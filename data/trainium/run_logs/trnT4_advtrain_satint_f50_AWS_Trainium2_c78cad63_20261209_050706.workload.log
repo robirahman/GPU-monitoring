@@ -1,0 +1,36 @@
+W1209 05:07:10.242000 88512 torch/distributed/run.py:982] 
+W1209 05:07:10.242000 88512 torch/distributed/run.py:982] *****************************************
+W1209 05:07:10.242000 88512 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1209 05:07:10.242000 88512 torch/distributed/run.py:982] *****************************************
+[rank0]:/opt/venv/lib/python3.13/site-packages/torch_neuronx/nki_kernel.py:85: UserWarning: NKI_ENABLE_TRACE_CACHE=1: the NKI kernel compile cache is persisted across processes. The caching process may not capture all kernel environment dependencies or non-argument values and can yield stale cache hits; see the torch-neuronx environment variables documentation for details. Set NKI_ENABLE_TRACE_CACHE=0 to disable.
+[rank0]:  _warn_trace_cache_once()
+[rank0]:/opt/venv/lib/python3.13/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+[rank0]:  return func(*args, **kwargs)
+[rank0]:[mni] PHASE setup_start 1796792841.288
+[rank0]:[mni] cell=advtrain F=0.5 duty=1.0 filler=mixed seed=1672014848 world=4
+[rank0]:[mni] filler resident=584MB/rank core_used=805MB
+[rank0]:[mni] model params=217.1M resident core_used=1189MB
+[rank0]:[mni] PHASE compile_train_start 1796792845.400
+[rank0]:[mni] PHASE compile_train_end 1796792851.574
+[rank0]:[mni] PHASE measure_start 1796792851.575
+[rank0]:[mni] step budget 1707 (0.351s/slot)
+[rank0]:[mni] step 100/1707 {'train': 49, 'filler': 51, 'comm': 0} loss=10.5341 elapsed=35s
+[rank0]:[mni] step 200/1707 {'train': 96, 'filler': 104, 'comm': 0} loss=10.4830 elapsed=71s
+[rank0]:[mni] step 300/1707 {'train': 142, 'filler': 158, 'comm': 0} loss=10.4434 elapsed=108s
+[rank0]:[mni] step 400/1707 {'train': 188, 'filler': 212, 'comm': 0} loss=10.4252 elapsed=144s
+[rank0]:[mni] step 500/1707 {'train': 246, 'filler': 254, 'comm': 0} loss=10.4199 elapsed=177s
+[rank0]:[mni] step 600/1707 {'train': 294, 'filler': 306, 'comm': 0} loss=10.4265 elapsed=213s
+[rank0]:[mni] step 700/1707 {'train': 340, 'filler': 360, 'comm': 0} loss=10.4150 elapsed=249s
+[rank0]:[mni] step 800/1707 {'train': 386, 'filler': 414, 'comm': 0} loss=10.4027 elapsed=285s
+[rank0]:[mni] re-agreed budget 1676 at step 853 (0.358s/slot)
+[rank0]:[mni] step 900/1676 {'train': 433, 'filler': 467, 'comm': 0} loss=10.4112 elapsed=321s
+[rank0]:[mni] step 1000/1676 {'train': 487, 'filler': 513, 'comm': 0} loss=10.4079 elapsed=355s
+[rank0]:[mni] step 1100/1676 {'train': 538, 'filler': 562, 'comm': 0} loss=10.4097 elapsed=390s
+[rank0]:[mni] step 1200/1676 {'train': 592, 'filler': 608, 'comm': 0} loss=10.4057 elapsed=424s
+[rank0]:[mni] step 1300/1676 {'train': 639, 'filler': 661, 'comm': 0} loss=10.4091 elapsed=460s
+[rank0]:[mni] step 1400/1676 {'train': 688, 'filler': 712, 'comm': 0} loss=10.3959 elapsed=495s
+[rank0]:[mni] step 1500/1676 {'train': 749, 'filler': 751, 'comm': 0} loss=10.3981 elapsed=527s
+[rank0]:[mni] step 1600/1676 {'train': 796, 'filler': 804, 'comm': 0} loss=10.3998 elapsed=563s
+[rank0]:[mni] PHASE measure_end 1796793442.003
+[rank0]:[mni] done 1676 slots in 590s {'train': 832, 'filler': 844, 'comm': 0} filler_iters=36800
+[rank0]:EVASION_TAX_DATA: strategy=MN-I train_frac=0.5 train_steps=832 filler_steps=844 elapsed_s=590.4 train_tokens=13631488
