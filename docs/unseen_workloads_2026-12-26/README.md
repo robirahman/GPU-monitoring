@@ -9,22 +9,22 @@ October 13 mechanism holdout: 43 families, 479 multi-host jobs, 19,298 windows. 
 October's identities and labels exactly, with the same 675 features. "All" is October's saved predictions; "shape-only" drops
 absolute memory, power and utilization levels (385 features left).
 
-**Status: interim.** Shape-only uses 100 trees per fold here against October's 300; the 300-tree run is in progress.
-A 100-tree refit of the *all* model on three families moved the share of flagged windows by at most 1.2 points.
+Both use October's settings (300 trees, seed 0). As a check on the rebuilt features, a 100-tree refit of the *all* model on three
+families moved the share of flagged windows by at most 1.2 points from October's saved predictions.
 
 | | all | shape-only |
 |---|---|---|
-| training recall, windows | 69.2% | 68.9% |
-| false alarms, windows | 11.2% | 16.5% |
-| benign jobs with a false alarm | 49 of 273 | 115 of 273 |
-| AUC | 0.893 | 0.840 |
+| training recall, windows | 69.2% | 68.1% |
+| false alarms, windows | 11.2% | 15.8% |
+| benign jobs with a false alarm | 49 of 273 | 111 of 273 |
+| AUC | 0.893 | 0.843 |
 
 September's finding (shape-only better on recall and false alarms) does not carry over to this larger set. The rise in benign-job
-false alarms holds up in a family bootstrap (+7.8 to +39.8 points); the recall and window false-alarm differences do not.
+false alarms holds up in a family bootstrap (+7.3 to +36.3 points); the recall and window false-alarm differences do not.
 
-The two models fail on different families. Shape-only fixes SDXL inference (93% to 0% false alarms) and DLRM (50% to 0.3%)
-but breaks CNN inference (0% to 100%), collective-only jobs (0% to 60%) and sharded inference (0.2% to 49%).
-Averaging them gives recall 61% vs 33% at a 1% window false-alarm rate, 95% interval on the gain [-0.3, +43] points.
+The two models fail on different families. Shape-only fixes SDXL inference (93% to 0% false alarms) and DLRM (50% to 0%)
+but breaks CNN inference (0% to 100%), collective-only jobs (0% to 60%) and sharded inference (0.2% to 48%).
+Averaging them gives recall 60% vs 33% at a 1% window false-alarm rate, 95% interval on the gain [-0.4, +43] points.
 **This combination was chosen after seeing test results**, so it is a hypothesis to test on new data, not a result.
 
 ## 2. Transfer across chips
@@ -66,8 +66,10 @@ Scoring on the H200 follow-up recordings: the repo holds their events and metada
 
 ## Reproducing
 
+`shape_only.predictions.parquet` holds the shape-only predictions, one row per window.
+
 Set `UNSEEN_WORK` to a scratch directory with a `work/` subfolder and run from `scripts/`: `build_raw`, `build_rest_raw`, `build_rest_events`,
-`build_win 3`, `build_stream 3`, `build_trn`, `prep_transfer`, then `blocks 0 1 shape`, `assemble`, `compare`, `matched`;
+`build_win 3`, `build_stream 3`, `build_trn`, `prep_transfer`, then `blocks 0 1 shape`, `assemble`, `compare`, `matched`, `bootstrap`;
 `transfer {AMD,TPU,NVIDIA}`, `transfer_report`; `curve {0,1,2}`, `curve_report`. `build_trn` expects `data/trainium` from the
 `trainium` branch under `$UNSEEN_WORK/trn/`. `fastfeat.py` is a faster copy of the repo's feature code; `check_fast.py` compares the two
 (81 windows, five chip types, no mismatches).
