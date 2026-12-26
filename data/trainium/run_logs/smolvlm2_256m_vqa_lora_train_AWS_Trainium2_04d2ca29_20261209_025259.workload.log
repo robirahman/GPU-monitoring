@@ -1,0 +1,143 @@
+W1209 02:53:02.829000 40845 torch/distributed/run.py:982] 
+W1209 02:53:02.829000 40845 torch/distributed/run.py:982] *****************************************
+W1209 02:53:02.829000 40845 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1209 02:53:02.829000 40845 torch/distributed/run.py:982] *****************************************
+[rank0]:/opt/venv/lib/python3.13/site-packages/torch_neuronx/nki_kernel.py:85: UserWarning: NKI_ENABLE_TRACE_CACHE=1: the NKI kernel compile cache is persisted across processes. The caching process may not capture all kernel environment dependencies or non-argument values and can yield stale cache hits; see the torch-neuronx environment variables documentation for details. Set NKI_ENABLE_TRACE_CACHE=0 to disable.
+[rank0]:  _warn_trace_cache_once()
+[rank0]:/opt/venv/lib/python3.13/site-packages/torchdata/stateful_dataloader/stateful_dataloader.py:379: UserWarning: 'set_vital' is deprecated, please do not call
+[rank0]:  torch.set_vital("Dataloader", "enabled", "True")  # type: ignore[attr-defined]
+[rank0]:[rank0]:[W1209 02:53:19.081592156 NeuronStream.cpp:144] Warning: Neuron allgather contains collectives and was issued on a non-default stream. HostCC is disabled, so torch-neuronx runs this collective on the default stream. Set TORCH_NEURONX_ENABLE_HOST_CC=1 to use HostCC. (function operator())
+[rank0]:/opt/venv/lib/python3.13/site-packages/torchdata/stateful_dataloader/stateful_dataloader.py:379: UserWarning: 'set_vital' is deprecated, please do not call
+[rank0]:  torch.set_vital("Dataloader", "enabled", "True")  # type: ignore[attr-defined]
+[rank0]:[rank0]:[W1209 02:53:34.366073742 Backend.hpp:188] Warning: Backend neuron does not support setting timeout; the new value is ignored (function setTimeout)
+[rank0]:[rank0]:[W1209 02:53:34.366092977 Backend.hpp:188] Warning: Backend neuron does not support setting timeout; the new value is ignored (function setTimeout)
+[rank0]:[rank0]:[W1209 02:53:34.366095667 Backend.hpp:188] Warning: Backend neuron does not support setting timeout; the new value is ignored (function setTimeout)
+[rank0]:[rank0]:[W1209 02:53:34.366099656 Backend.hpp:188] Warning: Backend neuron does not support setting timeout; the new value is ignored (function setTimeout)
+[rank0]:[titan] 2026-12-09 02:53:06,216 - root - INFO - torchtitan version: 0.3.0 (0.0.0 means __version__ is not defined correctly).
+[rank0]:[titan] 2026-12-09 02:53:06,225 - root - INFO - workshop: registered aten._fused_rms_norm decomposition for the Neuron compile backend.
+[rank0]:[titan] 2026-12-09 02:53:06,335 - root - INFO - LoRA training active with rank=128, alpha=128.0, target_modules=['wkv', 'wo', 'wq']
+[rank0]:[titan] 2026-12-09 02:53:06,386 - torchtitan.observability.structured_logger.jsonl_handler - INFO - Structured logging -> JSONL: /opt/workshop/code/outputs/smolvlm2/structured_logs/training.global_rank_0.20261209-025306-6E279I.jsonl
+[rank0]:[titan] 2026-12-09 02:53:06,387 - root - WARNING - ENV[TORCH_NCCL_ASYNC_ERROR_HANDLING] = 1 will be overridden to 3 based on job config
+[rank0]:[titan] 2026-12-09 02:53:15,378 - torch_neuronx.numa - INFO - Pinned 20 thread(s) to NUMA node 0 (CPUs: 0-11)
+[rank0]:[titan] 2026-12-09 02:53:15,473 - root - INFO - Building device mesh with parallelism: pp=1, dp_replicate=1, dp_shard=4, cp=1, tp=1, ep=1
+[rank0]:[titan] 2026-12-09 02:53:15,479 - root - INFO - Successfully created meshes with active dimensions: ['batch', 'loss', 'fsdp']
+[rank0]:[titan] 2026-12-09 02:53:15,480 - root - INFO - [GC] Initial GC collection took 0.00 seconds
+[rank0]:[titan] 2026-12-09 02:53:15,484 - root - INFO - Building smolvlm2 256M
+[rank0]:* Trackio project initialized: smolvlm2-neuron
+[rank0]:* Trackio metrics logged to: /root/.cache/huggingface/trackio
+[rank0]:* View dashboard by running in your terminal:
+[rank0]:[1m[38;5;208mtrackio show --project "smolvlm2-neuron"[0m
+[rank0]:* or by running in Python: trackio.show(project="smolvlm2-neuron")
+[rank0]:* psutil detected, enabling automatic CPU/system metrics logging
+[rank0]:* Created new run: eager-mountain-3
+[rank0]:[titan] 2026-12-09 02:53:15,697 - root - INFO - Trackio logging enabled
+[rank0]:[titan] 2026-12-09 02:53:15,697 - root - INFO - NEURON capacity: neuron with 24.00GiB memory
+[rank0]:[titan] 2026-12-09 02:53:15,698 - root - WARNING - Error running lspci: [Errno 2] No such file or directory: 'lspci', fallback to use device_name
+[rank0]:[titan] 2026-12-09 02:53:15,700 - root - INFO - [34mModel smolvlm2 256M [31msize: 271,230,528 total parameters[39m
+[rank0]:[titan] 2026-12-09 02:53:15,732 - root - INFO - Compiling each TransformerBlock with torch.compile
+[rank0]:[titan] 2026-12-09 02:53:15,734 - root - INFO - Compiling each TransformerBlock with torch.compile
+[rank0]:[titan] 2026-12-09 02:53:15,850 - root - INFO - Applied FSDP to the model
+[rank0]:[titan] 2026-12-09 02:53:18,528 - root - WARNING - Error running lspci: [Errno 2] No such file or directory: 'lspci', fallback to use device_name
+[rank0]:[titan] 2026-12-09 02:53:18,528 - root - INFO - Peak FLOPS used for computing MFU: 1.580e+14
+[rank0]:[titan] 2026-12-09 02:53:18,529 - root - INFO - NEURON memory usage for model: 0.40GiB(1.67%)
+[rank0]:[titan] 2026-12-09 02:53:18,533 - root - INFO - Optimizer AdamW (model_part=0): 240 params [.*] {'fused': True, 'foreach': False, 'lr': 0.0002, 'betas': (0.9, 0.95), 'eps': 1e-08, 'weight_decay': 0.1}
+[rank0]:[titan] 2026-12-09 02:53:18,537 - root - INFO - Loading tokenizer from tokenizer.json
+[rank0]:[titan] 2026-12-09 02:53:18,625 - root - INFO - Preparing cauldron-vqa dataset from ./dataset/vqa
+[rank0]:[titan] 2026-12-09 02:53:18,894 - root - WARNING - model.safetensors.index.json not found at hf_assets_path: ../base_model/model.safetensors.index.json.                     Defaulting to saving a single safetensors file if checkpoint is saved in HF format
+[rank0]:[titan] 2026-12-09 02:53:18,902 - root - INFO - Checkpointing active. Checkpoints will be loaded from and saved to ./outputs/smolvlm2/checkpoint
+[rank0]:[titan] 2026-12-09 02:53:18,947 - root - WARNING - CUDA graph capture is only supported on NVIDIA CUDA; using eager execution.
+[rank0]:[titan] 2026-12-09 02:53:18,947 - root - INFO - Trainer is initialized with local batch size 24, global batch size 96, gradient accumulation steps 1, sequence length 512, total steps 450 (warmup 30)
+[rank0]:[titan] 2026-12-09 02:53:18,947 - root - INFO - Loading from HF safetensors from --checkpoint.initial_load_path: /opt/workshop/base_model
+[rank0]:[titan] 2026-12-09 02:53:18,947 - root - INFO - Loading the checkpoint from /opt/workshop/base_model.
+[rank0]:[titan] 2026-12-09 02:53:18,959 - root - WARNING - Dropped 240 LoRA adapter tensors, which have no HuggingFace equivalent. Correct when loading, but an HF checkpoint *written* from here holds the frozen base weights only -- the fine-tune is not in it. To keep a LoRA fine-tune, save without --checkpoint.last_save_in_hf: the model-only DCP checkpoint in checkpoint/step-<N> holds the adapters.
+[rank0]:[titan] 2026-12-09 02:53:19,250 - root - INFO - [GC] GC collection for checkpoint loading. took 0.03 seconds
+[rank0]:[titan] 2026-12-09 02:53:19,250 - root - INFO - Finished loading the checkpoint in 0.30 seconds.
+[rank0]:[titan] 2026-12-09 02:53:19,250 - root - INFO - Training starts at step 1
+[rank0]:[titan] 2026-12-09 02:53:19,892 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - AliasingInfo (post-AOT order) = AliasingInfo(aliases=[])
+[rank0]:[titan] 2026-12-09 02:53:19,892 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - Mutated inputs: [], Explicit outputs: 1
+[rank0]:[titan] 2026-12-09 02:53:22,197 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - AliasingInfo (post-AOT order) = AliasingInfo(aliases=[])
+[rank0]:[titan] 2026-12-09 02:53:22,197 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - Mutated inputs: [], Explicit outputs: 1
+[rank0]:[titan] 2026-12-09 02:53:22,856 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - AliasingInfo (post-AOT order) = AliasingInfo(aliases=[])
+[rank0]:[titan] 2026-12-09 02:53:22,857 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - Mutated inputs: [], Explicit outputs: 1
+[rank0]:[titan] 2026-12-09 02:53:26,560 - root - INFO - [31mstep:  1  [32mloss:  0.81416  [38;2;180;60;0mgrad_norm:  5.8105  [38;2;54;234;195mmemory:  8.61GiB(35.86%)  [34mtps: 1,132  [36mtflops: 1.13  [35mmfu: 0.72%[39m
+[rank0]:[titan] 2026-12-09 02:53:26,564 - root - INFO - Preparing cauldron-vqa-val dataset from ./dataset/vqa
+[rank0]:[titan] 2026-12-09 02:53:27,450 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - AliasingInfo (post-AOT order) = AliasingInfo(aliases=[])
+[rank0]:[titan] 2026-12-09 02:53:27,450 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - Mutated inputs: [], Explicit outputs: 1
+[rank0]:[titan] 2026-12-09 02:53:28,000 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - AliasingInfo (post-AOT order) = AliasingInfo(aliases=[])
+[rank0]:[titan] 2026-12-09 02:53:28,000 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - Mutated inputs: [], Explicit outputs: 1
+[rank0]:[titan] 2026-12-09 02:53:28,423 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - AliasingInfo (post-AOT order) = AliasingInfo(aliases=[])
+[rank0]:[titan] 2026-12-09 02:53:28,423 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - Mutated inputs: [], Explicit outputs: 1
+[rank0]:[titan] 2026-12-09 02:53:34,788 - root - INFO - [33mvalidate step:  1  [32mloss:  0.6881  [38;2;54;234;195mmemory:  8.61GiB(35.89%)  [34mtps: 25,396[39m
+[rank0]:[titan] 2026-12-09 02:53:34,852 - root - INFO - Synchronizing and adjusting timeout for all ProcessGroups to 0:01:40
+[rank0]:[titan] 2026-12-09 02:53:41,035 - root - INFO - [31mstep: 10  [32mloss:  0.28413  [38;2;180;60;0mgrad_norm:  0.7397  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,711  [36mtflops: 17.75  [35mmfu: 11.23%[39m
+[rank0]:[titan] 2026-12-09 02:53:47,840 - root - INFO - [31mstep: 20  [32mloss:  0.20148  [38;2;180;60;0mgrad_norm:  0.5897  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 18,064  [36mtflops: 18.10  [35mmfu: 11.46%[39m
+[rank0]:[titan] 2026-12-09 02:53:54,677 - root - INFO - [31mstep: 30  [32mloss:  0.21388  [38;2;180;60;0mgrad_norm:  0.3951  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,977  [36mtflops: 18.02  [35mmfu: 11.40%[39m
+[rank0]:/opt/venv/lib/python3.13/site-packages/torchdata/stateful_dataloader/stateful_dataloader.py:379: UserWarning: 'set_vital' is deprecated, please do not call
+[rank0]:  torch.set_vital("Dataloader", "enabled", "True")  # type: ignore[attr-defined]
+[rank0]:[titan] 2026-12-09 02:54:01,574 - root - INFO - [31mstep: 40  [32mloss:  0.27662  [38;2;180;60;0mgrad_norm:  0.3373  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,826  [36mtflops: 17.86  [35mmfu: 11.31%[39m
+[rank0]:[titan] 2026-12-09 02:54:07,574 - root - INFO - [GC] Performing periodic GC collection took 0.00 seconds
+[rank0]:[titan] 2026-12-09 02:54:08,430 - root - INFO - [31mstep: 50  [32mloss:  0.24773  [38;2;180;60;0mgrad_norm:  0.4079  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,930  [36mtflops: 17.97  [35mmfu: 11.37%[39m
+[rank0]:[titan] 2026-12-09 02:54:15,242 - root - INFO - [31mstep: 60  [32mloss:  0.25630  [38;2;180;60;0mgrad_norm:  0.5139  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 18,044  [36mtflops: 18.08  [35mmfu: 11.45%[39m
+[rank0]:[titan] 2026-12-09 02:54:22,063 - root - INFO - [31mstep: 70  [32mloss:  0.25118  [38;2;180;60;0mgrad_norm:  0.3832  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 18,019  [36mtflops: 18.06  [35mmfu: 11.43%[39m
+[rank0]:[titan] 2026-12-09 02:54:28,844 - root - INFO - [31mstep: 80  [32mloss:  0.26051  [38;2;180;60;0mgrad_norm:  0.3658  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 18,129  [36mtflops: 18.17  [35mmfu: 11.50%[39m
+[rank0]:[titan] 2026-12-09 02:54:35,754 - root - INFO - [31mstep: 90  [32mloss:  0.22747  [38;2;180;60;0mgrad_norm:  0.3551  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,789  [36mtflops: 17.83  [35mmfu: 11.28%[39m
+[rank0]:[titan] 2026-12-09 02:54:41,847 - root - INFO - [GC] Performing periodic GC collection took 0.00 seconds
+[rank0]:[titan] 2026-12-09 02:54:42,712 - root - INFO - [31mstep: 100  [32mloss:  0.23742  [38;2;180;60;0mgrad_norm:  0.3570  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,667  [36mtflops: 17.71  [35mmfu: 11.21%[39m
+[rank0]:[titan] 2026-12-09 02:54:49,678 - root - INFO - [31mstep: 110  [32mloss:  0.21677  [38;2;180;60;0mgrad_norm:  0.2360  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,647  [36mtflops: 17.69  [35mmfu: 11.19%[39m
+[rank0]:[titan] 2026-12-09 02:54:56,545 - root - INFO - [31mstep: 120  [32mloss:  0.24764  [38;2;180;60;0mgrad_norm:  0.1939  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,900  [36mtflops: 17.94  [35mmfu: 11.35%[39m
+[rank0]:[titan] 2026-12-09 02:55:03,434 - root - INFO - [31mstep: 130  [32mloss:  0.23932  [38;2;180;60;0mgrad_norm:  0.2021  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,841  [36mtflops: 17.88  [35mmfu: 11.32%[39m
+[rank0]:[titan] 2026-12-09 02:55:10,290 - root - INFO - [31mstep: 140  [32mloss:  0.29173  [38;2;180;60;0mgrad_norm:  0.3553  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,930  [36mtflops: 17.97  [35mmfu: 11.37%[39m
+[rank0]:[titan] 2026-12-09 02:55:16,251 - root - INFO - [GC] Performing periodic GC collection took 0.00 seconds
+[rank0]:[titan] 2026-12-09 02:55:17,114 - root - INFO - [31mstep: 150  [32mloss:  0.22779  [38;2;180;60;0mgrad_norm:  0.1686  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 18,015  [36mtflops: 18.05  [35mmfu: 11.43%[39m
+[rank0]:[titan] 2026-12-09 02:55:24,053 - root - INFO - [31mstep: 160  [32mloss:  0.22781  [38;2;180;60;0mgrad_norm:  0.2945  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,713  [36mtflops: 17.75  [35mmfu: 11.23%[39m
+[rank0]:[titan] 2026-12-09 02:55:30,798 - root - INFO - [31mstep: 170  [32mloss:  0.21781  [38;2;180;60;0mgrad_norm:  0.4221  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 18,224  [36mtflops: 18.26  [35mmfu: 11.56%[39m
+[rank0]:[titan] 2026-12-09 02:55:37,592 - root - INFO - [31mstep: 180  [32mloss:  0.28355  [38;2;180;60;0mgrad_norm:  0.2654  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 18,096  [36mtflops: 18.14  [35mmfu: 11.48%[39m
+[rank0]:[titan] 2026-12-09 02:55:44,524 - root - INFO - [31mstep: 190  [32mloss:  0.18155  [38;2;180;60;0mgrad_norm:  0.2245  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,730  [36mtflops: 17.77  [35mmfu: 11.25%[39m
+[rank0]:[titan] 2026-12-09 02:55:50,530 - root - INFO - [GC] Performing periodic GC collection took 0.00 seconds
+[rank0]:[titan] 2026-12-09 02:55:51,401 - root - INFO - [31mstep: 200  [32mloss:  0.22073  [38;2;180;60;0mgrad_norm:  0.2198  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,877  [36mtflops: 17.92  [35mmfu: 11.34%[39m
+[rank0]:[titan] 2026-12-09 02:55:58,341 - root - INFO - [31mstep: 210  [32mloss:  0.22011  [38;2;180;60;0mgrad_norm:  0.2945  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,712  [36mtflops: 17.75  [35mmfu: 11.23%[39m
+[rank0]:[titan] 2026-12-09 02:56:05,157 - root - INFO - [31mstep: 220  [32mloss:  0.22276  [38;2;180;60;0mgrad_norm:  0.2658  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 18,036  [36mtflops: 18.08  [35mmfu: 11.44%[39m
+[rank0]:[titan] 2026-12-09 02:56:08,418 - root - INFO - Preparing cauldron-vqa-val dataset from ./dataset/vqa
+[rank0]:[titan] 2026-12-09 02:56:15,470 - root - INFO - [33mvalidate step: 225  [32mloss:  0.2326  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 26,222[39m
+[rank0]:[titan] 2026-12-09 02:56:19,066 - root - INFO - [31mstep: 230  [32mloss:  0.20356  [38;2;180;60;0mgrad_norm:  0.4000  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,094  [36mtflops: 17.13  [35mmfu: 10.84%[39m
+[rank0]:[titan] 2026-12-09 02:56:25,949 - root - INFO - [31mstep: 240  [32mloss:  0.22366  [38;2;180;60;0mgrad_norm:  0.2499  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,862  [36mtflops: 17.90  [35mmfu: 11.33%[39m
+[rank0]:[titan] 2026-12-09 02:56:31,793 - root - INFO - [GC] Performing periodic GC collection took 0.00 seconds
+[rank0]:[titan] 2026-12-09 02:56:32,664 - root - INFO - [31mstep: 250  [32mloss:  0.19930  [38;2;180;60;0mgrad_norm:  0.1853  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 18,307  [36mtflops: 18.35  [35mmfu: 11.61%[39m
+[rank0]:[titan] 2026-12-09 02:56:39,515 - root - INFO - [31mstep: 260  [32mloss:  0.17502  [38;2;180;60;0mgrad_norm:  0.1630  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,941  [36mtflops: 17.98  [35mmfu: 11.38%[39m
+[rank0]:[titan] 2026-12-09 02:56:46,411 - root - INFO - [31mstep: 270  [32mloss:  0.17717  [38;2;180;60;0mgrad_norm:  0.1966  [38;2;54;234;195mmemory:  8.63GiB(35.96%)  [34mtps: 17,824  [36mtflops: 17.86  [35mmfu: 11.31%[39m
+[rank0]:[titan] 2026-12-09 02:56:53,291 - root - INFO - [31mstep: 280  [32mloss:  0.25227  [38;2;180;60;0mgrad_norm:  0.2080  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 17,867  [36mtflops: 17.91  [35mmfu: 11.33%[39m
+[rank0]:[titan] 2026-12-09 02:57:00,070 - root - INFO - [31mstep: 290  [32mloss:  0.27390  [38;2;180;60;0mgrad_norm:  0.2208  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 18,132  [36mtflops: 18.17  [35mmfu: 11.50%[39m
+[rank0]:[titan] 2026-12-09 02:57:06,114 - root - INFO - [GC] Performing periodic GC collection took 0.00 seconds
+[rank0]:[titan] 2026-12-09 02:57:07,035 - root - INFO - [31mstep: 300  [32mloss:  0.23093  [38;2;180;60;0mgrad_norm:  0.1867  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 17,651  [36mtflops: 17.69  [35mmfu: 11.20%[39m
+[rank0]:[titan] 2026-12-09 02:57:13,830 - root - INFO - [31mstep: 310  [32mloss:  0.22590  [38;2;180;60;0mgrad_norm:  0.1914  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 18,091  [36mtflops: 18.13  [35mmfu: 11.48%[39m
+[rank0]:[titan] 2026-12-09 02:57:20,723 - root - INFO - [31mstep: 320  [32mloss:  0.21259  [38;2;180;60;0mgrad_norm:  0.1675  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 17,833  [36mtflops: 17.87  [35mmfu: 11.31%[39m
+[rank0]:[titan] 2026-12-09 02:57:27,583 - root - INFO - [31mstep: 330  [32mloss:  0.28234  [38;2;180;60;0mgrad_norm:  0.2543  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 17,921  [36mtflops: 17.96  [35mmfu: 11.37%[39m
+[rank0]:[titan] 2026-12-09 02:57:34,627 - root - INFO - [31mstep: 340  [32mloss:  0.21217  [38;2;180;60;0mgrad_norm:  0.2399  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 17,450  [36mtflops: 17.49  [35mmfu: 11.07%[39m
+[rank0]:[titan] 2026-12-09 02:57:40,587 - root - INFO - [GC] Performing periodic GC collection took 0.00 seconds
+[rank0]:[titan] 2026-12-09 02:57:41,452 - root - INFO - [31mstep: 350  [32mloss:  0.17479  [38;2;180;60;0mgrad_norm:  0.1413  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 18,009  [36mtflops: 18.05  [35mmfu: 11.42%[39m
+[rank0]:[titan] 2026-12-09 02:57:48,249 - root - INFO - [31mstep: 360  [32mloss:  0.25642  [38;2;180;60;0mgrad_norm:  0.2422  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 18,084  [36mtflops: 18.12  [35mmfu: 11.47%[39m
+[rank0]:[titan] 2026-12-09 02:57:55,104 - root - INFO - [31mstep: 370  [32mloss:  0.23299  [38;2;180;60;0mgrad_norm:  0.2285  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 17,932  [36mtflops: 17.97  [35mmfu: 11.37%[39m
+[rank0]:[titan] 2026-12-09 02:58:01,947 - root - INFO - [31mstep: 380  [32mloss:  0.16248  [38;2;180;60;0mgrad_norm:  0.1681  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 17,966  [36mtflops: 18.00  [35mmfu: 11.40%[39m
+[rank0]:[titan] 2026-12-09 02:58:08,825 - root - INFO - [31mstep: 390  [32mloss:  0.18774  [38;2;180;60;0mgrad_norm:  0.1598  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 17,872  [36mtflops: 17.91  [35mmfu: 11.34%[39m
+[rank0]:[titan] 2026-12-09 02:58:14,766 - root - INFO - [GC] Performing periodic GC collection took 0.00 seconds
+[rank0]:[titan] 2026-12-09 02:58:15,632 - root - INFO - [31mstep: 400  [32mloss:  0.27369  [38;2;180;60;0mgrad_norm:  0.2713  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 18,059  [36mtflops: 18.10  [35mmfu: 11.45%[39m
+[rank0]:[titan] 2026-12-09 02:58:22,478 - root - INFO - [31mstep: 410  [32mloss:  0.21973  [38;2;180;60;0mgrad_norm:  0.2376  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 17,955  [36mtflops: 17.99  [35mmfu: 11.39%[39m
+[rank0]:[titan] 2026-12-09 02:58:29,286 - root - INFO - [31mstep: 420  [32mloss:  0.19461  [38;2;180;60;0mgrad_norm:  0.2714  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 18,056  [36mtflops: 18.10  [35mmfu: 11.45%[39m
+[rank0]:[titan] 2026-12-09 02:58:36,312 - root - INFO - [31mstep: 430  [32mloss:  0.22668  [38;2;180;60;0mgrad_norm:  0.1965  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 17,492  [36mtflops: 17.53  [35mmfu: 11.10%[39m
+[rank0]:[titan] 2026-12-09 02:58:43,168 - root - INFO - [31mstep: 440  [32mloss:  0.21952  [38;2;180;60;0mgrad_norm:  0.1742  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 17,933  [36mtflops: 17.97  [35mmfu: 11.37%[39m
+[rank0]:[titan] 2026-12-09 02:58:49,155 - root - INFO - [GC] Performing periodic GC collection took 0.00 seconds
+[rank0]:[titan] 2026-12-09 02:58:50,023 - root - INFO - [31mstep: 450  [32mloss:  0.21574  [38;2;180;60;0mgrad_norm:  0.2410  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 17,930  [36mtflops: 17.97  [35mmfu: 11.37%[39m
+[rank0]:[titan] 2026-12-09 02:58:50,023 - root - INFO - Saving the checkpoint.
+[rank0]:[titan] 2026-12-09 02:58:50,034 - root - INFO - Saving a model only checkpoint in torch.float32 at last step, step 450.
+[rank0]:[titan] 2026-12-09 02:58:50,035 - root - WARNING - Dropped 240 LoRA adapter tensors, which have no HuggingFace equivalent. Correct when loading, but an HF checkpoint *written* from here holds the frozen base weights only -- the fine-tune is not in it. To keep a LoRA fine-tune, save without --checkpoint.last_save_in_hf: the model-only DCP checkpoint in checkpoint/step-<N> holds the adapters.
+[rank0]:[titan] 2026-12-09 02:58:58,088 - root - INFO - [GC] GC collection invoked by checkpointer. took 0.00 seconds
+[rank0]:[titan] 2026-12-09 02:58:58,089 - root - INFO - Last step checkpoint completed in 8.07s
+[rank0]:[titan] 2026-12-09 02:58:58,092 - root - INFO - Preparing cauldron-vqa-val dataset from ./dataset/vqa
+[rank0]:[titan] 2026-12-09 02:59:05,213 - root - INFO - [33mvalidate step: 450  [32mloss:  0.2271  [38;2;54;234;195mmemory:  8.63GiB(35.97%)  [34mtps: 13,755[39m
+[rank0]:[titan] 2026-12-09 02:59:05,289 - root - INFO - Sleeping 2 seconds for other ranks to complete
+[rank0]:[titan] 2026-12-09 02:59:07,289 - root - INFO - Training completed
+[rank0]:[titan] 2026-12-09 02:59:07,290 - root - INFO - Destroying the purge thread.
+[rank0]:* Run finished. Uploading logs to Trackio (please wait...)
+[rank0]:[titan] 2026-12-09 02:59:07,291 - root - INFO - Process group destroyed
+[rank0]:* Run finished. Uploading logs to Trackio (please wait...)
+Trained model (HF export) -> ./outputs/smolvlm2/hf  (step-450)

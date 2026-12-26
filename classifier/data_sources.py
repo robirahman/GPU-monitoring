@@ -13,6 +13,12 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Trainium parquets keep every neuron-monitor field, up to ~3,900 columns per
+# file. No pooled feature reads them, and concatenating them into the full
+# corpus would add thousands of all-NaN columns to millions of rows. Read the
+# parquet directly to use them.
+UNPOOLED_COLUMN_PREFIXES = ("neuron_", "nmon_")
+
 
 def filename_workload_label(path):
     p = Path(path)
@@ -20,7 +26,7 @@ def filename_workload_label(path):
         return p.stem.removesuffix("_telemetry")
     if re.search(r"week[47]/results/(?:ddp|dataset_scale)/", str(p)):
         return "training_dual_gpu_dp"
-    label = re.split(r"_(?:NVIDIA|AMD|Google_TPU)_", p.stem)[0]
+    label = re.split(r"_(?:NVIDIA|AMD|Google_TPU|AWS)_", p.stem)[0]
     if "week7" in p.parts:
         label = re.sub(r"_[0-9a-f]{6,}$", "", label)
     return label

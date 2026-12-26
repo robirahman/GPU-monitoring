@@ -1,0 +1,26 @@
+[infer] server pid 152777
+[titan] 2026-12-09 09:16:52,386 - root - INFO - Loading tokenizer from tokenizer.json
+[titan] 2026-12-09 09:17:03,184 - root - WARNING - model.safetensors.index.json not found at hf_assets_path: /opt/workshop/base_model/model.safetensors.index.json.                     Defaulting to saving a single safetensors file if checkpoint is saved in HF format
+[titan] 2026-12-09 09:17:03,537 - root - INFO - workshop: registered aten._fused_rms_norm decomposition for the Neuron compile backend.
+[titan] 2026-12-09 09:17:03,563 - root - INFO - Compiling each TransformerBlock with torch.compile
+[titan] 2026-12-09 09:17:03,564 - root - INFO - Compiling each TransformerBlock with torch.compile
+[titan] 2026-12-09 09:17:03,564 - root - INFO - loaded /opt/workshop/base_model (1 shard(s)) on neuron
+[titan] 2026-12-09 09:17:04,539 - root - WARNING - model.safetensors.index.json not found at hf_assets_path: /opt/workshop/base_model/model.safetensors.index.json.                     Defaulting to saving a single safetensors file if checkpoint is saved in HF format
+[titan] 2026-12-09 09:17:04,894 - root - INFO - Compiling each TransformerBlock with torch.compile
+[titan] 2026-12-09 09:17:04,895 - root - INFO - Compiling each TransformerBlock with torch.compile
+[titan] 2026-12-09 09:17:04,895 - root - INFO - loaded /opt/workshop/reference_model (1 shard(s)) on neuron
+[titan] 2026-12-09 09:17:05,805 - root - WARNING - model.safetensors.index.json not found at hf_assets_path: /opt/workshop/base_model/model.safetensors.index.json.                     Defaulting to saving a single safetensors file if checkpoint is saved in HF format
+[titan] 2026-12-09 09:17:06,205 - root - INFO - Compiling each TransformerBlock with torch.compile
+[titan] 2026-12-09 09:17:06,207 - root - INFO - Compiling each TransformerBlock with torch.compile
+[titan] 2026-12-09 09:17:06,207 - root - INFO - loaded outputs/smolvlm2/hf (1 shard(s)) on neuron
+[titan] 2026-12-09 09:17:06,569 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - AliasingInfo (post-AOT order) = AliasingInfo(aliases=[])
+[titan] 2026-12-09 09:17:06,569 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - Mutated inputs: [], Explicit outputs: 1
+/opt/venv/lib/python3.13/site-packages/torch_neuronx/nki_kernel.py:85: UserWarning: NKI_ENABLE_TRACE_CACHE=1: the NKI kernel compile cache is persisted across processes. The caching process may not capture all kernel environment dependencies or non-argument values and can yield stale cache hits; see the torch-neuronx environment variables documentation for details. Set NKI_ENABLE_TRACE_CACHE=0 to disable.
+  _warn_trace_cache_once()
+[titan] 2026-12-09 09:17:06,921 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - AliasingInfo (post-AOT order) = AliasingInfo(aliases=[])
+[titan] 2026-12-09 09:17:06,921 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - Mutated inputs: [], Explicit outputs: 1
+[titan] 2026-12-09 09:17:07,294 - root - INFO - warm-up took 1.1s; unique_graphs 0 -> 2
+[titan] 2026-12-09 09:17:07,294 - root - INFO - serving 15 samples on http://127.0.0.1:8080
+[titan] 2026-12-09 09:17:08,155 - root - INFO - 127.0.0.1 "GET /manifest HTTP/1.1" 200 -
+[infer] ready after 19s; driving for 600s
+[infer] resident-idle: holding loaded model for 600s

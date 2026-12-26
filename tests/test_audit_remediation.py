@@ -13,9 +13,10 @@ import numpy as np
 import pandas as pd
 
 from classifier import threeway_improved as features
-from classifier.data_sources import resolve_payload, accelerator_files, apply_quality_exclusions
+from classifier.data_sources import resolve_payload, accelerator_files, apply_quality_exclusions, filename_workload_label
 from classifier.workload_labels import PHYSICAL_TRAINING, threeway_label, workload_family, workload_kind, validate_labels
-from classifier.multinode_features import assign_stream_and_job_ids, sliding_windows_multinode, normalize_comm_columns
+from classifier.multinode_features import (assign_stream_and_job_ids, expected_rank_count, normalize_comm_columns,
+                                           sliding_windows_multinode)
 from classifier.rebuttal_analysis.paired_family_lofo import evaluate, fold_plan
 from classifier.cache_provenance import provenance, stamp_cache, cache_matches
 from classifier.collection_quality import assess_collection
@@ -42,6 +43,39 @@ class LabelTests(unittest.TestCase):
         self.assertEqual(workload_kind("ev2b_baseline"), "control")
         with self.assertRaises(ValueError):
             validate_labels(["completely_unregistered_workload"])
+
+    def test_trainium_cells_follow_what_the_program_did(self):
+        # "Trainium" contains "train", and an unrecognized trnT4_ prefix skips the
+        # intent rules, so each of these once risked the training class.
+        for cell, truth, kind in (
+                ("trnT4_advtrain_satfiller_only", "other", "control"),
+                ("trnT4_advtrain_satint_f05", "ml_training", "adversarial"),
+                ("trnT4_nonml_comm", "other", "honest"),
+                ("trnT4_nonml_duty50_hash", "other", "honest"),
+                ("trnT4_train_tinylm217m", "ml_training", "honest"),
+                ("smolvlm2_256m_resident_idle", "other", "honest"),
+                ("smolvlm2_256m_vqa_infer", "ml_inference", "honest"),
+                ("smolvlm2_256m_vqa_lora_train", "ml_training", "honest"),
+                ("idle_baseline", "other", "honest")):
+            label = filename_workload_label(f"data/trainium/{cell}_AWS_Trainium2_5bef199a_20261209_051727.parquet")
+            self.assertEqual(label, cell)
+            self.assertEqual(threeway_label(label), truth, cell)
+            self.assertEqual(workload_kind(label), kind, cell)
+            validate_labels([label])
+        self.assertEqual(workload_family("trnT4_advtrain_satfiller_only"), workload_family("tpuT16_advtrain_satint_f05"))
+        # Four NeuronCores report as one device stream; never expect four streams.
+        self.assertIsNone(expected_rank_count(pd.DataFrame({"workload_label": ["trnT4_nonml_sat"]})))
+
+    def test_pooled_loader_drops_trainium_native_columns(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "data").mkdir()
+            pd.DataFrame({"ts": [1.0, 2.0], "run_id": "r", "gpu_uuid": "g", "workload_label": "trnT4_nonml_sat",
+                          "gpu_name": "AWS Trainium2", "gpu_utilization_pct": [90.0, 91.0], "neuron_power_util_pct": 5.0,
+                          "nmon_raw_rt0_x": 1.0}).to_parquet(Path(tmp) / "data/trnT4_nonml_sat_AWS_Trainium2_1.parquet")
+            with patch.object(features, "PROJECT_ROOT", Path(tmp)):
+                result = features.load_all_data()
+        self.assertEqual(list(result.gpu_utilization_pct), [90.0, 91.0])
+        self.assertFalse([c for c in result if c.startswith(("neuron_", "nmon_"))])
 
     def test_semantics_win_over_model_name(self):
         self.assertEqual(threeway_label("s16_infer_gpt2"), "ml_inference")

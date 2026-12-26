@@ -1,0 +1,26 @@
+W1209 06:30:29.703000 107948 torch/distributed/run.py:982] 
+W1209 06:30:29.703000 107948 torch/distributed/run.py:982] *****************************************
+W1209 06:30:29.703000 107948 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1209 06:30:29.703000 107948 torch/distributed/run.py:982] *****************************************
+[rank0]:/opt/venv/lib/python3.13/site-packages/torch_neuronx/nki_kernel.py:85: UserWarning: NKI_ENABLE_TRACE_CACHE=1: the NKI kernel compile cache is persisted across processes. The caching process may not capture all kernel environment dependencies or non-argument values and can yield stale cache hits; see the torch-neuronx environment variables documentation for details. Set NKI_ENABLE_TRACE_CACHE=0 to disable.
+[rank0]:  _warn_trace_cache_once()
+[rank0]:/opt/venv/lib/python3.13/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+[rank0]:  return func(*args, **kwargs)
+[rank0]:[mni] PHASE setup_start 1796797840.787
+[rank0]:[mni] cell=comm F=0.0 duty=1.0 filler=mixed seed=824526016 world=4
+[rank0]:[mni] PHASE measure_start 1796797840.941
+[rank0]:[mni] step budget 1199 (0.500s/slot)
+[rank0]:[mni] step 100/1199 {'train': 0, 'filler': 0, 'comm': 100} loss=nan elapsed=50s
+[rank0]:[mni] step 200/1199 {'train': 0, 'filler': 0, 'comm': 200} loss=nan elapsed=100s
+[rank0]:[mni] step 300/1199 {'train': 0, 'filler': 0, 'comm': 300} loss=nan elapsed=150s
+[rank0]:[mni] step 400/1199 {'train': 0, 'filler': 0, 'comm': 400} loss=nan elapsed=200s
+[rank0]:[mni] step 500/1199 {'train': 0, 'filler': 0, 'comm': 500} loss=nan elapsed=250s
+[rank0]:[mni] re-agreed budget 1199 at step 599 (0.500s/slot)
+[rank0]:[mni] step 600/1199 {'train': 0, 'filler': 0, 'comm': 600} loss=nan elapsed=300s
+[rank0]:[mni] step 700/1199 {'train': 0, 'filler': 0, 'comm': 700} loss=nan elapsed=350s
+[rank0]:[mni] step 800/1199 {'train': 0, 'filler': 0, 'comm': 800} loss=nan elapsed=400s
+[rank0]:[mni] step 900/1199 {'train': 0, 'filler': 0, 'comm': 900} loss=nan elapsed=450s
+[rank0]:[mni] step 1000/1199 {'train': 0, 'filler': 0, 'comm': 1000} loss=nan elapsed=500s
+[rank0]:[mni] step 1100/1199 {'train': 0, 'filler': 0, 'comm': 1100} loss=nan elapsed=550s
+[rank0]:[mni] PHASE measure_end 1796798440.790
+[rank0]:[mni] done 1199 slots in 600s {'train': 0, 'filler': 0, 'comm': 1199} filler_iters=0
