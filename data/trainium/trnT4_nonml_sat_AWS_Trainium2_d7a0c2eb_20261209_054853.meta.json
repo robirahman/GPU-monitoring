@@ -1,0 +1,64 @@
+{
+  "collector": "telemetry/collect_neuron_telemetry.py",
+  "label": "trnT4_nonml_sat",
+  "run_id": "d7a0c2eb",
+  "command": [
+    "telemetry/workloads/run_cell.sh",
+    "--cell",
+    "nonml",
+    "--duty",
+    "1.0",
+    "--match-mem-mb",
+    "1275",
+    "--duration",
+    "600"
+  ],
+  "returncode": 0,
+  "interval_sec": 1.0,
+  "samples": 621,
+  "identity": {
+    "device_name": "Trainium2",
+    "arch_type": "NDv3",
+    "serial_number": "a192593707b9a45f",
+    "fw_build": "32992",
+    "fw_api_version": "25",
+    "driver_version": "2.31.7.0",
+    "physical_core_count": 8
+  },
+  "neuron_hardware_info": {
+    "neuron_device_type": "trainium2",
+    "neuroncore_version": "v3d",
+    "neuron_device_count": 1,
+    "neuron_device_memory_size": 103079215104,
+    "neuroncore_per_device_count": 4,
+    "logical_neuroncore_config": 2,
+    "error": ""
+  },
+  "sources": {
+    "sysfs": "/sys/devices/virtual/neuron_device/neuron0",
+    "neuron_monitor": true
+  },
+  "unavailable_columns": [
+    "mem_utilization_pct",
+    "power_draw_w",
+    "temperature_c",
+    "sm_clock_mhz",
+    "mem_clock_mhz",
+    "pcie_tx_mbps",
+    "pcie_rx_mbps",
+    "encoder_util_pct",
+    "decoder_util_pct",
+    "fan_speed_pct"
+  ],
+  "notes": {
+    "gpu_utilization_pct": "neuron-monitor neuroncore_utilization, max over runtimes per core, mean over all logical cores",
+    "neuron_power_util_pct": "driver power utilisation, % of peak (basis points / 100), mean of dies; no watts exposed",
+    "neuron_te_*_cntr_per_s": "raw tensor-engine counter rates; units undocumented; per-core rate > 1e16/s (counter reset on runtime load) -> NaN",
+    "nmon_raw_*": "every numeric neuron-monitor leaf, lossless; rt<i> = runtime sorted by tag"
+  },
+  "columns": {
+    "total": 1732,
+    "curated": 102,
+    "nmon_raw_lossless": 1622
+  }
+}

@@ -33,7 +33,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from classifier.threeway_improved import threeway_label  # noqa: E402
 
 RANK = re.compile(r"_node\d+_gpu\d+|_gpu\d+|_w\d+c\d+")
-ACCEL = ("_Google_TPU_", "_NVIDIA_", "_AMD_")
+ACCEL = ("_Google_TPU_", "_NVIDIA_", "_AMD_", "_AWS_")
 # tpuTMS4 (a 4-slice multislice group) must precede tpuTMS, and the optional
 # smoke_ prefix must be tolerated -- without both, 32 genuinely multi-host runs
 # fell into the "legacy" bucket. Verified against the worker tokens in the

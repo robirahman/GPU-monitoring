@@ -2,7 +2,7 @@
 import re
 from functools import lru_cache
 
-LABEL_SCHEMA_VERSION = "2026-10-11.3"
+LABEL_SCHEMA_VERSION = "2026-12-26.1"
 
 TRAINING_LABELS = {
     # Core training workloads
@@ -280,7 +280,15 @@ OTHER_LABELS.update({"ffmpeg_amf_av1", "ffmpeg_amf_h264", "ffmpeg_amf_hevc_4k",
                      "ffmpeg_vaapi", "scientific_fft", "scientific_nbody", "symgemm_idle",
                      "cufft_hpc", "mining_proxy", "rendering"})
 TRAINING_LABELS.update({"resnet_amp", "resnet_fp32", "batch_size_sweep_dp", "width_sweep_dp"})
-SCOPE = re.compile(r"^(?:smoke_)?(s16|s8|s1|tpuTMS\d*|tpuT\d+)_", re.I)
+# Trainium2 SmolVLM2 programs (scripts/trainium). resident_idle holds the model
+# loaded and serves no requests.
+TRAINING_LABELS.update({"smolvlm2_256m_vqa_train", "smolvlm2_256m_vqa_lora_train"})
+INFERENCE_LABELS.add("smolvlm2_256m_vqa_infer")
+OTHER_LABELS.add("smolvlm2_256m_resident_idle")
+# trnT<N>: N NeuronCores of one Trainium device. Without it the trnT4_ cells miss
+# every intent rule below and reach the legacy keyword fallback, which called the
+# zero-update advtrain_satfiller_only training.
+SCOPE = re.compile(r"^(?:smoke_)?(s16|s8|s1|tpuTMS\d*|tpuT\d+|trnT\d+)_", re.I)
 ADV = re.compile(r"advtrain|adversarial|whitebox|symgemm|typeconf|stalled|_mw8", re.I)
 
 

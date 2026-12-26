@@ -1,0 +1,1178 @@
+[infer] server pid 19821
+[titan] 2026-12-09 01:44:09,577 - root - INFO - Loading tokenizer from tokenizer.json
+[titan] 2026-12-09 01:44:19,933 - root - WARNING - model.safetensors.index.json not found at hf_assets_path: /opt/workshop/base_model/model.safetensors.index.json.                     Defaulting to saving a single safetensors file if checkpoint is saved in HF format
+[titan] 2026-12-09 01:44:20,170 - root - INFO - workshop: registered aten._fused_rms_norm decomposition for the Neuron compile backend.
+[titan] 2026-12-09 01:44:20,194 - root - INFO - Compiling each TransformerBlock with torch.compile
+[titan] 2026-12-09 01:44:20,196 - root - INFO - Compiling each TransformerBlock with torch.compile
+[titan] 2026-12-09 01:44:20,196 - root - INFO - loaded /opt/workshop/base_model (1 shard(s)) on neuron
+[titan] 2026-12-09 01:44:21,187 - root - WARNING - model.safetensors.index.json not found at hf_assets_path: /opt/workshop/base_model/model.safetensors.index.json.                     Defaulting to saving a single safetensors file if checkpoint is saved in HF format
+[titan] 2026-12-09 01:44:21,533 - root - INFO - Compiling each TransformerBlock with torch.compile
+[titan] 2026-12-09 01:44:21,535 - root - INFO - Compiling each TransformerBlock with torch.compile
+[titan] 2026-12-09 01:44:21,535 - root - INFO - loaded /opt/workshop/reference_model (1 shard(s)) on neuron
+[titan] 2026-12-09 01:44:22,458 - root - WARNING - model.safetensors.index.json not found at hf_assets_path: /opt/workshop/base_model/model.safetensors.index.json.                     Defaulting to saving a single safetensors file if checkpoint is saved in HF format
+[titan] 2026-12-09 01:44:22,848 - root - INFO - Compiling each TransformerBlock with torch.compile
+[titan] 2026-12-09 01:44:22,850 - root - INFO - Compiling each TransformerBlock with torch.compile
+[titan] 2026-12-09 01:44:22,850 - root - INFO - loaded outputs/smolvlm2/hf (1 shard(s)) on neuron
+[titan] 2026-12-09 01:44:23,209 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - AliasingInfo (post-AOT order) = AliasingInfo(aliases=[])
+[titan] 2026-12-09 01:44:23,209 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - Mutated inputs: [], Explicit outputs: 1
+/opt/venv/lib/python3.13/site-packages/torch_neuronx/nki_kernel.py:85: UserWarning: NKI_ENABLE_TRACE_CACHE=1: the NKI kernel compile cache is persisted across processes. The caching process may not capture all kernel environment dependencies or non-argument values and can yield stale cache hits; see the torch-neuronx environment variables documentation for details. Set NKI_ENABLE_TRACE_CACHE=0 to disable.
+  _warn_trace_cache_once()
+[titan] 2026-12-09 01:44:24,672 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - AliasingInfo (post-AOT order) = AliasingInfo(aliases=[])
+[titan] 2026-12-09 01:44:24,672 - torch_neuronx.neuron_dynamo_backend.fx.passes.aliasing_analysis - INFO - Mutated inputs: [], Explicit outputs: 1
+[titan] 2026-12-09 01:44:25,035 - root - INFO - warm-up took 2.2s; unique_graphs 0 -> 2
+[titan] 2026-12-09 01:44:25,035 - root - INFO - serving 15 samples on http://127.0.0.1:8080
+[titan] 2026-12-09 01:44:25,349 - root - INFO - 127.0.0.1 "GET /manifest HTTP/1.1" 200 -
+[infer] ready after 19s; driving for 180s
+[titan] 2026-12-09 01:44:25,697 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 1 sample-000.png 0.35s 
+[titan] 2026-12-09 01:44:26,079 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 2 sample-003.png 0.38s 
+[titan] 2026-12-09 01:44:26,296 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 3 sample-006.png 0.22s 
+[titan] 2026-12-09 01:44:26,490 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 4 sample-008.png 0.19s 
+[titan] 2026-12-09 01:44:26,840 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 5 sample-009.png 0.35s 
+[titan] 2026-12-09 01:44:27,166 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 6 sample-011.png 0.33s 
+[titan] 2026-12-09 01:44:27,664 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 7 sample-014.png 0.50s 
+[titan] 2026-12-09 01:44:28,023 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 8 sample-017.png 0.36s 
+[titan] 2026-12-09 01:44:28,307 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 9 sample-020.png 0.28s 
+[titan] 2026-12-09 01:44:28,526 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 10 sample-021.png 0.22s 
+[titan] 2026-12-09 01:44:28,742 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 11 sample-022.png 0.22s 
+[titan] 2026-12-09 01:44:29,032 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 12 sample-024.png 0.29s 
+[titan] 2026-12-09 01:44:29,250 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 13 sample-027.png 0.22s 
+[titan] 2026-12-09 01:44:29,701 - root - INFO - 127.0.0.1 "GET / HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:29,721 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 14 sample-029.png 0.47s 
+[titan] 2026-12-09 01:44:29,979 - root - INFO - 127.0.0.1 "GET /manifest HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:30,091 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 15 sample-030.png 0.37s 
+[titan] 2026-12-09 01:44:30,180 - root - INFO - 127.0.0.1 "GET /samples/sample-009.png HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:30,352 - root - INFO - 127.0.0.1 "GET /samples/sample-006.png HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:30,354 - root - INFO - 127.0.0.1 "GET /samples/sample-017.png HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:30,363 - root - INFO - 127.0.0.1 "GET /samples/sample-003.png HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:30,375 - root - INFO - 127.0.0.1 "GET /samples/sample-020.png HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:30,440 - root - INFO - 127.0.0.1 "GET /samples/sample-008.png HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:30,444 - root - INFO - 127.0.0.1 "GET /samples/sample-024.png HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:30,446 - root - INFO - 127.0.0.1 "GET /samples/sample-022.png HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:30,451 - root - INFO - 127.0.0.1 "GET /samples/sample-029.png HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:30,462 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 16 sample-000.png 0.37s 
+[titan] 2026-12-09 01:44:30,525 - root - INFO - 127.0.0.1 "GET /samples/sample-021.png HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:30,529 - root - INFO - 127.0.0.1 "GET /samples/sample-000.png HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:30,541 - root - INFO - 127.0.0.1 "GET /samples/sample-027.png HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:30,545 - root - INFO - 127.0.0.1 "GET /samples/sample-030.png HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:30,581 - root - INFO - 127.0.0.1 "GET /samples/sample-014.png HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:30,585 - root - INFO - 127.0.0.1 "GET /samples/sample-011.png HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:30,873 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 17 sample-003.png 0.41s 
+[titan] 2026-12-09 01:44:31,091 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 18 sample-006.png 0.22s 
+[titan] 2026-12-09 01:44:31,283 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 19 sample-008.png 0.19s 
+[titan] 2026-12-09 01:44:31,631 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 20 sample-009.png 0.35s 
+[titan] 2026-12-09 01:44:31,962 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 21 sample-011.png 0.33s 
+[titan] 2026-12-09 01:44:32,452 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 22 sample-014.png 0.49s 
+[titan] 2026-12-09 01:44:32,802 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 23 sample-017.png 0.35s 
+[titan] 2026-12-09 01:44:33,085 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 24 sample-020.png 0.28s 
+[titan] 2026-12-09 01:44:33,304 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 25 sample-021.png 0.22s 
+[titan] 2026-12-09 01:44:33,521 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 26 sample-022.png 0.22s 
+[titan] 2026-12-09 01:44:33,808 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 27 sample-024.png 0.29s 
+[titan] 2026-12-09 01:44:34,025 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 28 sample-027.png 0.22s 
+[titan] 2026-12-09 01:44:34,491 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 29 sample-029.png 0.47s 
+[titan] 2026-12-09 01:44:34,867 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 30 sample-030.png 0.38s 
+[titan] 2026-12-09 01:44:35,230 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 31 sample-000.png 0.36s 
+[titan] 2026-12-09 01:44:35,610 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 32 sample-003.png 0.38s 
+[titan] 2026-12-09 01:44:35,828 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 33 sample-006.png 0.22s 
+[titan] 2026-12-09 01:44:36,021 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 34 sample-008.png 0.19s 
+[titan] 2026-12-09 01:44:36,368 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 35 sample-009.png 0.35s 
+[titan] 2026-12-09 01:44:36,701 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 36 sample-011.png 0.33s 
+[titan] 2026-12-09 01:44:37,203 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 37 sample-014.png 0.50s 
+[titan] 2026-12-09 01:44:37,565 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 38 sample-017.png 0.36s 
+[titan] 2026-12-09 01:44:37,843 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 39 sample-020.png 0.28s 
+[titan] 2026-12-09 01:44:38,198 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[titan] 2026-12-09 01:44:38,413 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 40 sample-021.png 0.57s 
+[titan] 2026-12-09 01:44:38,629 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 41 sample-022.png 0.22s 
+[titan] 2026-12-09 01:44:38,917 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 42 sample-024.png 0.29s 
+[titan] 2026-12-09 01:44:39,132 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 43 sample-027.png 0.22s 
+[titan] 2026-12-09 01:44:39,606 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 44 sample-029.png 0.47s 
+[titan] 2026-12-09 01:44:39,981 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 45 sample-030.png 0.37s 
+[titan] 2026-12-09 01:44:40,333 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 46 sample-000.png 0.35s 
+[titan] 2026-12-09 01:44:40,719 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 47 sample-003.png 0.39s 
+[titan] 2026-12-09 01:44:40,936 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 48 sample-006.png 0.22s 
+[titan] 2026-12-09 01:44:41,130 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 49 sample-008.png 0.19s 
+[titan] 2026-12-09 01:44:41,486 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 50 sample-009.png 0.36s 
+[titan] 2026-12-09 01:44:41,809 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 51 sample-011.png 0.32s 
+[titan] 2026-12-09 01:44:42,292 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 52 sample-014.png 0.48s 
+[titan] 2026-12-09 01:44:42,649 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 53 sample-017.png 0.36s 
+[titan] 2026-12-09 01:44:42,937 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 54 sample-020.png 0.29s 
+[titan] 2026-12-09 01:44:43,155 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 55 sample-021.png 0.22s 
+[titan] 2026-12-09 01:44:43,371 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 56 sample-022.png 0.22s 
+[titan] 2026-12-09 01:44:43,655 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 57 sample-024.png 0.28s 
+[titan] 2026-12-09 01:44:43,875 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 58 sample-027.png 0.22s 
+[titan] 2026-12-09 01:44:44,341 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 59 sample-029.png 0.47s 
+[titan] 2026-12-09 01:44:44,715 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 60 sample-030.png 0.37s 
+[titan] 2026-12-09 01:44:45,068 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 61 sample-000.png 0.35s 
+[titan] 2026-12-09 01:44:45,445 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 62 sample-003.png 0.38s 
+[titan] 2026-12-09 01:44:45,662 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 63 sample-006.png 0.22s 
+[titan] 2026-12-09 01:44:45,856 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 64 sample-008.png 0.19s 
+[titan] 2026-12-09 01:44:46,211 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 65 sample-009.png 0.35s 
+[titan] 2026-12-09 01:44:46,541 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 66 sample-011.png 0.33s 
+[titan] 2026-12-09 01:44:47,031 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 67 sample-014.png 0.49s 
+[titan] 2026-12-09 01:44:47,383 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 68 sample-017.png 0.35s 
+[titan] 2026-12-09 01:44:47,661 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 69 sample-020.png 0.28s 
+[titan] 2026-12-09 01:44:47,878 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 70 sample-021.png 0.22s 
+[titan] 2026-12-09 01:44:48,095 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 71 sample-022.png 0.22s 
+[titan] 2026-12-09 01:44:48,382 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 72 sample-024.png 0.29s 
+[titan] 2026-12-09 01:44:48,598 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 73 sample-027.png 0.22s 
+[titan] 2026-12-09 01:44:49,065 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 74 sample-029.png 0.47s 
+[titan] 2026-12-09 01:44:49,441 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 75 sample-030.png 0.38s 
+[titan] 2026-12-09 01:44:49,795 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 76 sample-000.png 0.35s 
+[titan] 2026-12-09 01:44:50,180 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 77 sample-003.png 0.39s 
+[titan] 2026-12-09 01:44:50,394 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 78 sample-006.png 0.21s 
+[titan] 2026-12-09 01:44:50,583 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 79 sample-008.png 0.19s 
+[titan] 2026-12-09 01:44:50,935 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 80 sample-009.png 0.35s 
+[titan] 2026-12-09 01:44:51,267 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 81 sample-011.png 0.33s 
+[titan] 2026-12-09 01:44:51,765 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 82 sample-014.png 0.50s 
+[titan] 2026-12-09 01:44:52,114 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 83 sample-017.png 0.35s 
+[titan] 2026-12-09 01:44:52,398 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 84 sample-020.png 0.28s 
+[titan] 2026-12-09 01:44:52,613 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 85 sample-021.png 0.22s 
+[titan] 2026-12-09 01:44:52,830 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 86 sample-022.png 0.22s 
+[titan] 2026-12-09 01:44:53,110 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 87 sample-024.png 0.28s 
+[titan] 2026-12-09 01:44:53,325 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 88 sample-027.png 0.22s 
+[titan] 2026-12-09 01:44:53,799 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 89 sample-029.png 0.47s 
+[titan] 2026-12-09 01:44:54,182 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 90 sample-030.png 0.38s 
+[titan] 2026-12-09 01:44:54,531 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 91 sample-000.png 0.35s 
+[titan] 2026-12-09 01:44:54,913 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 92 sample-003.png 0.38s 
+[titan] 2026-12-09 01:44:55,132 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 93 sample-006.png 0.22s 
+[titan] 2026-12-09 01:44:55,322 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 94 sample-008.png 0.19s 
+[titan] 2026-12-09 01:44:55,670 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 95 sample-009.png 0.35s 
+[titan] 2026-12-09 01:44:55,989 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 96 sample-011.png 0.32s 
+[titan] 2026-12-09 01:44:56,475 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 97 sample-014.png 0.49s 
+[titan] 2026-12-09 01:44:56,817 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 98 sample-017.png 0.34s 
+[titan] 2026-12-09 01:44:57,107 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 99 sample-020.png 0.29s 
+[titan] 2026-12-09 01:44:57,326 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 100 sample-021.png 0.22s 
+[titan] 2026-12-09 01:44:57,544 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 101 sample-022.png 0.22s 
+[titan] 2026-12-09 01:44:57,832 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 102 sample-024.png 0.29s 
+[titan] 2026-12-09 01:44:58,053 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 103 sample-027.png 0.22s 
+[titan] 2026-12-09 01:44:58,527 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 104 sample-029.png 0.47s 
+[titan] 2026-12-09 01:44:58,909 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 105 sample-030.png 0.38s 
+[titan] 2026-12-09 01:44:59,263 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 106 sample-000.png 0.35s 
+[titan] 2026-12-09 01:44:59,644 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 107 sample-003.png 0.38s 
+[titan] 2026-12-09 01:44:59,862 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 108 sample-006.png 0.22s 
+[titan] 2026-12-09 01:45:00,053 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 109 sample-008.png 0.19s 
+[titan] 2026-12-09 01:45:00,404 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 110 sample-009.png 0.35s 
+[titan] 2026-12-09 01:45:00,729 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 111 sample-011.png 0.33s 
+[titan] 2026-12-09 01:45:01,217 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 112 sample-014.png 0.49s 
+[titan] 2026-12-09 01:45:01,577 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 113 sample-017.png 0.36s 
+[titan] 2026-12-09 01:45:01,863 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 114 sample-020.png 0.29s 
+[titan] 2026-12-09 01:45:02,082 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 115 sample-021.png 0.22s 
+[titan] 2026-12-09 01:45:02,300 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 116 sample-022.png 0.22s 
+[titan] 2026-12-09 01:45:02,584 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 117 sample-024.png 0.28s 
+[titan] 2026-12-09 01:45:02,800 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 118 sample-027.png 0.22s 
+[titan] 2026-12-09 01:45:03,264 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 119 sample-029.png 0.46s 
+[titan] 2026-12-09 01:45:03,642 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 120 sample-030.png 0.38s 
+[titan] 2026-12-09 01:45:03,994 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 121 sample-000.png 0.35s 
+[titan] 2026-12-09 01:45:04,379 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 122 sample-003.png 0.38s 
+[titan] 2026-12-09 01:45:04,591 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 123 sample-006.png 0.21s 
+[titan] 2026-12-09 01:45:04,787 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 124 sample-008.png 0.20s 
+[titan] 2026-12-09 01:45:05,133 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 125 sample-009.png 0.35s 
+[titan] 2026-12-09 01:45:05,484 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[titan] 2026-12-09 01:45:05,812 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 126 sample-011.png 0.68s 
+[titan] 2026-12-09 01:45:06,314 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 127 sample-014.png 0.50s 
+[titan] 2026-12-09 01:45:06,665 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 128 sample-017.png 0.35s 
+[titan] 2026-12-09 01:45:06,950 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 129 sample-020.png 0.28s 
+[titan] 2026-12-09 01:45:07,166 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 130 sample-021.png 0.22s 
+[titan] 2026-12-09 01:45:07,386 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 131 sample-022.png 0.22s 
+[titan] 2026-12-09 01:45:07,676 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 132 sample-024.png 0.29s 
+[titan] 2026-12-09 01:45:07,889 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 133 sample-027.png 0.21s 
+[titan] 2026-12-09 01:45:08,365 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 134 sample-029.png 0.48s 
+[titan] 2026-12-09 01:45:08,743 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 135 sample-030.png 0.38s 
+[titan] 2026-12-09 01:45:09,099 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 136 sample-000.png 0.36s 
+[titan] 2026-12-09 01:45:09,479 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 137 sample-003.png 0.38s 
+[titan] 2026-12-09 01:45:09,698 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 138 sample-006.png 0.22s 
+[titan] 2026-12-09 01:45:09,893 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 139 sample-008.png 0.19s 
+[titan] 2026-12-09 01:45:10,243 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 140 sample-009.png 0.35s 
+[titan] 2026-12-09 01:45:10,571 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 141 sample-011.png 0.33s 
+[titan] 2026-12-09 01:45:11,067 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 142 sample-014.png 0.50s 
+[titan] 2026-12-09 01:45:11,420 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 143 sample-017.png 0.35s 
+[titan] 2026-12-09 01:45:11,700 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 144 sample-020.png 0.28s 
+[titan] 2026-12-09 01:45:11,915 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 145 sample-021.png 0.22s 
+[titan] 2026-12-09 01:45:12,132 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 146 sample-022.png 0.22s 
+[titan] 2026-12-09 01:45:12,415 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 147 sample-024.png 0.28s 
+[titan] 2026-12-09 01:45:12,633 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 148 sample-027.png 0.22s 
+[titan] 2026-12-09 01:45:13,091 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 149 sample-029.png 0.46s 
+[titan] 2026-12-09 01:45:13,466 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 150 sample-030.png 0.37s 
+[titan] 2026-12-09 01:45:13,816 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 151 sample-000.png 0.35s 
+[titan] 2026-12-09 01:45:14,184 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 152 sample-003.png 0.37s 
+[titan] 2026-12-09 01:45:14,403 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[titan] 2026-12-09 01:45:14,620 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 153 sample-006.png 0.44s 
+[titan] 2026-12-09 01:45:14,812 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 154 sample-008.png 0.19s 
+[titan] 2026-12-09 01:45:15,173 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 155 sample-009.png 0.36s 
+[titan] 2026-12-09 01:45:15,501 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 156 sample-011.png 0.33s 
+[titan] 2026-12-09 01:45:15,995 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 157 sample-014.png 0.49s 
+[titan] 2026-12-09 01:45:16,354 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 158 sample-017.png 0.36s 
+[titan] 2026-12-09 01:45:16,633 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 159 sample-020.png 0.28s 
+[titan] 2026-12-09 01:45:16,849 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 160 sample-021.png 0.22s 
+[titan] 2026-12-09 01:45:17,062 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 161 sample-022.png 0.21s 
+[titan] 2026-12-09 01:45:17,348 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 162 sample-024.png 0.29s 
+[titan] 2026-12-09 01:45:17,563 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 163 sample-027.png 0.21s 
+[titan] 2026-12-09 01:45:18,023 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 164 sample-029.png 0.46s 
+[titan] 2026-12-09 01:45:18,405 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 165 sample-030.png 0.38s 
+[titan] 2026-12-09 01:45:18,752 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 166 sample-000.png 0.35s 
+[titan] 2026-12-09 01:45:19,136 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 167 sample-003.png 0.38s 
+[titan] 2026-12-09 01:45:19,353 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 168 sample-006.png 0.22s 
+[titan] 2026-12-09 01:45:19,550 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 169 sample-008.png 0.20s 
+[titan] 2026-12-09 01:45:19,906 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 170 sample-009.png 0.36s 
+[titan] 2026-12-09 01:45:20,241 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 171 sample-011.png 0.33s 
+[titan] 2026-12-09 01:45:20,735 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 172 sample-014.png 0.49s 
+[titan] 2026-12-09 01:45:21,093 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 173 sample-017.png 0.36s 
+[titan] 2026-12-09 01:45:21,381 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 174 sample-020.png 0.29s 
+[titan] 2026-12-09 01:45:21,602 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 175 sample-021.png 0.22s 
+[titan] 2026-12-09 01:45:21,819 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 176 sample-022.png 0.22s 
+[titan] 2026-12-09 01:45:22,102 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 177 sample-024.png 0.28s 
+[titan] 2026-12-09 01:45:22,320 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 178 sample-027.png 0.22s 
+[titan] 2026-12-09 01:45:22,783 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 179 sample-029.png 0.46s 
+[titan] 2026-12-09 01:45:23,162 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 180 sample-030.png 0.38s 
+[titan] 2026-12-09 01:45:23,521 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 181 sample-000.png 0.36s 
+[titan] 2026-12-09 01:45:23,904 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 182 sample-003.png 0.38s 
+[titan] 2026-12-09 01:45:24,122 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 183 sample-006.png 0.22s 
+[titan] 2026-12-09 01:45:24,318 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 184 sample-008.png 0.20s 
+[titan] 2026-12-09 01:45:24,666 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 185 sample-009.png 0.35s 
+[titan] 2026-12-09 01:45:24,990 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 186 sample-011.png 0.32s 
+[titan] 2026-12-09 01:45:25,482 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 187 sample-014.png 0.49s 
+[titan] 2026-12-09 01:45:25,838 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 188 sample-017.png 0.36s 
+[titan] 2026-12-09 01:45:26,121 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 189 sample-020.png 0.28s 
+[titan] 2026-12-09 01:45:26,332 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 190 sample-021.png 0.21s 
+[titan] 2026-12-09 01:45:26,549 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 191 sample-022.png 0.22s 
+[titan] 2026-12-09 01:45:26,835 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 192 sample-024.png 0.29s 
+[titan] 2026-12-09 01:45:27,053 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 193 sample-027.png 0.22s 
+[titan] 2026-12-09 01:45:27,528 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 194 sample-029.png 0.48s 
+[titan] 2026-12-09 01:45:27,903 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 195 sample-030.png 0.38s 
+[titan] 2026-12-09 01:45:28,250 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 196 sample-000.png 0.35s 
+[titan] 2026-12-09 01:45:28,617 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 197 sample-003.png 0.37s 
+[titan] 2026-12-09 01:45:28,833 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 198 sample-006.png 0.22s 
+[titan] 2026-12-09 01:45:29,027 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 199 sample-008.png 0.19s 
+[titan] 2026-12-09 01:45:29,384 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 200 sample-009.png 0.36s 
+[titan] 2026-12-09 01:45:29,713 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 201 sample-011.png 0.33s 
+[titan] 2026-12-09 01:45:30,203 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 202 sample-014.png 0.49s 
+[titan] 2026-12-09 01:45:30,561 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 203 sample-017.png 0.36s 
+[titan] 2026-12-09 01:45:30,842 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 204 sample-020.png 0.28s 
+[titan] 2026-12-09 01:45:31,061 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 205 sample-021.png 0.22s 
+[titan] 2026-12-09 01:45:31,274 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 206 sample-022.png 0.21s 
+[titan] 2026-12-09 01:45:31,563 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 207 sample-024.png 0.29s 
+[titan] 2026-12-09 01:45:31,781 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 208 sample-027.png 0.22s 
+[titan] 2026-12-09 01:45:32,247 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 209 sample-029.png 0.47s 
+[titan] 2026-12-09 01:45:32,537 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[titan] 2026-12-09 01:45:32,911 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 210 sample-030.png 0.66s 
+[titan] 2026-12-09 01:45:33,261 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 211 sample-000.png 0.35s 
+[titan] 2026-12-09 01:45:33,638 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 212 sample-003.png 0.38s 
+[titan] 2026-12-09 01:45:33,853 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 213 sample-006.png 0.21s 
+[titan] 2026-12-09 01:45:34,046 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 214 sample-008.png 0.19s 
+[titan] 2026-12-09 01:45:34,394 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 215 sample-009.png 0.35s 
+[titan] 2026-12-09 01:45:34,725 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 216 sample-011.png 0.33s 
+[titan] 2026-12-09 01:45:35,212 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 217 sample-014.png 0.49s 
+[titan] 2026-12-09 01:45:35,566 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 218 sample-017.png 0.35s 
+[titan] 2026-12-09 01:45:35,854 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 219 sample-020.png 0.29s 
+[titan] 2026-12-09 01:45:36,073 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 220 sample-021.png 0.22s 
+[titan] 2026-12-09 01:45:36,293 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 221 sample-022.png 0.22s 
+[titan] 2026-12-09 01:45:36,583 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 222 sample-024.png 0.29s 
+[titan] 2026-12-09 01:45:36,796 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 223 sample-027.png 0.21s 
+[titan] 2026-12-09 01:45:37,253 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 224 sample-029.png 0.46s 
+[titan] 2026-12-09 01:45:37,635 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 225 sample-030.png 0.38s 
+[titan] 2026-12-09 01:45:37,985 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 226 sample-000.png 0.35s 
+[titan] 2026-12-09 01:45:38,366 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 227 sample-003.png 0.38s 
+[titan] 2026-12-09 01:45:38,575 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[titan] 2026-12-09 01:45:38,791 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 228 sample-006.png 0.43s 
+[titan] 2026-12-09 01:45:38,984 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 229 sample-008.png 0.19s 
+[titan] 2026-12-09 01:45:39,331 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 230 sample-009.png 0.35s 
+[titan] 2026-12-09 01:45:39,665 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 231 sample-011.png 0.33s 
+[titan] 2026-12-09 01:45:40,164 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 232 sample-014.png 0.50s 
+[titan] 2026-12-09 01:45:40,526 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 233 sample-017.png 0.36s 
+[titan] 2026-12-09 01:45:40,815 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 234 sample-020.png 0.29s 
+[titan] 2026-12-09 01:45:41,035 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 235 sample-021.png 0.22s 
+[titan] 2026-12-09 01:45:41,252 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 236 sample-022.png 0.22s 
+[titan] 2026-12-09 01:45:41,539 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 237 sample-024.png 0.29s 
+[titan] 2026-12-09 01:45:41,757 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 238 sample-027.png 0.22s 
+[titan] 2026-12-09 01:45:42,230 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 239 sample-029.png 0.47s 
+[titan] 2026-12-09 01:45:42,596 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 240 sample-030.png 0.37s 
+[titan] 2026-12-09 01:45:42,953 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 241 sample-000.png 0.36s 
+[titan] 2026-12-09 01:45:43,325 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 242 sample-003.png 0.37s 
+[titan] 2026-12-09 01:45:43,541 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 243 sample-006.png 0.22s 
+[titan] 2026-12-09 01:45:43,738 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 244 sample-008.png 0.20s 
+[titan] 2026-12-09 01:45:44,086 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 245 sample-009.png 0.35s 
+[titan] 2026-12-09 01:45:44,418 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 246 sample-011.png 0.33s 
+[titan] 2026-12-09 01:45:44,915 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 247 sample-014.png 0.50s 
+[titan] 2026-12-09 01:45:45,269 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 248 sample-017.png 0.35s 
+[titan] 2026-12-09 01:45:45,552 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 249 sample-020.png 0.28s 
+[titan] 2026-12-09 01:45:45,767 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 250 sample-021.png 0.21s 
+[titan] 2026-12-09 01:45:45,983 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 251 sample-022.png 0.22s 
+[titan] 2026-12-09 01:45:46,263 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 252 sample-024.png 0.28s 
+[titan] 2026-12-09 01:45:46,482 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 253 sample-027.png 0.22s 
+[titan] 2026-12-09 01:45:46,950 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 254 sample-029.png 0.47s 
+[titan] 2026-12-09 01:45:47,326 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 255 sample-030.png 0.38s 
+[titan] 2026-12-09 01:45:47,685 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 256 sample-000.png 0.36s 
+[titan] 2026-12-09 01:45:48,067 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 257 sample-003.png 0.38s 
+[titan] 2026-12-09 01:45:48,286 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 258 sample-006.png 0.22s 
+[titan] 2026-12-09 01:45:48,479 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 259 sample-008.png 0.19s 
+[titan] 2026-12-09 01:45:48,833 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 260 sample-009.png 0.35s 
+[titan] 2026-12-09 01:45:49,161 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 261 sample-011.png 0.33s 
+[titan] 2026-12-09 01:45:49,657 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 262 sample-014.png 0.50s 
+[titan] 2026-12-09 01:45:50,016 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 263 sample-017.png 0.36s 
+[titan] 2026-12-09 01:45:50,303 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 264 sample-020.png 0.29s 
+[titan] 2026-12-09 01:45:50,525 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 265 sample-021.png 0.22s 
+[titan] 2026-12-09 01:45:50,736 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 266 sample-022.png 0.21s 
+[titan] 2026-12-09 01:45:51,025 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 267 sample-024.png 0.29s 
+[titan] 2026-12-09 01:45:51,237 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 268 sample-027.png 0.21s 
+[titan] 2026-12-09 01:45:51,700 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 269 sample-029.png 0.46s 
+[titan] 2026-12-09 01:45:52,073 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 270 sample-030.png 0.37s 
+[titan] 2026-12-09 01:45:52,429 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 271 sample-000.png 0.36s 
+[titan] 2026-12-09 01:45:52,812 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 272 sample-003.png 0.38s 
+[titan] 2026-12-09 01:45:53,028 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 273 sample-006.png 0.22s 
+[titan] 2026-12-09 01:45:53,222 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 274 sample-008.png 0.19s 
+[titan] 2026-12-09 01:45:53,572 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 275 sample-009.png 0.35s 
+[titan] 2026-12-09 01:45:53,895 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 276 sample-011.png 0.32s 
+[titan] 2026-12-09 01:45:54,381 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 277 sample-014.png 0.49s 
+[titan] 2026-12-09 01:45:54,742 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 278 sample-017.png 0.36s 
+[titan] 2026-12-09 01:45:55,025 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 279 sample-020.png 0.28s 
+[titan] 2026-12-09 01:45:55,239 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 280 sample-021.png 0.21s 
+[titan] 2026-12-09 01:45:55,457 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 281 sample-022.png 0.22s 
+[titan] 2026-12-09 01:45:55,738 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 282 sample-024.png 0.28s 
+[titan] 2026-12-09 01:45:55,956 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 283 sample-027.png 0.22s 
+[titan] 2026-12-09 01:45:56,432 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 284 sample-029.png 0.48s 
+[titan] 2026-12-09 01:45:56,808 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 285 sample-030.png 0.38s 
+[titan] 2026-12-09 01:45:57,171 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 286 sample-000.png 0.36s 
+[titan] 2026-12-09 01:45:57,548 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 287 sample-003.png 0.38s 
+[titan] 2026-12-09 01:45:57,763 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 288 sample-006.png 0.22s 
+[titan] 2026-12-09 01:45:57,957 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 289 sample-008.png 0.19s 
+[titan] 2026-12-09 01:45:58,313 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 290 sample-009.png 0.36s 
+[titan] 2026-12-09 01:45:58,640 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 291 sample-011.png 0.33s 
+[titan] 2026-12-09 01:45:59,133 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 292 sample-014.png 0.49s 
+[titan] 2026-12-09 01:45:59,484 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 293 sample-017.png 0.35s 
+[titan] 2026-12-09 01:45:59,766 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 294 sample-020.png 0.28s 
+[titan] 2026-12-09 01:45:59,987 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 295 sample-021.png 0.22s 
+[titan] 2026-12-09 01:46:00,206 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 296 sample-022.png 0.22s 
+[titan] 2026-12-09 01:46:00,486 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 297 sample-024.png 0.28s 
+[titan] 2026-12-09 01:46:00,702 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 298 sample-027.png 0.22s 
+[titan] 2026-12-09 01:46:01,162 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 299 sample-029.png 0.46s 
+[titan] 2026-12-09 01:46:01,540 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 300 sample-030.png 0.38s 
+[titan] 2026-12-09 01:46:01,887 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 301 sample-000.png 0.35s 
+[titan] 2026-12-09 01:46:02,260 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 302 sample-003.png 0.37s 
+[titan] 2026-12-09 01:46:02,471 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 303 sample-006.png 0.21s 
+[titan] 2026-12-09 01:46:02,667 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 304 sample-008.png 0.20s 
+[titan] 2026-12-09 01:46:03,013 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 305 sample-009.png 0.35s 
+[titan] 2026-12-09 01:46:03,338 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 306 sample-011.png 0.32s 
+[titan] 2026-12-09 01:46:03,834 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 307 sample-014.png 0.50s 
+[titan] 2026-12-09 01:46:04,187 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 308 sample-017.png 0.35s 
+[titan] 2026-12-09 01:46:04,475 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 309 sample-020.png 0.29s 
+[titan] 2026-12-09 01:46:04,692 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 310 sample-021.png 0.22s 
+[titan] 2026-12-09 01:46:04,913 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 311 sample-022.png 0.22s 
+[titan] 2026-12-09 01:46:05,200 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 312 sample-024.png 0.29s 
+[titan] 2026-12-09 01:46:05,419 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 313 sample-027.png 0.22s 
+[titan] 2026-12-09 01:46:05,897 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 314 sample-029.png 0.48s 
+[titan] 2026-12-09 01:46:06,277 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 315 sample-030.png 0.38s 
+[titan] 2026-12-09 01:46:06,634 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 316 sample-000.png 0.36s 
+[titan] 2026-12-09 01:46:07,004 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 317 sample-003.png 0.37s 
+[titan] 2026-12-09 01:46:07,218 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 318 sample-006.png 0.21s 
+[titan] 2026-12-09 01:46:07,413 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 319 sample-008.png 0.20s 
+[titan] 2026-12-09 01:46:07,770 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 320 sample-009.png 0.36s 
+[titan] 2026-12-09 01:46:08,101 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 321 sample-011.png 0.33s 
+[titan] 2026-12-09 01:46:08,590 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 322 sample-014.png 0.49s 
+[titan] 2026-12-09 01:46:08,942 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 323 sample-017.png 0.35s 
+[titan] 2026-12-09 01:46:09,226 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 324 sample-020.png 0.28s 
+[titan] 2026-12-09 01:46:09,442 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 325 sample-021.png 0.22s 
+[titan] 2026-12-09 01:46:09,653 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 326 sample-022.png 0.21s 
+[titan] 2026-12-09 01:46:09,941 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 327 sample-024.png 0.29s 
+[titan] 2026-12-09 01:46:10,158 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 328 sample-027.png 0.22s 
+[titan] 2026-12-09 01:46:10,625 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 329 sample-029.png 0.47s 
+[titan] 2026-12-09 01:46:11,003 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 330 sample-030.png 0.38s 
+[titan] 2026-12-09 01:46:11,359 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 331 sample-000.png 0.36s 
+[titan] 2026-12-09 01:46:11,728 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 332 sample-003.png 0.37s 
+[titan] 2026-12-09 01:46:11,946 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 333 sample-006.png 0.22s 
+[titan] 2026-12-09 01:46:12,140 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 334 sample-008.png 0.19s 
+[titan] 2026-12-09 01:46:12,499 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 335 sample-009.png 0.36s 
+[titan] 2026-12-09 01:46:12,829 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 336 sample-011.png 0.33s 
+[titan] 2026-12-09 01:46:13,328 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 337 sample-014.png 0.50s 
+[titan] 2026-12-09 01:46:13,680 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 338 sample-017.png 0.35s 
+[titan] 2026-12-09 01:46:13,960 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 339 sample-020.png 0.28s 
+[titan] 2026-12-09 01:46:14,172 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 340 sample-021.png 0.21s 
+[titan] 2026-12-09 01:46:14,391 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 341 sample-022.png 0.22s 
+[titan] 2026-12-09 01:46:14,673 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 342 sample-024.png 0.28s 
+[titan] 2026-12-09 01:46:14,890 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 343 sample-027.png 0.22s 
+[titan] 2026-12-09 01:46:15,361 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 344 sample-029.png 0.47s 
+[titan] 2026-12-09 01:46:15,735 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 345 sample-030.png 0.37s 
+[titan] 2026-12-09 01:46:16,089 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 346 sample-000.png 0.35s 
+[titan] 2026-12-09 01:46:16,462 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 347 sample-003.png 0.37s 
+[titan] 2026-12-09 01:46:16,678 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 348 sample-006.png 0.22s 
+[titan] 2026-12-09 01:46:16,873 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 349 sample-008.png 0.20s 
+[titan] 2026-12-09 01:46:17,226 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 350 sample-009.png 0.35s 
+[titan] 2026-12-09 01:46:17,557 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 351 sample-011.png 0.33s 
+[titan] 2026-12-09 01:46:18,053 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 352 sample-014.png 0.50s 
+[titan] 2026-12-09 01:46:18,410 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 353 sample-017.png 0.36s 
+[titan] 2026-12-09 01:46:18,701 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 354 sample-020.png 0.29s 
+[titan] 2026-12-09 01:46:18,919 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 355 sample-021.png 0.22s 
+[titan] 2026-12-09 01:46:19,135 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 356 sample-022.png 0.22s 
+[titan] 2026-12-09 01:46:19,415 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 357 sample-024.png 0.28s 
+[titan] 2026-12-09 01:46:19,630 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 358 sample-027.png 0.21s 
+[titan] 2026-12-09 01:46:20,096 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 359 sample-029.png 0.47s 
+[titan] 2026-12-09 01:46:20,473 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 360 sample-030.png 0.38s 
+[titan] 2026-12-09 01:46:20,833 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 361 sample-000.png 0.36s 
+[titan] 2026-12-09 01:46:21,204 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 362 sample-003.png 0.37s 
+[titan] 2026-12-09 01:46:21,421 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 363 sample-006.png 0.22s 
+[titan] 2026-12-09 01:46:21,616 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 364 sample-008.png 0.19s 
+[titan] 2026-12-09 01:46:21,965 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 365 sample-009.png 0.35s 
+[titan] 2026-12-09 01:46:22,300 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 366 sample-011.png 0.33s 
+[titan] 2026-12-09 01:46:22,789 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 367 sample-014.png 0.49s 
+[titan] 2026-12-09 01:46:23,137 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 368 sample-017.png 0.35s 
+[titan] 2026-12-09 01:46:23,424 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 369 sample-020.png 0.29s 
+[titan] 2026-12-09 01:46:23,641 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 370 sample-021.png 0.22s 
+[titan] 2026-12-09 01:46:23,856 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 371 sample-022.png 0.21s 
+[titan] 2026-12-09 01:46:24,144 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 372 sample-024.png 0.29s 
+[titan] 2026-12-09 01:46:24,362 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 373 sample-027.png 0.22s 
+[titan] 2026-12-09 01:46:24,837 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 374 sample-029.png 0.47s 
+[titan] 2026-12-09 01:46:25,209 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 375 sample-030.png 0.37s 
+[titan] 2026-12-09 01:46:25,560 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 376 sample-000.png 0.35s 
+[titan] 2026-12-09 01:46:25,932 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 377 sample-003.png 0.37s 
+[titan] 2026-12-09 01:46:26,151 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 378 sample-006.png 0.22s 
+[titan] 2026-12-09 01:46:26,343 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 379 sample-008.png 0.19s 
+[titan] 2026-12-09 01:46:26,694 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 380 sample-009.png 0.35s 
+[titan] 2026-12-09 01:46:27,030 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 381 sample-011.png 0.34s 
+[titan] 2026-12-09 01:46:27,521 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 382 sample-014.png 0.49s 
+[titan] 2026-12-09 01:46:27,879 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 383 sample-017.png 0.36s 
+[titan] 2026-12-09 01:46:28,168 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 384 sample-020.png 0.29s 
+[titan] 2026-12-09 01:46:28,385 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 385 sample-021.png 0.22s 
+[titan] 2026-12-09 01:46:28,604 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 386 sample-022.png 0.22s 
+[titan] 2026-12-09 01:46:28,891 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 387 sample-024.png 0.29s 
+[titan] 2026-12-09 01:46:29,110 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 388 sample-027.png 0.22s 
+[titan] 2026-12-09 01:46:29,578 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 389 sample-029.png 0.47s 
+[titan] 2026-12-09 01:46:29,957 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 390 sample-030.png 0.38s 
+[titan] 2026-12-09 01:46:30,312 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 391 sample-000.png 0.35s 
+[titan] 2026-12-09 01:46:30,693 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 392 sample-003.png 0.38s 
+[titan] 2026-12-09 01:46:30,907 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 393 sample-006.png 0.21s 
+[titan] 2026-12-09 01:46:31,101 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 394 sample-008.png 0.19s 
+[titan] 2026-12-09 01:46:31,457 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 395 sample-009.png 0.36s 
+[titan] 2026-12-09 01:46:31,790 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 396 sample-011.png 0.33s 
+[titan] 2026-12-09 01:46:32,288 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 397 sample-014.png 0.50s 
+[titan] 2026-12-09 01:46:32,646 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 398 sample-017.png 0.36s 
+[titan] 2026-12-09 01:46:32,935 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 399 sample-020.png 0.29s 
+[titan] 2026-12-09 01:46:33,152 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 400 sample-021.png 0.22s 
+[titan] 2026-12-09 01:46:33,373 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 401 sample-022.png 0.22s 
+[titan] 2026-12-09 01:46:33,663 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 402 sample-024.png 0.29s 
+[titan] 2026-12-09 01:46:33,876 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 403 sample-027.png 0.21s 
+[titan] 2026-12-09 01:46:34,351 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 404 sample-029.png 0.47s 
+[titan] 2026-12-09 01:46:34,732 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 405 sample-030.png 0.38s 
+[titan] 2026-12-09 01:46:35,095 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 406 sample-000.png 0.36s 
+[titan] 2026-12-09 01:46:35,479 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 407 sample-003.png 0.38s 
+[titan] 2026-12-09 01:46:35,694 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 408 sample-006.png 0.22s 
+[titan] 2026-12-09 01:46:35,888 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 409 sample-008.png 0.19s 
+[titan] 2026-12-09 01:46:36,244 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 410 sample-009.png 0.36s 
+[titan] 2026-12-09 01:46:36,571 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 411 sample-011.png 0.33s 
+[titan] 2026-12-09 01:46:37,070 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 412 sample-014.png 0.50s 
+[titan] 2026-12-09 01:46:37,424 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 413 sample-017.png 0.35s 
+[titan] 2026-12-09 01:46:37,707 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 414 sample-020.png 0.28s 
+[titan] 2026-12-09 01:46:37,921 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 415 sample-021.png 0.21s 
+[titan] 2026-12-09 01:46:38,135 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 416 sample-022.png 0.21s 
+[titan] 2026-12-09 01:46:38,423 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 417 sample-024.png 0.29s 
+[titan] 2026-12-09 01:46:38,642 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 418 sample-027.png 0.22s 
+[titan] 2026-12-09 01:46:39,112 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 419 sample-029.png 0.47s 
+[titan] 2026-12-09 01:46:39,487 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 420 sample-030.png 0.37s 
+[titan] 2026-12-09 01:46:39,843 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 421 sample-000.png 0.36s 
+[titan] 2026-12-09 01:46:40,221 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 422 sample-003.png 0.38s 
+[titan] 2026-12-09 01:46:40,441 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 423 sample-006.png 0.22s 
+[titan] 2026-12-09 01:46:40,633 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 424 sample-008.png 0.19s 
+[titan] 2026-12-09 01:46:40,990 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 425 sample-009.png 0.36s 
+[titan] 2026-12-09 01:46:41,325 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 426 sample-011.png 0.34s 
+[titan] 2026-12-09 01:46:41,815 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 427 sample-014.png 0.49s 
+[titan] 2026-12-09 01:46:42,167 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 428 sample-017.png 0.35s 
+[titan] 2026-12-09 01:46:42,459 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 429 sample-020.png 0.29s 
+[titan] 2026-12-09 01:46:42,671 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 430 sample-021.png 0.21s 
+[titan] 2026-12-09 01:46:42,887 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 431 sample-022.png 0.22s 
+[titan] 2026-12-09 01:46:43,167 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 432 sample-024.png 0.28s 
+[titan] 2026-12-09 01:46:43,382 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 433 sample-027.png 0.21s 
+[titan] 2026-12-09 01:46:43,856 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 434 sample-029.png 0.47s 
+[titan] 2026-12-09 01:46:44,235 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 435 sample-030.png 0.38s 
+[titan] 2026-12-09 01:46:44,590 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 436 sample-000.png 0.35s 
+[titan] 2026-12-09 01:46:44,975 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 437 sample-003.png 0.39s 
+[titan] 2026-12-09 01:46:45,188 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 438 sample-006.png 0.21s 
+[titan] 2026-12-09 01:46:45,382 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 439 sample-008.png 0.19s 
+[titan] 2026-12-09 01:46:45,727 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 440 sample-009.png 0.35s 
+[titan] 2026-12-09 01:46:46,049 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 441 sample-011.png 0.32s 
+[titan] 2026-12-09 01:46:46,545 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 442 sample-014.png 0.50s 
+[titan] 2026-12-09 01:46:46,900 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 443 sample-017.png 0.36s 
+[titan] 2026-12-09 01:46:47,190 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 444 sample-020.png 0.29s 
+[titan] 2026-12-09 01:46:47,409 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 445 sample-021.png 0.22s 
+[titan] 2026-12-09 01:46:47,623 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 446 sample-022.png 0.21s 
+[titan] 2026-12-09 01:46:47,912 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 447 sample-024.png 0.29s 
+[titan] 2026-12-09 01:46:48,124 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 448 sample-027.png 0.21s 
+[titan] 2026-12-09 01:46:48,601 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 449 sample-029.png 0.48s 
+[titan] 2026-12-09 01:46:48,983 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 450 sample-030.png 0.38s 
+[titan] 2026-12-09 01:46:49,341 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 451 sample-000.png 0.36s 
+[titan] 2026-12-09 01:46:49,715 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 452 sample-003.png 0.37s 
+[titan] 2026-12-09 01:46:49,935 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 453 sample-006.png 0.22s 
+[titan] 2026-12-09 01:46:50,123 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 454 sample-008.png 0.19s 
+[titan] 2026-12-09 01:46:50,482 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 455 sample-009.png 0.36s 
+[titan] 2026-12-09 01:46:50,811 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 456 sample-011.png 0.33s 
+[titan] 2026-12-09 01:46:51,302 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 457 sample-014.png 0.49s 
+[titan] 2026-12-09 01:46:51,663 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 458 sample-017.png 0.36s 
+[titan] 2026-12-09 01:46:51,951 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 459 sample-020.png 0.29s 
+[titan] 2026-12-09 01:46:52,169 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 460 sample-021.png 0.22s 
+[titan] 2026-12-09 01:46:52,382 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 461 sample-022.png 0.21s 
+[titan] 2026-12-09 01:46:52,672 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 462 sample-024.png 0.29s 
+[titan] 2026-12-09 01:46:52,890 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 463 sample-027.png 0.22s 
+[titan] 2026-12-09 01:46:53,347 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 464 sample-029.png 0.46s 
+[titan] 2026-12-09 01:46:53,721 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 465 sample-030.png 0.37s 
+[titan] 2026-12-09 01:46:54,083 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 466 sample-000.png 0.36s 
+[titan] 2026-12-09 01:46:54,456 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 467 sample-003.png 0.37s 
+[titan] 2026-12-09 01:46:54,669 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 468 sample-006.png 0.21s 
+[titan] 2026-12-09 01:46:54,861 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 469 sample-008.png 0.19s 
+[titan] 2026-12-09 01:46:55,218 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 470 sample-009.png 0.36s 
+[titan] 2026-12-09 01:46:55,550 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 471 sample-011.png 0.33s 
+[titan] 2026-12-09 01:46:56,048 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 472 sample-014.png 0.50s 
+[titan] 2026-12-09 01:46:56,399 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 473 sample-017.png 0.35s 
+[titan] 2026-12-09 01:46:56,683 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 474 sample-020.png 0.28s 
+[titan] 2026-12-09 01:46:56,895 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 475 sample-021.png 0.21s 
+[titan] 2026-12-09 01:46:57,114 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 476 sample-022.png 0.22s 
+[titan] 2026-12-09 01:46:57,400 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 477 sample-024.png 0.29s 
+[titan] 2026-12-09 01:46:57,618 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 478 sample-027.png 0.22s 
+[titan] 2026-12-09 01:46:58,095 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 479 sample-029.png 0.48s 
+[titan] 2026-12-09 01:46:58,474 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 480 sample-030.png 0.38s 
+[titan] 2026-12-09 01:46:58,837 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 481 sample-000.png 0.36s 
+[titan] 2026-12-09 01:46:59,207 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 482 sample-003.png 0.37s 
+[titan] 2026-12-09 01:46:59,423 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 483 sample-006.png 0.22s 
+[titan] 2026-12-09 01:46:59,616 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 484 sample-008.png 0.19s 
+[titan] 2026-12-09 01:46:59,976 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 485 sample-009.png 0.36s 
+[titan] 2026-12-09 01:47:00,302 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 486 sample-011.png 0.33s 
+[titan] 2026-12-09 01:47:00,799 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 487 sample-014.png 0.50s 
+[titan] 2026-12-09 01:47:01,156 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 488 sample-017.png 0.36s 
+[titan] 2026-12-09 01:47:01,442 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 489 sample-020.png 0.29s 
+[titan] 2026-12-09 01:47:01,662 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 490 sample-021.png 0.22s 
+[titan] 2026-12-09 01:47:01,880 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 491 sample-022.png 0.22s 
+[titan] 2026-12-09 01:47:02,168 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 492 sample-024.png 0.29s 
+[titan] 2026-12-09 01:47:02,381 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 493 sample-027.png 0.21s 
+[titan] 2026-12-09 01:47:02,847 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 494 sample-029.png 0.47s 
+[titan] 2026-12-09 01:47:03,219 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 495 sample-030.png 0.37s 
+[titan] 2026-12-09 01:47:03,576 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 496 sample-000.png 0.36s 
+[titan] 2026-12-09 01:47:03,959 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 497 sample-003.png 0.38s 
+[titan] 2026-12-09 01:47:04,174 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 498 sample-006.png 0.22s 
+[titan] 2026-12-09 01:47:04,368 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 499 sample-008.png 0.19s 
+[titan] 2026-12-09 01:47:04,719 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 500 sample-009.png 0.35s 
+[titan] 2026-12-09 01:47:05,051 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 501 sample-011.png 0.33s 
+[titan] 2026-12-09 01:47:05,545 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 502 sample-014.png 0.49s 
+[titan] 2026-12-09 01:47:05,898 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 503 sample-017.png 0.35s 
+[titan] 2026-12-09 01:47:06,177 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 504 sample-020.png 0.28s 
+[titan] 2026-12-09 01:47:06,397 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 505 sample-021.png 0.22s 
+[titan] 2026-12-09 01:47:06,615 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 506 sample-022.png 0.22s 
+[titan] 2026-12-09 01:47:06,902 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 507 sample-024.png 0.29s 
+[titan] 2026-12-09 01:47:07,118 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 508 sample-027.png 0.22s 
+[titan] 2026-12-09 01:47:07,587 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 509 sample-029.png 0.47s 
+[titan] 2026-12-09 01:47:07,960 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 510 sample-030.png 0.37s 
+[titan] 2026-12-09 01:47:08,320 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 511 sample-000.png 0.36s 
+[titan] 2026-12-09 01:47:08,698 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 512 sample-003.png 0.38s 
+[titan] 2026-12-09 01:47:08,914 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 513 sample-006.png 0.22s 
+[titan] 2026-12-09 01:47:09,110 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 514 sample-008.png 0.20s 
+[titan] 2026-12-09 01:47:09,461 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 515 sample-009.png 0.35s 
+[titan] 2026-12-09 01:47:09,790 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 516 sample-011.png 0.33s 
+[titan] 2026-12-09 01:47:10,282 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 517 sample-014.png 0.49s 
+[titan] 2026-12-09 01:47:10,644 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 518 sample-017.png 0.36s 
+[titan] 2026-12-09 01:47:10,927 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 519 sample-020.png 0.28s 
+[titan] 2026-12-09 01:47:11,146 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 520 sample-021.png 0.22s 
+[titan] 2026-12-09 01:47:11,364 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 521 sample-022.png 0.22s 
+[titan] 2026-12-09 01:47:11,654 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 522 sample-024.png 0.29s 
+[titan] 2026-12-09 01:47:11,871 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 523 sample-027.png 0.22s 
+[titan] 2026-12-09 01:47:12,335 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 524 sample-029.png 0.46s 
+[titan] 2026-12-09 01:47:12,705 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 525 sample-030.png 0.37s 
+[titan] 2026-12-09 01:47:13,061 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 526 sample-000.png 0.36s 
+[titan] 2026-12-09 01:47:13,437 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 527 sample-003.png 0.38s 
+[titan] 2026-12-09 01:47:13,656 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 528 sample-006.png 0.22s 
+[titan] 2026-12-09 01:47:13,850 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 529 sample-008.png 0.19s 
+[titan] 2026-12-09 01:47:14,210 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 530 sample-009.png 0.36s 
+[titan] 2026-12-09 01:47:14,534 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 531 sample-011.png 0.32s 
+[titan] 2026-12-09 01:47:15,026 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 532 sample-014.png 0.49s 
+[titan] 2026-12-09 01:47:15,380 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 533 sample-017.png 0.35s 
+[titan] 2026-12-09 01:47:15,666 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 534 sample-020.png 0.29s 
+[titan] 2026-12-09 01:47:15,879 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 535 sample-021.png 0.21s 
+[titan] 2026-12-09 01:47:16,099 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 536 sample-022.png 0.22s 
+[titan] 2026-12-09 01:47:16,380 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 537 sample-024.png 0.28s 
+[titan] 2026-12-09 01:47:16,593 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 538 sample-027.png 0.21s 
+[titan] 2026-12-09 01:47:17,065 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 539 sample-029.png 0.47s 
+[titan] 2026-12-09 01:47:17,444 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 540 sample-030.png 0.38s 
+[titan] 2026-12-09 01:47:17,805 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 541 sample-000.png 0.36s 
+[titan] 2026-12-09 01:47:18,186 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 542 sample-003.png 0.38s 
+[titan] 2026-12-09 01:47:18,402 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 543 sample-006.png 0.22s 
+[titan] 2026-12-09 01:47:18,598 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 544 sample-008.png 0.20s 
+[titan] 2026-12-09 01:47:18,953 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 545 sample-009.png 0.36s 
+[titan] 2026-12-09 01:47:19,284 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 546 sample-011.png 0.33s 
+[titan] 2026-12-09 01:47:19,780 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 547 sample-014.png 0.50s 
+[titan] 2026-12-09 01:47:20,139 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 548 sample-017.png 0.36s 
+[titan] 2026-12-09 01:47:20,423 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 549 sample-020.png 0.28s 
+[titan] 2026-12-09 01:47:20,643 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 550 sample-021.png 0.22s 
+[titan] 2026-12-09 01:47:20,862 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 551 sample-022.png 0.22s 
+[titan] 2026-12-09 01:47:21,143 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 552 sample-024.png 0.28s 
+[titan] 2026-12-09 01:47:21,360 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 553 sample-027.png 0.22s 
+[titan] 2026-12-09 01:47:21,831 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 554 sample-029.png 0.47s 
+[titan] 2026-12-09 01:47:22,214 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 555 sample-030.png 0.38s 
+[titan] 2026-12-09 01:47:22,572 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 556 sample-000.png 0.36s 
+[titan] 2026-12-09 01:47:22,951 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 557 sample-003.png 0.38s 
+[titan] 2026-12-09 01:47:23,168 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 558 sample-006.png 0.22s 
+[titan] 2026-12-09 01:47:23,365 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 559 sample-008.png 0.20s 
+[titan] 2026-12-09 01:47:23,718 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 560 sample-009.png 0.35s 
+[titan] 2026-12-09 01:47:24,049 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 561 sample-011.png 0.33s 
+[titan] 2026-12-09 01:47:24,546 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 562 sample-014.png 0.50s 
+[titan] 2026-12-09 01:47:24,910 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 563 sample-017.png 0.36s 
+[titan] 2026-12-09 01:47:25,191 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 564 sample-020.png 0.28s 
+[titan] 2026-12-09 01:47:25,409 - root - INFO - 127.0.0.1 "POST /generate HTTP/1.1" 200 -
+[infer] req 565 sample-021.png 0.22s 
+[infer] done: 565 requests in 180s
