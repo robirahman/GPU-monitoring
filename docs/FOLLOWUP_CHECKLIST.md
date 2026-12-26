@@ -132,6 +132,8 @@ not useful training time. Historical job identities remain provisional.
 
 ## Additional learning workloads
 
+Costed draft covering this section and the next: [new workloads to record](new_workloads_2026-12-26/README.md).
+
 - [ ] Collect production dense and MoE training with combined DP/TP/PP and
   context parallelism, using an implementation independent of the custom probes.
 - [ ] Cover communication overlap, activation recomputation/checkpointing, CPU

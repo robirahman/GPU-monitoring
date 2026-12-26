@@ -47,8 +47,8 @@ All-feature models; the full table with shape-only, AUC and intervals is `tables
 - TPU to Trainium2 works only when the same workload programs were run on both.
 - Thin data: MI300X has 31 labeled training windows from 4 families (its evasion runs have no step logs). The TPU, RX 9070 XT and
   Trainium2 sets have 3, 6 and 3 families containing training. Treat those rows as rough.
-- Trainium2 is read from the unmerged `trainium` branch. Its `trnT4_advtrain_satfiller_only` runs logged zero training steps but the
-  name rule labels them training; they are scored here as not training.
+- Trainium2 was read from the `trainium` branch before it was merged. Its `trnT4_advtrain_satfiller_only` runs logged zero training steps
+  and are scored here as not training. The name rule called them training at the time; it was fixed in the merge.
 
 ## 3. More kinds of workload help, at equal training volume
 
@@ -70,6 +70,6 @@ Scoring on the H200 follow-up recordings: the repo holds their events and metada
 
 Set `UNSEEN_WORK` to a scratch directory with a `work/` subfolder and run from `scripts/`: `build_raw`, `build_rest_raw`, `build_rest_events`,
 `build_win 3`, `build_stream 3`, `build_trn`, `prep_transfer`, then `blocks 0 1 shape`, `assemble`, `compare`, `matched`, `bootstrap`;
-`transfer {AMD,TPU,NVIDIA}`, `transfer_report`; `curve {0,1,2}`, `curve_report`. `build_trn` expects `data/trainium` from the
-`trainium` branch under `$UNSEEN_WORK/trn/`. `fastfeat.py` is a faster copy of the repo's feature code; `check_fast.py` compares the two
+`transfer {AMD,TPU,NVIDIA}`, `transfer_report`; `curve {0,1,2}`, `curve_report`. `build_trn` expects a copy of
+`data/trainium` under `$UNSEEN_WORK/trn/`. `fastfeat.py` is a faster copy of the repo's feature code; `check_fast.py` compares the two
 (81 windows, five chip types, no mismatches).

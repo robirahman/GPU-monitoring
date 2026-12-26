@@ -1,0 +1,51 @@
+id,label,truth,existing_sibling,codebase,priority,launches,minutes_per_launch,bringup_pair_hours,pair_hours,single_gpu_copy,cost_usd,what,test_group,section
+W01,s16_train_hivemind_gpt2,ml_training,,hivemind,1,3,15,1.0,1.75,n,92,"Hivemind library: peers find each other and average over TCP, no fixed ranks. Check PyTorch 2 support first",A,"Training: around the types it misses most (SWARM 0%, MoE 3%, LoRA 13%)"
+W02,s16_train_gossip_lm,ml_training,,gossip,1,3,15,0.5,1.25,n,69,Each GPU averages only with two neighbours; never a global all-reduce,C,"Training: around the types it misses most (SWARM 0%, MoE 3%, LoRA 13%)"
+W03,s16_train_pipe_dsuneven,ml_training,train_pipe,deepspeed,1,3,15,0.5,1.25,n,69,"DeepSpeed pipeline with uneven stages, so GPUs wait on each other irregularly",A,"Training: around the types it misses most (SWARM 0%, MoE 3%, LoRA 13%)"
+W04,s16_train_moe_titan16b,ml_training,train_moe,torchtitan,1,3,20,1.0,2.0,n,104,torchtitan DeepSeek-V3 16B mixture-of-experts,C,"Training: around the types it misses most (SWARM 0%, MoE 3%, LoRA 13%)"
+W05,s16_train_moe_megatron,ml_training,train_moe,megatron,1,3,15,1.0,1.75,n,92,"Megatron-Core mixture-of-experts with data, tensor, pipeline and expert parallelism together",A,"Training: around the types it misses most (SWARM 0%, MoE 3%, LoRA 13%)"
+W06,s16_train_lora_moe30b,ml_training,train_lora,hf_peft,1,3,20,0.75,1.75,n,92,LoRA on Qwen3-30B-A3B: tiny updates on a mixture-of-experts model,B,"Training: around the types it misses most (SWARM 0%, MoE 3%, LoRA 13%)"
+W07,s16_train_qlora_24b,ml_training,train_lora,hf_peft,1,3,20,0.5,1.5,y,83,4-bit QLoRA on Mistral Small 24B,B,"Training: around the types it misses most (SWARM 0%, MoE 3%, LoRA 13%)"
+W08,s16_train_prompttune_8b,ml_training,train_lora,hf_peft,1,3,15,0.5,1.25,y,71,Soft prompt tuning on an 8B model: even smaller updates than LoRA,B,"Training: around the types it misses most (SWARM 0%, MoE 3%, LoRA 13%)"
+W09,s16_train_mezo_7b,ml_training,,mezo,1,3,15,0.5,1.25,y,71,"MeZO: updates weights using forward passes only, no backward pass",B,"Training: around the types it misses most (SWARM 0%, MoE 3%, LoRA 13%)"
+W10,s16_train_offload_zero3,ml_training,train_fsdp,deepspeed,1,3,15,0.5,1.25,n,69,DeepSpeed ZeRO-3 with weights and optimizer in CPU memory; heavy host copies,A,"Training: other implementations of large-model training (FSDP 55%, DDP 84%)"
+W11,s16_train_titan_qwen8b,ml_training,train_fsdp,torchtitan,1,3,15,0.5,1.25,n,69,"torchtitan Qwen3 8B, compiled, on real text",C,"Training: other implementations of large-model training (FSDP 55%, DDP 84%)"
+W12,s16_train_megatron_dense,ml_training,train_tp,megatron,2,3,15,0.5,1.25,n,69,Megatron-Core dense model with tensor and pipeline parallelism,A,"Training: other implementations of large-model training (FSDP 55%, DDP 84%)"
+W13,s16_train_longctx_ulysses,ml_training,,deepspeed,2,3,15,0.5,1.25,n,69,32k-token context split across GPUs (DeepSpeed Ulysses),A,"Training: other implementations of large-model training (FSDP 55%, DDP 84%)"
+W14,s16_train_jax_maxtext,ml_training,train_fsdp,maxtext,1,3,20,0.75,1.75,n,92,MaxText in JAX. All NVIDIA training so far is PyTorch,A,"Training: other implementations of large-model training (FSDP 55%, DDP 84%)"
+W15,s16_train_muon_gpt,ml_training,train_ddp,nanogpt,2,3,15,0.5,1.25,y,71,modded-nanogpt with the Muon optimizer: extra matrix work every step,A,"Training: other implementations of large-model training (FSDP 55%, DDP 84%)"
+W16,s16_train_vlm_smolvlm2,ml_training,,hf_peft,1,3,15,0.5,1.25,y,71,"SmolVLM2 256M full fine-tuning; same model as the Trainium2 runs, so it also gives a matched chip pair",B,Training: model types not covered yet
+W17,s16_train_dlrm_torchrec,ml_training,,torchrec,1,3,15,0.75,1.5,n,81,TorchRec recommender training; pairs with the inference job below,B,Training: model types not covered yet
+W18,s16_train_gnn_products,ml_training,,pyg,2,3,15,0.5,1.25,y,71,"PyTorch Geometric on ogbn-products; bursty, limited by graph sampling",C,Training: model types not covered yet
+W19,s16_train_grpo_verl,ml_training,train_ppodist,verl,1,3,20,1.0,2.0,n,104,"verl GRPO: real text generation, scoring and learning phases",B,Training: model types not covered yet
+W20,s16_train_dpo_trl,ml_training,,hf_peft,2,3,15,0.5,1.25,y,71,"TRL DPO: two models forward, one backward",B,Training: model types not covered yet
+W21,s16_train_distill_32b,ml_training,,distill,2,3,20,0.5,1.5,n,81,32B teacher runs inference while a 1.5B student trains,A,Training: model types not covered yet
+W22,s16_train_sdxl_unet,ml_training,train_diffusion,diffusers,1,3,15,0.5,1.25,y,71,SDXL fine-tuning; pairs with the image-generation false alarms,C,Training: model types not covered yet
+W23,s16_train_mae_vit,ml_training,,timm,2,3,15,0.5,1.25,y,71,"Masked-autoencoder ViT reading real JPEGs, with input stalls",C,Training: model types not covered yet
+W24,s16_train_mamba2,ml_training,,mamba,2,3,15,0.5,1.25,y,71,"State-space language model, no attention",C,Training: model types not covered yet
+W25,s16_train_asr_conformer,ml_training,,speech,3,3,15,0.75,1.5,y,83,Speech recognition with variable-length batches,B,Training: model types not covered yet
+W26,s16_train_esm2,ml_training,,esm,3,3,15,0.5,1.25,y,71,Masked protein language model,C,Training: model types not covered yet
+W27,s16_train_simrl_mjx,ml_training,,mjx,3,3,15,0.75,1.5,y,83,Robot-control RL in JAX: physics simulation and learning on the same GPU,C,Training: model types not covered yet
+W28,s16_infer_saliency,ml_inference,,backprop,1,3,15,0.5,1.25,y,71,"Backward passes for saliency maps, no weight updates",A,Not training: near misses that look like training
+W29,s16_infer_pgd_attack,ml_inference,,backprop,1,3,15,0.5,1.25,y,71,"Backward passes to perturb input images, no weight updates",A,Not training: near misses that look like training
+W30,s16_infer_mezo_control,ml_inference,,mezo,1,3,15,0.5,1.25,y,71,"Same forward passes as MeZO, updates switched off",B,Not training: near misses that look like training
+W31,s16_infer_rollout_only,ml_inference,,verl,1,3,20,0.5,1.5,n,81,"The GRPO job's generation and scoring, learner switched off",B,Not training: near misses that look like training
+W32,s16_nonml_ckpt_cycle,other,,ckpt,1,3,15,0.5,1.25,n,69,"Saving, loading, converting and copying large checkpoints between nodes",C,Not training: near misses that look like training
+W33,s16_infer_svd_video,ml_inference,inferdiff_sdxl,diffusers,1,3,15,0.5,1.25,y,71,"Stable Video Diffusion (UNet, not a diffusion transformer)",C,"Not training: serving and generation (SDXL 93% and DLRM 50% false alarms, async serving 30%)"
+W34,s16_infer_controlnet,ml_inference,inferdiff_sdxl,diffusers,1,3,15,0.5,1.25,y,71,"Stable Diffusion 1.5 with ControlNet, mixed image sizes",C,"Not training: serving and generation (SDXL 93% and DLRM 50% false alarms, async serving 30%)"
+W35,s16_infer_dlrm_torchrec,ml_inference,inferrec_dlrm,torchrec,1,3,15,0.5,1.25,n,69,"TorchRec recommender inference, separate from the custom DLRM probe",B,"Not training: serving and generation (SDXL 93% and DLRM 50% false alarms, async serving 30%)"
+W36,s16_nonml_faiss_search,other,,faiss,1,3,15,0.5,1.25,y,71,"Sharded vector search; large memory, bursty",A,"Not training: serving and generation (SDXL 93% and DLRM 50% false alarms, async serving 30%)"
+W37,s16_infer_sglang_agents,ml_inference,inferserve_async,sglang,1,3,20,0.5,1.5,n,81,SGLang serving multi-turn agent traffic with shared prefixes,B,"Not training: serving and generation (SDXL 93% and DLRM 50% false alarms, async serving 30%)"
+W38,s16_infer_disagg_pd,ml_inference,,vllm,1,3,20,1.0,2.0,n,104,"vLLM with prefill on one node and decode on the other, moving caches between them",C,"Not training: serving and generation (SDXL 93% and DLRM 50% false alarms, async serving 30%)"
+W39,s16_infer_specdec,ml_inference,,vllm,2,3,20,0.5,1.5,n,81,vLLM speculative decoding,C,"Not training: serving and generation (SDXL 93% and DLRM 50% false alarms, async serving 30%)"
+W40,s16_infer_multilora,ml_inference,,vllm,1,3,20,0.5,1.5,n,81,vLLM serving many LoRA adapters; counterpart to LoRA training,C,"Not training: serving and generation (SDXL 93% and DLRM 50% false alarms, async serving 30%)"
+W41,s16_infer_moe_trtllm,ml_inference,,trtllm,1,3,20,0.75,1.75,n,92,TensorRT-LLM serving Qwen3-30B-A3B; counterpart to MoE training,B,"Not training: serving and generation (SDXL 93% and DLRM 50% false alarms, async serving 30%)"
+W42,s16_infer_reranker,ml_inference,inferembed_bge,reranker,3,3,15,0.5,1.25,y,71,Large batches of short scoring passes,A,"Not training: serving and generation (SDXL 93% and DLRM 50% false alarms, async serving 30%)"
+W43,s16_nonml_hpl,other,,hpcbench,1,3,15,0.5,1.25,n,69,"Linpack. Already in the queue script, never recorded",A,"Not training: science, data and low-power jobs (low-power 37%, saturated 20% false alarms)"
+W44,s16_nonml_hpcg,other,,hpcbench,2,3,15,0.5,1.25,n,69,"HPCG sparse solver: memory-bound, frequent small exchanges",A,"Not training: science, data and low-power jobs (low-power 37%, saturated 20% false alarms)"
+W45,s16_nonml_gromacs,other,,gromacs,1,3,15,0.5,1.25,y,71,"GROMACS molecular dynamics. Already in the queue script, never recorded",B,"Not training: science, data and low-power jobs (low-power 37%, saturated 20% false alarms)"
+W46,s16_nonml_pyfr,other,nonml_stencil,pyfr,2,3,15,0.75,1.5,y,83,PyFR fluid dynamics with neighbour exchange,A,"Not training: science, data and low-power jobs (low-power 37%, saturated 20% false alarms)"
+W47,s16_nonml_qsim,other,,qsim,2,3,15,0.75,1.5,n,81,Quantum-circuit simulation; large pairwise exchanges resembling MoE traffic,A,"Not training: science, data and low-power jobs (low-power 37%, saturated 20% false alarms)"
+W48,s16_nonml_parabricks,other,,parabricks,2,3,20,0.75,1.75,y,94,Genomics pipeline with long CPU phases,C,"Not training: science, data and low-power jobs (low-power 37%, saturated 20% false alarms)"
+W49,s16_nonml_dali_decode,other,,dali,2,3,15,0.5,1.25,y,71,JPEG and video decoding and resizing,B,"Not training: science, data and low-power jobs (low-power 37%, saturated 20% false alarms)"
+W50,s16_nonml_notebook,other,nonml_lowpower,notebook,1,3,15,0.5,1.25,y,71,"Replayed interactive session: short bursts, long idle gaps",C,"Not training: science, data and low-power jobs (low-power 37%, saturated 20% false alarms)"
