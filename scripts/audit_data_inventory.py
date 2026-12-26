@@ -31,11 +31,11 @@ from classifier.workload_descriptions import describe_workload
 def filename_identity(path):
     stem = Path(path).stem
     stem = re.sub(r"^nic_", "", stem)
-    label = re.split(r"_(?:NVIDIA|AMD|Google_TPU)_", stem)[0]
+    label = re.split(r"_(?:NVIDIA|AMD|Google_TPU|AWS)_", stem)[0]
     if "week4/results/" in str(path) or "week7" in Path(path).parts:
         label = filename_workload_label(path)
     hardware = "unknown"
-    m = re.search(r"_(NVIDIA|AMD|Google_TPU)_(.*)", stem)
+    m = re.search(r"_(NVIDIA|AMD|Google_TPU|AWS)_(.*)", stem)
     if m:
         tail = re.split(r"_[0-9a-f]{8,}(?:_|$)|_\d{8}_\d{6}", m[2])[0]
         hardware = (m[1] + " " + tail).replace("_", " ")

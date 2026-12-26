@@ -41,7 +41,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from classifier.workload_labels import (  # shared by software and physical sensors
     TRAINING_LABELS, INFERENCE_LABELS, OTHER_LABELS, threeway_label, canonical_workload,
 )
-from classifier.data_sources import accelerator_files, read_parquet, resolve_payload, filename_workload_label, pointer, sha256
+from classifier.data_sources import UNPOOLED_COLUMN_PREFIXES, accelerator_files, read_parquet, resolve_payload, filename_workload_label, pointer, sha256
 from classifier.window_labels import resolve_work_events, assign_work_labels, own_intervals
 
 
@@ -177,7 +177,8 @@ def load_all_data(tier=None, extra_files=None) -> pd.DataFrame:
             continue
         # Resolve before reading. Missing objects and bad schemas are fatal,
         # so this function can never silently train on a partial LFS checkout.
-        df = _normalize_columns(read_parquet(p))
+        df = read_parquet(p)
+        df = _normalize_columns(df.drop(columns=[c for c in df if c.startswith(UNPOOLED_COLUMN_PREFIXES)]))
         rel = str(p.relative_to(PROJECT_ROOT))
         if "ts" not in df:
             raise ValueError(f"No timestamp in accelerator input {rel}")

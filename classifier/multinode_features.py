@@ -530,7 +530,9 @@ def sliding_windows_multinode(df, window_sec=30.0, stride_sec=15.0,
 # tpuTMS8). Without the \d* the 4- and 8-slice cells match nothing here and are
 # dropped from the multinode features silently, which is the same failure mode
 # that once discarded "Google TPU v6e" rows without a count.
-_SCOPE_RE = re.compile(r"^(?:smoke_)?(s1|s8|s16|tpuT\d+|tpuTMS\d*)_", re.IGNORECASE)
+# trnT<N> is N NeuronCores of one Trainium device on one host. It arrives as one
+# stream, so N is not a stream count and expected_rank_count must not read it.
+_SCOPE_RE = re.compile(r"^(?:smoke_)?(s1|s8|s16|tpuT\d+|tpuTMS\d*|trnT\d+)_", re.IGNORECASE)
 
 
 def _scope_of(label: str) -> str:
