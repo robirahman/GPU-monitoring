@@ -1,6 +1,6 @@
 """Retrain XGBoost + RF for binary (training vs non-training), 5-fold grouped CV.
 
-Mirrors retrain_fast.py. Writes classifier/results/binary_results.csv with one
+Pooled binary evaluation. Writes classifier/results/binary_results.csv with one
 row per (classifier, window_sec). Plotting is decoupled — see
 plot_accuracy_vs_window_binary.py.
 """

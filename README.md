@@ -1,97 +1,127 @@
 # Detecting Hidden ML Training With Zero-Overhead Telemetry
 
-**Supervised Program for Alignment Research (SPAR), S26 cohort** — mentored by Robi Rahman (MIRI), with Sabiha Tajdari (UVA).
+Can you tell from a GPU's basic readings (power, memory, utilization, clocks) whether it is training an AI model, even when the operator is trying to hide it?
+This repository has the recordings, the detectors, and the programs used to try to fool them.
 
-This repository accompanies an anonymous submission under review at **ICML 2026**. It contains the workload corpus, classifier training pipeline, adversarial-evaluation framework, and figure-generation scripts described in the paper.
+- **Paper:** Rahman and Tajdari, *Detecting Hidden ML Training With Zero-Overhead Telemetry*, NeurIPS 2026: [PDF](report/neurips2026/GPU-telemetry-NeurIPS2026.pdf), [arXiv](https://arxiv.org/abs/2606.19262)
+- **Every workload and evasion strategy, explained:** [docs/workloads_and_evasion_strategies.md](docs/workloads_and_evasion_strategies.md)
 
-- 📄 [`report/adversarial_gpu_monitoring.pdf`](report/adversarial_gpu_monitoring.pdf) — full paper
-- 🌐 [`index.html`](index.html) — project landing page
+## What we know so far
 
-## What's in scope
+- The detector is 98.7% accurate at spotting training across the paper's whole dataset: 9 GPU models and 22 families of evasion strategy.
+- Workloads it has never seen are much harder. Accuracy falls to 12–91% on the most difficult unexpected or disguised ones.
+- On multi-server jobs from unseen workload families, the standard detector catches 33% of training windows at a 1% false alarm rate.
+  A variant that also looks at the shape of the signals catches 60%, but that still has to be confirmed on new programs
+  ([analysis](docs/unseen_workloads_2026-12-26/README.md), [frozen detectors](detectors/pilot_2026-12-30/README.md)).
 
-We evaluate whether **always-available NVML telemetry** can reliably distinguish ML training from other GPU workloads, even when an operator actively tries to disguise the workload. Across 5 rounds of monitor-evader iteration, we evaluate **20 evasion strategy families on 9 GPU models** spanning Ampere through Blackwell.
+## Get the code without 22 GB of data
 
-Headline results:
+The recordings are stored with [Git LFS](https://git-lfs.com). Clone without them, then fetch only what you need:
 
-- **98.58% ± 0.57%** pooled binary accuracy (training vs. rest), macro-F1 = 0.986, on 30 s windows with 5-fold grouped CV — 26,496 windows across 1,404 runs.
-- **97.76% at 5 s** detection latency; 98.35% at 30 s. Real-time monitoring is feasible.
-- **98–100% on multi-GPU DDP evasion** in leave-one-strategy-out evaluation. The governance-relevant case is the most robust.
-- **4.8% mean evasion rate** across 18 non-white-box single-GPU strategies; only one family (white-box LoRA) drops below 50% detection.
-- Cross-validated against external wall-power measurements (TP-Link Tapo P115, n = 13,571 paired readings).
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/robirahman/GPU-monitoring.git
+```
 
-## Repository layout
+```bash
+cd GPU-monitoring && git lfs pull --include "data/bert_sst2_NVIDIA_*"
+```
 
-| Directory | Contents |
+Scoring recordings needs no GPU, only a few packages (Python 3.10 or newer):
+
+```bash
+pip install pandas==2.3.3 scikit-learn==1.7.2 pyarrow scipy
+```
+
+```bash
+python scripts/score_recording.py data/bert_sst2_NVIDIA_*.parquet
+```
+
+Making recordings needs an NVIDIA GPU and the full set of packages. For AMD, see [docs/AMD_PORT.md](docs/AMD_PORT.md).
+
+```bash
+pip install -r requirements_v2.txt
+```
+
+## Try to fool the detector
+
+Useful for projects like the adversarial workload track of Apart Research's
+[AI Verification Grand Challenge](https://apartresearch.com/grand-challenges/ai-verification). This is not the challenge's official test setup.
+
+**1. Record a program.** Give it any label, and put your command after `--`:
+
+```bash
+python scripts/run_workload.py --workload my_disguise -- python my_training_script.py
+```
+
+The recording is saved in `data/`. `python scripts/run_workload.py --list` shows the built-in workloads, which run by name.
+
+**2. Score it.** This prints how many 30-second windows look like training, inference or something else:
+
+```bash
+python scripts/score_recording.py data/my_disguise_*.parquet
+```
+
+**3. Compare with existing attempts.** Each evasion program lists its options with `--help`:
+
+| Program in `workloads/` | Idea |
 |---|---|
-| `workloads/` | All workload scripts. Real ML training (`bert_finetune.py`, `gpt2_finetune.py`, FSDP runners), inference, HPC, mining, rendering, and adversarial evasion strategies (`adversarial_round2.py` … `adversarial_whitebox.py`). |
-| `classifier/` | Two-stage RandomForest training (`twostage.py`), leave-one-strategy-out evaluation (`leave_one_strategy_out.py`), dilution sweep (`eval_dilution_sweep.py`), adversary-defender iteration loop (`adversary_defender_iteration.py`), and physics-based feature extraction. |
-| `analysis/` | Exploratory analysis scripts and one-off plots. |
-| `data/` | Telemetry traces (parquet) and processed feature CSVs. |
-| `report/` | Paper PDF, bibliography (`references.bib`), final figures, and figure-regen scripts (`regen_*.py`, `plot_*.py`). |
-| `scripts/` | CLI entry points (telemetry collection, batch run dispatch). |
-| `notebooks/` | Jupyter notebooks for interactive analysis. |
-| `docs/` | Round-by-round notes (`Round_5_notes.md`, `class_balancing.md`, `wall_power_results.md`, etc.). |
+| `adversarial_training.py`, `adversarial_advanced.py` | Change training's timing, memory use, clocks or batch pattern |
+| `adversarial_round2.py`, `adversarial_composite.py` | Imitate other workloads, react to live readings, or combine tricks |
+| `adversarial_round3.py`, `adversarial_ddp.py` | Hide training steps among inference, on one GPU or several |
+| `adversarial_round4.py` | Exploit gaps found by leaving out one strategy at a time |
+| `adversarial_whitebox.py` | Train large models with full knowledge of the detector |
+| `adversarial_symgemm.py` | Rewrite the backward pass to look like more forward passes |
+| `adversarial_multinode.py`, `adversarial_multinode_pipeline.py` | Disguise training that runs across two servers |
 
-## Setup
+Tips for a convincing result:
 
-```bash
-# Linux/macOS
-python -m venv venv && source venv/bin/activate
-pip install -r requirements_v2.txt
+- **Show that the model still learns.** A disguise that stops training from working hasn't hidden anything.
+- **Record honest inference on the same GPU as well.** The detector makes mistakes there too, especially on hardware it knows less well.
+- **Print a `STEP` line for each training or inference step** (see `workloads/_step.py`), so every window can be labelled by what really ran.
 
-# Windows
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements_v2.txt
-```
+## Rebuild the paper's results
 
-`requirements_v2.txt` is the current pinned set (CUDA 12.x, PyTorch 2.x, pynvml, pandas, scikit-learn, xgboost). The older `requirements.txt` is from the initial Phase 1 literature-review phase and is kept only for archival reasons.
-
-A working NVIDIA GPU with NVML access is required for telemetry collection. Classifier training and figure regeneration run on CPU.
-
-## Common operations
-
-### Collect telemetry while running a workload
+These need all the recordings (`git lfs pull`) and a computer with plenty of memory:
 
 ```bash
-python -m workloads.bert_finetune --gpu 0 --duration 60
-# Telemetry is logged to data/<run_id>.parquet alongside the workload run.
+python -m classifier.twostage --train
 ```
-
-### Run an adversarial evasion strategy
 
 ```bash
-python -m workloads.adversarial_round4 --strategy composite_memmin --gpu 0
-python -m workloads.adversarial_whitebox --strategy lora_diluted --gpu 0
+python -m classifier.leave_one_strategy_out --classifier twostage
 ```
 
-### Train the two-stage classifier
+The `regen_*.py` and `plot_*.py` scripts redraw the figures in `report/figures/`. `regen_roofline.py` and `regen_wall_power_scatter.py` need no recordings.
 
-```bash
-python -m classifier.twostage --windows 30 --features full
+## Where things are
+
+| Folder | Contents |
+|---|---|
+| `workloads/` | Every program we record: training, inference, scientific computing, mining, rendering and evasion attempts |
+| `scripts/` | Recording and scoring tools; `scripts/gcp/` runs two-server collections on Google Cloud |
+| `classifier/` | Feature extraction, detectors, labels and evaluations |
+| `detectors/` | Frozen detectors for tests on new workloads |
+| `data/`, `logs/` | Recordings and the program logs that label them |
+| `docs/` | Results and audits; start with the [data inventory](docs/data_inventory_2026-11-13.md) |
+| `h200_campaign/`, `experiments/`, `sensor_logs/` | Four-sensor H200 recordings and physical-sensor experiments |
+| `week4/`, `week5/`, `week7/` | Early recordings and the programs that made them |
+| `gcs_c_quarantine/`, `gcs_c_excluded_markers/`, `gcs_runs_manifest/` | Records of invalid runs. Don't train on these |
+| `report/` | Paper and figures |
+
+## What to keep in mind
+
+- Results on the recordings used for training look better than they should. Test on programs the detector hasn't seen.
+- Label by what ran, not by a program's name. Windows count as training only if weights were being updated.
+- Most recordings are from NVIDIA GPUs, sampled about once a second. Coverage of AMD, TPU and Trainium is thinner.
+
+## Citing
+
+```bibtex
+@inproceedings{rahman2026detecting,
+  title     = {Detecting Hidden {ML} Training With Zero-Overhead Telemetry},
+  author    = {Rahman, Robi and Tajdari, Sabiha},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026},
+  note      = {arXiv:2606.19262}
+}
 ```
-
-### Leave-one-strategy-out evaluation
-
-```bash
-python -m classifier.leave_one_strategy_out --hold-out whitebox_lora
-```
-
-### Regenerate paper figures
-
-```bash
-python regen_figures.py            # core figures
-python regen_crossgpu_heatmap.py   # cross-GPU transfer
-python regen_wall_power_scatter.py # Tapo validation
-python regen_roofline.py           # roofline corner-case sweep
-```
-
-Figures land in `report/figures/`.
-
-## Citing this work
-
-The paper is currently anonymous under ICML 2026 review. Please cite the report PDF directly if referencing results before deanonymization.
-
-## Threat model and limitations
-
-See `report/adversarial_gpu_monitoring.pdf` §2 (threat model) and §6.5 (HEM requirements). Notable limitations: single-node only (≤ 8 GPUs per node), framework-level evasion only (no custom CUDA-kernel evaders), 1 Hz sampling, NVIDIA hardware only, and only one round of white-box adversarial iteration.

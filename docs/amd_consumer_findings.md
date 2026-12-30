@@ -2,8 +2,8 @@
 
 Comprehensive write-up of the May 2026 local-collection effort on the
 AMD Radeon RX 9070 XT (gfx1201, RDNA 4, 16 GB GDDR6) running Ubuntu
-26.04 with ROCm 7.1 / PyTorch 2.9.1+rocm6.4. Pairs with the cloud
-follow-up plan in [`cross_architecture_extension.md`](cross_architecture_extension.md).
+26.04 with ROCm 7.1 / PyTorch 2.9.1+rocm6.4. The datacenter follow-up is in
+[`mi300x_findings.md`](mi300x_findings.md).
 
 ## TL;DR
 
@@ -276,10 +276,9 @@ detectable even when their average density is low.
 
 ## Next steps
 
-See [`cross_architecture_extension.md`](cross_architecture_extension.md)
-for the phased plan. The next concrete experiment is **Phase 1 (MI300X
-on cloud)** — see [`cloud_mi300x.md`](cloud_mi300x.md). The single
-question to answer: does the richer datacenter telemetry (RDC
+The next experiment was the MI300X on cloud, now done: see
+[`mi300x_findings.md`](mi300x_findings.md). The single question to
+answer was: does the richer datacenter telemetry (RDC
 tensor-core activity, RDC PCIe TX/RX, MI300X's larger HBM footprint
 making memory features more granular) close the WB-L detection gap
 that's so striking on consumer AMD?

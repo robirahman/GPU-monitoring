@@ -145,7 +145,7 @@ create_tpu() {
     --spot \
     --service-account="$TPU_SA"
   # NOTE: the tpu-service-account must exist with tpu.admin/storage.admin/logging/monitoring
-  # (docs/cloud_tpu.md has the one-time create+role-binding loop). --spot uses the ample
+  # (needs a one-time create + role-binding per zone). --spot uses the ample
   # preemptible v6e quota. Spot preempted a v6e-16 at ~35 min in the session -- for a long
   # uninterrupted block prefer the queued-resource variant below.
 }
