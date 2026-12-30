@@ -19,7 +19,7 @@ COMMIT="$(git rev-parse "$REF")"
 # Whitelist, not the whole tree: HEAD is 682 MB (tracked .ncu-rep profiles and
 # collection logs under data/, plus report/ and literature/ PDFs), none of which a
 # compute node reads. These paths are 0.6 MB gzipped.
-read -r -a STAGE_PATHS <<< "${SPAR_STAGE_PATHS:-workloads scripts classifier requirements_v2.txt requirements_gcp_extra.txt requirements_tpu.txt requirements.txt}"
+read -r -a STAGE_PATHS <<< "${SPAR_STAGE_PATHS:-workloads scripts classifier requirements_v2.txt requirements_gcp_extra.txt requirements_pilot.txt requirements_tpu.txt requirements.txt}"
 TAR="$(mktemp -d)/spar_repo.tar.gz"
 git archive --format=tar "$REF" -- "${STAGE_PATHS[@]}" | gzip -9 > "$TAR"
 echo "[stage_repo] $(du -h "$TAR" | cut -f1) at commit ${COMMIT:0:12} -> $* "

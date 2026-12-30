@@ -147,7 +147,7 @@ if [ -n "$existing" ]; then
 fi
 
 # ── 1. Publish the tree the nodes pull (a grant may land hours from now) ──────
-read -r -a STAGE_PATHS <<< "${SPAR_STAGE_PATHS:-workloads scripts classifier requirements_v2.txt requirements_gcp_extra.txt requirements_tpu.txt requirements.txt}"
+read -r -a STAGE_PATHS <<< "${SPAR_STAGE_PATHS:-workloads scripts classifier requirements_v2.txt requirements_gcp_extra.txt requirements_pilot.txt requirements_tpu.txt requirements.txt}"
 COMMIT="$(git rev-parse HEAD)"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 git archive --format=tar HEAD -- "${STAGE_PATHS[@]}" | gzip -9 > "$TMP/spar_repo.tar.gz"

@@ -100,6 +100,11 @@ CELLS = [
     ("s16_train_pipe7b", "ml_training"),
     ("s16_train_contrastive", "ml_training"),
     ("s16_train_diffusion", "ml_training"),
+    # --- 2026-12 pilot. Saliency runs backward passes but never updates weights ---
+    ("s16_train_hivemind_gpt2", "ml_training"),
+    ("s16_train_qlora_24b", "ml_training"),
+    ("s16_infer_saliency", "ml_inference"),
+    ("s16_infer_svd_video", "ml_inference"),
     # --- already in the corpus, routing we depend on ---
     ("s16_train_fsdp1b", "ml_training"),
     ("s16_train_ddp_resnet50", "ml_training"),

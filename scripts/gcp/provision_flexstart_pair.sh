@@ -13,7 +13,7 @@
 #
 # Queue an H100 PAIR on Flex Start (DWS) and let it run the stage UNATTENDED.
 #
-# WHY FLEX START. Measured 2026-09-18 (docs/h100_capacity_2026-09-18.md): we now
+# WHY FLEX START. Measured 2026-09-18: we now
 # hold on-demand H100 quota in 9 regions, and a3-highgpu-8g STANDARD is stocked
 # out in all 18 zones of them -- 18/18 ZONE_RESOURCE_POOL_EXHAUSTED, with
 # `zonesAvailable: ''`. Spot has capacity in 15 zones, but these four cells are
@@ -86,7 +86,7 @@ CTRL="${BUCKET}/runs/${SESSION}/control"
 say() { echo "[$(date -u '+%H:%M:%SZ')] $*"; }
 
 # ── 1. Publish the tree the nodes will pull ──────────────────────────────────
-read -r -a STAGE_PATHS <<< "${SPAR_STAGE_PATHS:-workloads scripts classifier requirements_v2.txt requirements_gcp_extra.txt requirements_tpu.txt requirements.txt}"
+read -r -a STAGE_PATHS <<< "${SPAR_STAGE_PATHS:-workloads scripts classifier requirements_v2.txt requirements_gcp_extra.txt requirements_pilot.txt requirements_tpu.txt requirements.txt}"
 COMMIT="$(git rev-parse HEAD)"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 git archive --format=tar HEAD -- "${STAGE_PATHS[@]}" | gzip -9 > "$TMP/spar_repo.tar.gz"

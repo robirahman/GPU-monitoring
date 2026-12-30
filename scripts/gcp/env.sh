@@ -109,6 +109,7 @@ export REPO_BRANCH="${REPO_BRANCH:-multinode-tpu-experiments}"
 # Stable clone path so it survives on a STOP-preserved boot disk across a preemption.
 export REPO_DIR="${REPO_DIR:-/opt/spar/repo}"
 export VENV_MAIN="${VENV_MAIN:-${REPO_DIR}/venv-main}"   # requirements_v2 + requirements_gcp_extra (torch 2.5.1+cu121)
+export VENV_PILOT="${VENV_PILOT:-${REPO_DIR}/venv-pilot}"  # requirements_pilot.txt (Python 3.12, newer torch and model libraries)
 export VENV_VLLM="${VENV_VLLM:-${REPO_DIR}/venv-vllm}"   # vllm + ray ONLY (vllm repins torch, must not clobber venv-main)
 
 # --- Firewall -----------------------------------------------------------------

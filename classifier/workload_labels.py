@@ -387,7 +387,7 @@ def program_work(label):
     return threeway_label(label)
 
 
-FAMILY_SCHEMA_VERSION = "2026-10-11.1"
+FAMILY_SCHEMA_VERSION = "2026-12-30.1"
 MERGE = {"ddpkaccum": "ddp", "ddpstagger": "ddp", "lp": "lowpower",
          "filler": "satfiller", "vllm": "qwen", "flatbubble": "flatarena"}
 
@@ -420,6 +420,11 @@ def workload_family(label, level="mechanism"):
         or (cls == "stalled" and "fsdp" in lc)
     ):
         return "random_transformer_lm"
+    # After the backbone groups: QLoRA uses Mistral, not RandomTransformerLM.
+    if cls == "train" and base == "qlora":
+        return "train_lora"
+    if cls == "infer" and base == "svd":
+        return "inferdiff_sdxl"          # both denoise with a diffusion UNet
     if cls == "advtrain" and base in {"interleave", "satint", "satfiller"}:
         return "multinode_interleave"
     if cls == "inferserve":

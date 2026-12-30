@@ -20,16 +20,22 @@ new kinds of workload. The rest of the $10,000 plan is at the end; its split is 
 
 ## Before spending anything
 
-- [ ] Freeze and hash both detectors, the 1% threshold and the scoring script.
+- [x] Freeze and hash both detectors, the 1% threshold and the scoring script: [detectors/pilot_2026-12-30](../../detectors/pilot_2026-12-30/README.md).
 - [ ] Confirm the price. Google's two pages disagree for an 8× A100 80GB machine on Flex Start: [$23.04/h](https://cloud.google.com/products/dws/pricing)
       and [$19.20/h](https://cloud.google.com/products/compute/pricing/accelerator-optimized). Costs here use the higher one.
 - [ ] Confirm the A100 80GB quota is still 16, which allows exactly one pair. Flex Start can also mean hours of waiting.
 - [ ] Check that each library installs and supports A100. Only names and general features were checked for this draft.
+      *Pilot, 30 Dec:* the pinned versions in `requirements_pilot.txt` resolve together for a CUDA 12.6 machine. None has run on a GPU yet.
 - [ ] Make every program log a `STEP` line for each piece of work, with the right kind. Without them, mixed jobs get no usable labels, which is
       why the MI300X evasion runs can't be used today.
+      *Pilot, 30 Dec:* done for W01, W07, W28, W33 and W43. **W04 has no program yet.**
 - [ ] Add family rules so new versions group with their siblings (for example `train_qlora` with `train_lora`), and add descriptions.
       Class labels are fine: `build_list.py` checks that every name below routes to the right class.
+      *Pilot, 30 Dec:* done for the same five.
 - [ ] Get each program working on a cheap 2-GPU machine before renting the pair.
+      *Pilot, 30 Dec:* W01, W07, W28 and W33 ran on two CPU processes with tiny stand-in models. Still untested: real model sizes and memory,
+      4-bit loading on a GPU, and the Linpack container at its two new problem sizes.
+- [ ] Download the pilot's models on both machines first with `scripts/gcp/preload_pilot_models.sh` (about 54 GB).
 
 ## Rules for the runs
 

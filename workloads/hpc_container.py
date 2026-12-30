@@ -35,6 +35,11 @@ import subprocess
 import sys
 import time
 
+try:
+    from workloads._step import emit_step
+except ImportError:
+    from _step import emit_step
+
 IMAGES = {
     "hpl": "nvcr.io/nvidia/hpc-benchmarks:24.09",
     "hpcg": "nvcr.io/nvidia/hpc-benchmarks:24.09",
@@ -296,6 +301,9 @@ def main():
     stop = threading.Event()
 
     def _sample():
+        # The benchmark is a black box, so its STEP lines mark the seconds in
+        # which its GPUs were busy rather than individual iterations.
+        node, busy_samples = int(os.environ.get("NODE_RANK", 0)), 0
         while not stop.wait(5.0):
             try:
                 r = run(["nvidia-smi", "--query-gpu=utilization.gpu",
@@ -303,6 +311,9 @@ def main():
                 vals = [int(x) for x in r.stdout.split() if x.strip().isdigit()]
                 if vals:
                     util_samples.append(max(vals))
+                    if max(vals) >= MIN_BUSY_PCT:
+                        busy_samples += 1
+                        emit_step("nonml", busy_samples, passes=0, node=node, util=max(vals))
             except Exception:
                 pass
 

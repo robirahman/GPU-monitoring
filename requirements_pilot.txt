@@ -1,0 +1,21 @@
+# Libraries for the 2026-12 pilot workloads. Install into their own environment
+# (venv-pilot, Python 3.11 or newer): these versions need a newer PyTorch than the
+# 2.5.1 in requirements_v2.txt. scripts/gcp/bootstrap_node.sh does this on nodes.
+#     uv venv --python 3.12 venv-pilot
+#     uv pip install --python venv-pilot/bin/python \
+#         --index-strategy unsafe-best-match -r requirements_pilot.txt
+#
+# Don't raise torch without checking Hivemind: 1.1.12 uses torch.jit.script, which
+# is gone in torch 2.16, so `import hivemind` fails there.
+--index-url https://download.pytorch.org/whl/cu126
+--extra-index-url https://pypi.org/simple
+torch==2.9.1
+torchvision==0.24.1
+transformers==5.27.1
+accelerate==1.16.0
+peft==0.22.0
+bitsandbytes==0.51.0
+diffusers==0.44.0
+hivemind==1.1.12
+sentencepiece==0.2.3
+psutil==7.2.2

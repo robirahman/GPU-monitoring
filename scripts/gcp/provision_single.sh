@@ -70,7 +70,7 @@ done
 _free_kb="$(df -Pk /tmp | awk 'NR==2{print $4}')"
 [ "${_free_kb:-0}" -lt 102400 ] && { say "FATAL: only $((_free_kb/1024)) MB free on /tmp"; exit 1; }
 
-read -r -a STAGE_PATHS <<< "${SPAR_STAGE_PATHS:-workloads scripts classifier requirements_v2.txt requirements_gcp_extra.txt requirements_tpu.txt requirements.txt}"
+read -r -a STAGE_PATHS <<< "${SPAR_STAGE_PATHS:-workloads scripts classifier requirements_v2.txt requirements_gcp_extra.txt requirements_pilot.txt requirements_tpu.txt requirements.txt}"
 COMMIT="$(git rev-parse HEAD)"
 TMP="$(mktemp -d)"
 git archive --format=tar HEAD -- "${STAGE_PATHS[@]}" | gzip -9 > "$TMP/spar_repo.tar.gz"

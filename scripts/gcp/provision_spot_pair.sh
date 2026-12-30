@@ -81,7 +81,7 @@ existing="$(gcloud compute instances list --project="$PROJECT" \
 
 # Same archive the MIG path stages: `git archive` streams from the object
 # database, so the 9p working tree cannot corrupt it.
-read -r -a STAGE_PATHS <<< "${SPAR_STAGE_PATHS:-workloads scripts classifier requirements_v2.txt requirements_gcp_extra.txt requirements_tpu.txt requirements.txt}"
+read -r -a STAGE_PATHS <<< "${SPAR_STAGE_PATHS:-workloads scripts classifier requirements_v2.txt requirements_gcp_extra.txt requirements_pilot.txt requirements_tpu.txt requirements.txt}"
 COMMIT="$(git rev-parse HEAD)"
 
 # Sweep this script's OWN leavings before adding more. Each run drops ~14 MB of

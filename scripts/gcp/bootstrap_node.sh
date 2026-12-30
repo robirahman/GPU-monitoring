@@ -392,6 +392,17 @@ if ! have_phase repo; then
     "${VENV_VLLM}/bin/pip" install --upgrade pip
     "${VENV_VLLM}/bin/pip" install vllm ray
   fi
+  # venv-pilot: newer torch and model libraries, which need Python 3.11+, for the
+  # 2026-12 workload pilot. A failure here must not cost the node its other cells:
+  # the queue skips pilot cells when this environment is missing.
+  if [[ ! -x "${VENV_PILOT}/bin/torchrun" && -f "${REPO_DIR}/requirements_pilot.txt" ]]; then
+    "${VENV_MAIN}/bin/pip" install uv \
+      && "${VENV_MAIN}/bin/uv" venv --clear --python 3.12 "$VENV_PILOT" \
+      && "${VENV_MAIN}/bin/uv" pip install --python "${VENV_PILOT}/bin/python" \
+           --index-strategy unsafe-best-match \
+           -r "${REPO_DIR}/requirements_pilot.txt" \
+      || log "WARN: venv-pilot failed to install -- pilot cells will be skipped"
+  fi
   # Remove flashinfer, which vllm pulls in as an OPTIONAL accelerated-allreduce
   # backend. Two reasons it cannot stay on these nodes:
   #   1. flashinfer 0.6.x annotates `array.array[int]` at module scope in
@@ -456,6 +467,7 @@ MASTER_PORT=${MASTER_PORT}
 REPO_DIR=${REPO_DIR}
 VENV_MAIN=${VENV_MAIN}
 VENV_VLLM=${VENV_VLLM}
+VENV_PILOT=${VENV_PILOT}
 CHRONY_OFFSET_S=${OFF}
 EOF
   chmod 644 /etc/spar/node_env

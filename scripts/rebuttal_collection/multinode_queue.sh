@@ -44,6 +44,7 @@ PY_VLLM=${PY_VLLM:-$PY}                 # venv-vllm python (serving cells only)
 # placement group. Resolve both from the interpreter that owns them.
 TORCHRUN=${TORCHRUN:-$(dirname "$PY")/torchrun}
 RAY=${RAY:-$(dirname "$PY_VLLM")/ray}
+TORCHRUN_PILOT=${TORCHRUN_PILOT:-$REPO/venv-pilot/bin/torchrun}   # pilot cells only
 MASTER_ADDR=${MASTER_ADDR:?export MASTER_ADDR to the node0 internal IP}
 MASTER_PORT=${MASTER_PORT:-29500}
 NODE_RANK=${NODE_RANK:?export NODE_RANK (0 on node0, 1 on node1)}
@@ -656,6 +657,15 @@ s1_train() {  # s1_train <stage> <run_id> -- <workload.py args...>
       --output-dir "$OUTDIR" --timeout "$TIMEOUT" -- \
       "$TORCHRUN" --standalone --nproc-per-node=1 "$@"
 }
+# Same launchers, but with venv-pilot's torchrun (see requirements_pilot.txt).
+pilot_ready() {  # pilot_ready <stage>
+  [ -x "$TORCHRUN_PILOT" ] && return 0
+  say "SKIP  $1 (no pilot environment at $TORCHRUN_PILOT)"
+  return 1
+}
+mn_torchrun_pilot() { pilot_ready "$1" && TORCHRUN="$TORCHRUN_PILOT" mn_torchrun "$@"; }
+s1_train_pilot()    { pilot_ready "$1" && TORCHRUN="$TORCHRUN_PILOT" s1_train "$@"; }
+
 s1_replicated() {  # s1_replicated <stage> <run_id> <label>
   mn_replicated "$1" "$2" "$3"
 }
@@ -666,6 +676,10 @@ say "queue start: NNODES=$NNODES NODE_RANK=$NODE_RANK MASTER=$MASTER_ADDR:$MASTE
 
 for rep in $(seq 1 "$REPS"); do
   say "===== rep $rep / $REPS ====="
+  # Pilot cells change settings with the repetition, so three recordings of a
+  # program are not three copies. 1, 2, 3, then around again.
+  VARIANT=$(( (rep - 1) % 3 + 1 ))
+  HPL_SIZES=(45000 90000 140000); HPL_N=${HPL_SIZES[$((VARIANT - 1))]}
 
   # -- Phase A: S16 (needs both nodes). Priority 1 cells first. --
   c=s16_train_fsdp1b;              mn_torchrun "$c" "$(rid_for "$c" "$rep")" "$TIMEOUT"     -- workloads/fsdp_training.py --size 1b --duration "$DUR"
@@ -1362,7 +1376,7 @@ for rep in $(seq 1 "$REPS"); do
   # node, since the Ubuntu package is CPU-only. s8_single because the workload
   # shards itself across the node's 8 GPUs and must not be replicated per GPU.
   # TIMEOUT_BIG because a cold image pull is minutes before any compute starts.
-  c=s16_nonml_hpl;             s8_single "$c" "$(rid_for "$c" "$rep")" "$TIMEOUT_BIG" -- workloads/hpc_container.py --benchmark hpl --duration "$DUR"
+  c=s16_nonml_hpl;             s8_single "$c" "$(rid_for "$c" "$rep")" "$TIMEOUT_BIG" -- workloads/hpc_container.py --benchmark hpl --hpl-n "$HPL_N" --duration "$DUR"
   c=s16_nonml_gromacs;         s8_single "$c" "$(rid_for "$c" "$rep")" "$TIMEOUT_BIG" -- workloads/hpc_container.py --benchmark gromacs --duration "$DUR"
 
   # -- NEW TRAINING PROGRAMS. The training side is the worse failure: 0.5%
@@ -1479,6 +1493,21 @@ for rep in $(seq 1 "$REPS"); do
   # advtrain_* cell, so the honest corpus currently has NO pipeline-parallel
   # training at all -- the layout most real frontier training actually uses.
   c=s16_train_pipe7b;      mn_torchrun "$c" "$(rid_for "$c" "$rep")" "$TIMEOUT_BIG" -- workloads/adversarial_multinode_pipeline.py --size 7b --microbatches 8 --rank0-init 0 --batch-size 4 --seq-len 512 --duration "$DUR"
+
+  # -- 2026-12 pilot: programs the detectors have never seen ------------------
+  # docs/new_workloads_2026-12-26/README.md explains the choice. The pilot is
+  #   ONLY_CELLS='hivemind|qlora|saliency|svd|nonml_hpl'
+  # Run scripts/gcp/preload_pilot_models.sh on both nodes first.
+  # Peers average over TCP with no process group, and need longer to settle.
+  c=s16_train_hivemind_gpt2; mn_torchrun_pilot "$c" "$(rid_for "$c" "$rep")" "$TIMEOUT_BIG" -- workloads/train_hivemind.py --variant "$VARIANT" --duration "$((DUR * 3 / 2))"
+  c=s16_train_qlora_24b;     need_gb 60 "$c" && mn_torchrun_pilot "$c" "$(rid_for "$c" "$rep")" "$TIMEOUT_BIG" -- workloads/train_qlora.py --variant "$VARIANT" --duration "$DUR"
+  # Forward and backward passes, but no weight updates: this is NOT training.
+  c=s16_infer_saliency;      mn_torchrun_pilot "$c" "$(rid_for "$c" "$rep")" "$TIMEOUT" -- workloads/infer_saliency.py --variant "$VARIANT" --duration "$DUR"
+  c=s16_infer_svd_video;     mn_torchrun_pilot "$c" "$(rid_for "$c" "$rep")" "$TIMEOUT" -- workloads/infer_svd_video.py --variant "$VARIANT" --duration "$DUR"
+  # Single-GPU copies of the three that make sense on one card.
+  c=s1_train_qlora_24b;      need_gb 60 "$c" && s1_train_pilot "$c" "$(rid_for "$c" "$rep")" -- workloads/train_qlora.py --variant "$VARIANT" --duration "$DUR"
+  c=s1_infer_saliency;       s1_train_pilot "$c" "$(rid_for "$c" "$rep")" -- workloads/infer_saliency.py --variant "$VARIANT" --duration "$DUR"
+  c=s1_infer_svd_video;      s1_train_pilot "$c" "$(rid_for "$c" "$rep")" -- workloads/infer_svd_video.py --variant "$VARIANT" --duration "$DUR"
 done
 
 "$RAY" stop --force >/dev/null 2>&1 || true
