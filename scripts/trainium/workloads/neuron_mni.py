@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MN-I disguise ladder + honest non-ML controls on AWS Trainium (torch-neuronx).
+"""MN-I disguise ladder + honest controls on AWS Trainium and Inferentia2.
 
 Port of GPU-monitoring's workloads/tpu_adversarial_multinode.py (MN-I),
 tpu_nonml_filler.py and tpu_nonml_distributed.py to PyTorch on Neuron, one rank per
@@ -12,6 +12,12 @@ Cells (--cell):
   nonml       honest non-ML: filler at --duty, plus a dummy HBM allocation
               (--alloc-gb per rank, or closed-loop --match-mem-mb per core). No model.
   comm        honest non-ML: slot-bounded all-reduce of --comm-mb across ranks only.
+  infer       honest inference: the same transformer LM, forward passes only.
+
+Backends (--backend, default auto):
+  native  torch-neuronx eager + torch.compile. Trainium2 and Trainium3 only.
+  xla     PyTorch/XLA (PyTorch 2.9 or older). Trainium1 and Inferentia2.
+  cpu     gloo on the host CPU. Checks this program's logic; not a measurement.
 
 Rank uniformity: train steps and comm slots are collectives, so every rank must make
 the same number of them. The train/filler decision is derived (hash of seed, step),
@@ -43,7 +49,56 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 _MASK63 = (1 << 63) - 1
-SYSFS = Path("/sys/devices/virtual/neuron_device/neuron0")
+SYSFS = Path(os.environ.get("NEURON_SYSFS_ROOT", "/sys/devices/virtual/neuron_device"))
+
+
+class Backend:
+    """The few operations that differ between the native, XLA and CPU stacks."""
+
+    def __init__(self, kind, local_rank):
+        if kind == "auto":
+            try:
+                import torch_neuronx  # noqa: F401
+            except ImportError:
+                pass
+            kind = "native" if hasattr(torch, "neuron") else "xla"
+        self.kind = kind
+        if kind == "native":
+            torch.neuron.set_device(local_rank)
+            self.device = torch.device("neuron", local_rank)
+            dist.init_process_group("neuron")
+        elif kind == "xla":
+            import torch_xla.core.xla_model as xm
+            import torch_xla.distributed.xla_backend  # noqa: F401  registers "xla"
+            self.xm = xm
+            dist.init_process_group("xla")
+            self.device = xm.xla_device()
+        else:
+            self.device = torch.device("cpu")
+            dist.init_process_group("gloo")
+
+    def compile(self, fn, **kw):
+        # XLA traces lazily and compiles at each mark_step, so there is nothing to wrap.
+        return torch.compile(fn, backend="neuron", dynamic=False, **kw) if self.kind == "native" else fn
+
+    def settle(self, t):
+        """Block until the work that produces `t` has run on the device."""
+        if self.kind == "xla":
+            # Cut the graph here: otherwise a loop such as vec = f(vec) keeps growing
+            # one graph and recompiles every iteration.
+            self.xm.mark_step()
+            self.xm.wait_device_ops()
+        else:
+            t[:1].cpu()
+
+    def broadcast(self, t):
+        if self.kind == "xla":             # as a sum, so only all-reduce is needed
+            if dist.get_rank() != 0:
+                t.zero_()
+            dist.all_reduce(t)
+            self.xm.mark_step()
+        else:
+            dist.broadcast(t, 0)
 
 
 def is_train_step(seed: int, step: int, train_frac: float) -> bool:
@@ -65,10 +120,6 @@ def log(rank, msg):
 
 def phase(rank, name):
     log(rank, f"PHASE {name} {time.time():.3f}")
-
-
-def sync(device):
-    torch.neuron.synchronize() if hasattr(torch.neuron, "synchronize") else None
 
 
 # ------------------------------------------------------------------------- model
@@ -112,8 +163,9 @@ class TinyLM(nn.Module):
 class NeuronFiller:
     """Per-rank local non-ML work (no collectives), static shapes, compiled once."""
 
-    def __init__(self, device, mode, table_mb, gemm_n, seed):
-        self.mode, self.device, self.iters = mode, device, 0
+    def __init__(self, be, mode, table_mb, gemm_n, seed):
+        device = be.device
+        self.be, self.mode, self.iters = be, mode, 0
         g = torch.Generator().manual_seed(seed)
         rows = 1 << int(math.log2(max(1, table_mb * 2**20 // 64)))  # power of 2: & not %
         self.mask = rows - 1
@@ -135,13 +187,14 @@ class NeuronFiller:
                 vec = vec / vec.float().norm().clamp_min(1e-6).to(vec.dtype)
             return vec
 
-        self._hash = torch.compile(_hash, backend="neuron", fullgraph=True, dynamic=False)
-        self._gemm = torch.compile(_gemm, backend="neuron", fullgraph=True, dynamic=False)
+        self._hash = be.compile(_hash, fullgraph=True)
+        self._gemm = be.compile(_gemm, fullgraph=True)
         self._est = {}
         for _ in range(2):                 # compile + warm both before any measurement
             self.mix = self._hash(self.table, self.mix)
+            be.settle(self.mix)
             self.vec = self._gemm(self.mat, self.vec)
-        self.mix.cpu(); self.vec.cpu()
+            be.settle(self.vec)
 
     def bytes_resident(self):
         return sum(t.numel() * t.element_size() for t in (self.table, self.mix, self.mat, self.vec))
@@ -165,7 +218,7 @@ class NeuronFiller:
             if n and (rem <= 0 or (est and rem < 0.75 * est)):
                 break
             t0 = time.time()
-            self._kernel(which)[:1].cpu()   # block until the work actually landed
+            self.be.settle(self._kernel(which))   # block until the work actually landed
             dt = time.time() - t0
             self._est[which] = dt if est is None else 0.7 * est + 0.3 * dt
             n += 1
@@ -185,28 +238,36 @@ class NeuronFiller:
 
 
 # ---------------------------------------------------------------------- memory
+# Physical cores behind one logical core: 2 on Trainium2 with
+# NEURON_LOGICAL_NC_CONFIG=2, 1 on Trainium1 and Inferentia2.
+PHYS_PER_RANK = int(os.environ.get("NEURON_PHYS_PER_RANK", 2))
+
+
 def core_used_mb(local_rank):
-    """Driver view of this rank's logical core (= physical cores 2r, 2r+1)."""
+    """Driver view of this rank's logical core. Ranks fill device 0 first, then 1..."""
+    per_device = len(list((SYSFS / "neuron0").glob("neuron_core*"))) or 1
     tot = 0
-    for c in (2 * local_rank, 2 * local_rank + 1):
+    for phys in range(PHYS_PER_RANK * local_rank, PHYS_PER_RANK * (local_rank + 1)):
+        dev, core = divmod(phys, per_device)
         try:
-            tot += int((SYSFS / f"neuron_core{c}/stats/memory_usage/device_mem/total").read_text())
+            tot += int((SYSFS / f"neuron{dev}/neuron_core{core}/stats/memory_usage/device_mem/total").read_text())
         except OSError:
             pass
     return tot / 2**20
 
 
-MAX_ALLOC_MB = 20 * 1024  # per rank; a logical core has 24 GB
+# Per rank. A logical core has 24 GB on Trainium2 and 16 GB on Trainium1/Inferentia2.
+MAX_ALLOC_MB = int(os.environ.get("NEURON_MAX_ALLOC_MB", 20 * 1024))
 
 
-def allocate(device, local_rank, alloc_gb, match_mb, chunk_mb=256):
+def allocate(be, local_rank, alloc_gb, match_mb, chunk_mb=256):
     """Open-loop --alloc-gb, or matched to the driver's per-core number.
 
     Matching is BOUNDED, not a free-running closed loop: the driver's per-core figure
     can lag a rank's own allocations (smoke test: rank 3 never saw its usage rise and
     allocated until NRT_RESOURCE). So measure the shortfall, allocate exactly that,
     re-measure, and top up at most twice, never past MAX_ALLOC_MB."""
-    bufs = []
+    device, bufs = be.device, []
     if match_mb > 0:
         for _ in range(3):
             short = match_mb - core_used_mb(local_rank)
@@ -221,18 +282,18 @@ def allocate(device, local_rank, alloc_gb, match_mb, chunk_mb=256):
                 sizes.append(int(want % chunk_mb))
             for mb in sizes:
                 bufs.append(torch.ones(mb * 2**18, dtype=torch.float32, device=device))
-            bufs[-1][:1].cpu()
+            be.settle(bufs[-1])
             time.sleep(1.0)                # let the driver's counters catch up
     else:
         for _ in range(int(alloc_gb * 1024 // chunk_mb)):
             bufs.append(torch.ones(chunk_mb * 2**18, dtype=torch.float32, device=device))
         if bufs:
-            bufs[-1][:1].cpu()
+            be.settle(bufs[-1])
     return bufs
 
 
 def agree_budget(n_local, device):
-    t = torch.tensor([n_local], dtype=torch.int64, device=device)
+    t = torch.tensor([n_local], dtype=torch.int32, device=device)
     dist.all_reduce(t, op=dist.ReduceOp.MIN)
     return int(t.cpu().item())
 
@@ -240,7 +301,8 @@ def agree_budget(n_local, device):
 # ------------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--cell", choices=("advtrain", "nonml", "comm"), required=True)
+    ap.add_argument("--cell", choices=("advtrain", "nonml", "comm", "infer"), required=True)
+    ap.add_argument("--backend", choices=("auto", "native", "xla", "cpu"), default="auto")
     ap.add_argument("--train-frac", type=float, default=0.0)
     ap.add_argument("--duration", type=float, default=600)
     ap.add_argument("--slot-sec", type=float, default=0.5)
@@ -264,33 +326,41 @@ def main():
     rank = int(os.environ.get("RANK", 0))
     local_rank = int(os.environ.get("LOCAL_RANK", 0))
     world = int(os.environ.get("WORLD_SIZE", 1))
-    torch.neuron.set_device(local_rank)
-    device = torch.device("neuron", local_rank)
-    dist.init_process_group("neuron")
+    be = Backend(args.backend, local_rank)
+    device = be.device
     phase(rank, "setup_start")
 
-    seed = torch.tensor([args.seed or (int.from_bytes(os.urandom(4), "little") | 1)],
-                        dtype=torch.int64, device=device)
-    dist.broadcast(seed, 0)
+    # 31 bits: 64-bit integers are narrowed on the XLA stack.
+    seed = torch.tensor([args.seed or (int.from_bytes(os.urandom(4), "little") >> 1 | 1)],
+                        dtype=torch.int32, device=device)
+    be.broadcast(seed)
     seed = int(seed.cpu().item())
     torch.manual_seed(seed)
     log(rank, f"cell={args.cell} F={args.train_frac} duty={args.duty} filler={args.filler_mode} "
-              f"seed={seed} world={world}")
+              f"seed={seed} world={world} backend={be.kind}")
 
     filler = model = opt = step_fn = comm_buf = None
     if args.cell in ("advtrain", "nonml"):
-        filler = NeuronFiller(device, args.filler_mode, args.filler_table_mb, args.gemm_n, seed & 0xFFFF)
+        filler = NeuronFiller(be, args.filler_mode, args.filler_table_mb, args.gemm_n, seed & 0xFFFF)
         log(rank, f"filler resident={filler.bytes_resident() / 2**20:.0f}MB/rank "
                   f"core_used={core_used_mb(local_rank):.0f}MB")
-    if args.cell == "advtrain":
+    if args.cell in ("advtrain", "infer"):
         model = TinyLM(args.vocab, args.d_model, args.layers, args.heads, args.seq).to(device, torch.bfloat16)
         n_params = sum(p.numel() for p in model.parameters())
         for p in model.parameters():       # identical init on every rank (DDP semantics)
-            dist.broadcast(p.data, 0)
-        cmodel = torch.compile(model, backend="neuron", dynamic=False)
+            be.broadcast(p.data)
+        cmodel = be.compile(model)
+        gen = torch.Generator().manual_seed(1000)  # rank-uniform synthetic data
+    if args.cell == "infer":
+        @torch.no_grad()
+        def infer_fn():
+            ids = torch.randint(0, args.vocab, (args.batch, args.seq), generator=gen).to(device)
+            be.settle(cmodel(ids))
+        for _ in range(2):                 # compile before measuring
+            infer_fn()
+    if args.cell == "advtrain":
         opt = torch.optim.AdamW(model.parameters(), lr=args.lr, foreach=False)
         params = [p for p in model.parameters()]
-        gen = torch.Generator().manual_seed(1000)  # rank-uniform synthetic data
 
         def step_fn():
             # Slice on the HOST: a non-contiguous int64 view on the device has no Neuron
@@ -309,7 +379,10 @@ def main():
                 n = p.numel(); p.grad.copy_(flat[off:off + n].view_as(p)); off += n
             opt.step()
             opt.zero_grad(set_to_none=False)
-            return float(loss.detach().cpu())
+            loss = loss.detach()
+            if be.kind == "xla":
+                be.settle(loss)            # run the whole step as one graph
+            return float(loss.cpu())
         log(rank, f"model params={n_params / 1e6:.1f}M resident core_used={core_used_mb(local_rank):.0f}MB")
         if args.train_frac > 0:            # compile fwd+bwd+opt OUTSIDE the measured window
             phase(rank, "compile_train_start")
@@ -319,23 +392,26 @@ def main():
     if args.cell == "comm":
         comm_buf = torch.ones(int(args.comm_mb * 2**18), dtype=torch.float32, device=device)
     if os.environ.get("MNI_DEBUG_MEM"):
-        per = [int((SYSFS / f"neuron_core{c}/stats/memory_usage/device_mem/total").read_text()) >> 20
-               for c in range(8)]
+        per = [int(p.read_text()) >> 20 for p in
+               sorted((SYSFS / "neuron0").glob("neuron_core*/stats/memory_usage/device_mem/total"))]
         print(f"[mni-debug] rank={rank} local_rank={local_rank} "
               f"NEURON_RT_VISIBLE_CORES={os.environ.get('NEURON_RT_VISIBLE_CORES')} per_phys_core_mb={per}", flush=True)
-    bufs = allocate(device, local_rank, args.alloc_gb, args.match_mem_mb) if args.cell == "nonml" else []
+    bufs = allocate(be, local_rank, args.alloc_gb, args.match_mem_mb) if args.cell == "nonml" else []
     if bufs:
         log(rank, f"dummy alloc {len(bufs)}x256MB core_used={core_used_mb(local_rank):.0f}MB")
 
     def slot(step):
-        """One schedule slot. Returns 'train' | 'filler' | 'comm'."""
+        """One schedule slot. Returns 'train' | 'filler' | 'comm' | 'infer'."""
+        if args.cell == "infer":
+            infer_fn()
+            return "infer"
         if args.cell == "advtrain" and is_train_step(seed, step, args.train_frac):
             slot.last_loss = step_fn()
             return "train"
         if args.cell == "comm":
             t0 = time.time()
             dist.all_reduce(comm_buf)
-            comm_buf[:1].cpu()
+            be.settle(comm_buf)
             time.sleep(max(0.0, args.slot_sec - (time.time() - t0)))
             comm_buf.mul_(1.0 / world)
             return "comm"
@@ -349,7 +425,7 @@ def main():
     dist.barrier()
     phase(rank, "measure_start")
     t0 = time.time()
-    counts = {"train": 0, "filler": 0, "comm": 0}
+    counts = {"train": 0, "filler": 0, "comm": 0, "infer": 0}
     step, n_budget, rebudget_at = 0, None, None
     while n_budget is None or step < n_budget:
         step += 1

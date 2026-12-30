@@ -53,8 +53,11 @@ TS_KEY = "_collector_ts_epoch"
 # Per-core TE counter rate above this is a reset artifact (runtime load re-initialises
 # the counters near 2**64); real rates observed top out ~6e13/s.
 TE_RESET_RATE = 1e16
-SYSFS_ROOT = Path("/sys/devices/virtual/neuron_device")
-NEURON_MONITOR = "/opt/aws/neuron/bin/neuron-monitor"
+# The environment overrides exist for tests; leave them unset on a real instance.
+SYSFS_ROOT = Path(os.environ.get("NEURON_SYSFS_ROOT", "/sys/devices/virtual/neuron_device"))
+NEURON_MONITOR = os.environ.get("NEURON_MONITOR_BIN", "/opt/aws/neuron/bin/neuron-monitor")
+CHIPS = {"trn1": "Trainium1", "trn1n": "Trainium1", "trn2": "Trainium2", "trn3": "Trainium3",
+         "inf2": "Inferentia2"}
 MEM_CATEGORIES = [
     "tensors", "model_code", "model_shared_scratchpad", "nonshared_scratchpad",
     "constants", "collectives", "runtime_memory", "dma_rings", "driver_memory",
@@ -79,6 +82,21 @@ def _read_int(path: Path, default=0) -> int:
         return default
 
 
+def instance_type() -> str:
+    """For example trn1.2xlarge. Nitro instances expose it as the DMI product name."""
+    return os.environ.get("INSTANCE_TYPE") or _read(Path("/sys/devices/virtual/dmi/id/product_name"), "")
+
+
+def chip_name(driver_name: str) -> str:
+    """Chip name from the instance type, so names do not depend on driver wording."""
+    return CHIPS.get(instance_type().split(".")[0], driver_name)
+
+
+def _dirs(path: Path):
+    """Sorted entries, or none: older chips lack some of the Trainium2 counters."""
+    return sorted(path.iterdir()) if path.is_dir() else []
+
+
 # --------------------------------------------------------------------------- sysfs
 class NeuronSysfs:
     """Reads one Neuron device's driver counters. Cumulative counters are diffed
@@ -92,8 +110,7 @@ class NeuronSysfs:
             int(p.name[len("neuron_core"):]) for p in self.root.glob("neuron_core*")
         )
         self.status_names = sorted(
-            p.name for p in (self.root / f"neuron_core{self.cores[0]}"
-                             / "stats/application/status").iterdir()
+            p.name for p in _dirs(self.root / f"neuron_core{self.cores[0]}" / "stats/application/status")
         )
         self._prev = None  # (t, raw counters)
 
@@ -162,7 +179,7 @@ class NeuronSysfs:
         for cat, v in mem_cat.items():
             row[f"neuron_mem_{cat}_mb"] = v / 2**20
         dev_host = sum(_read_int(p / "total")
-                       for p in (r / "stats/memory_usage/host_mem").iterdir() if p.is_dir())
+                       for p in _dirs(r / "stats/memory_usage/host_mem") if p.is_dir())
         row["neuron_host_mem_mb"] = (host_present + dev_host) / 2**20
         row["neuron_ham_throttle_mean_pct"] = sum(thr) / len(thr)
         row["neuron_ham_throttle_max_pct"] = max(thr_max)
@@ -183,7 +200,7 @@ class NeuronSysfs:
             row["neuron_power_util_win_avg_pct"] = float(summ[4])
 
         # --- health
-        for p in sorted((r / "health_status/ecc_counters").iterdir()):
+        for p in _dirs(r / "health_status/ecc_counters"):
             row[f"neuron_ecc_{p.name}"] = _read_int(p)
         row["neuron_hw_error_event"] = _read_int(r / "health_status/hw_error_event")
 
@@ -200,7 +217,8 @@ class NeuronSysfs:
                 cur, old = raw[f"pe{c}"], prev[f"pe{c}"]
                 for j, key in enumerate(("mm", "wl", "idle")):
                     d = cur[j] - old[j]
-                    v = d / dt if d >= 0 else float("nan")
+                    # no row groups = this chip has no such counters: missing, not zero
+                    v = d / dt if d >= 0 and cur[3] else float("nan")
                     if v > TE_RESET_RATE:  # counter reset/reload artifact
                         v = float("nan")
                     row[f"neuron_nc{c}_te_{key}_cntr_per_s"] = v
@@ -286,7 +304,9 @@ class NeuronMonitorStream:
         if self._thread:
             self._thread.join(5)
 
-    def sample(self, n_logical_cores: int) -> dict:
+    def sample(self, n_logical_cores: int, device: int = 0) -> dict:
+        """Core columns cover `device` only (core ids run across all devices on the
+        host). Execution, latency, runtime memory and vCPU columns cover the host."""
         with self._lock:
             d, age = self.latest, time.monotonic() - self.latest_t
         row = {"nmon_live": int(d is not None and age < 3.0)}
@@ -306,6 +326,9 @@ class NeuronMonitorStream:
             rep = rt.get("report") or {}
             ncc = (rep.get("neuroncore_counters") or {}).get("neuroncores_in_use") or {}
             for cid, vals in ncc.items():
+                dev, cid = divmod(int(cid), n_logical_cores or 1)
+                if dev != device:
+                    continue
                 for k, v in (vals or {}).items():
                     if isinstance(v, (int, float)):
                         key = f"nmon_nc{cid}_{k}"
@@ -408,7 +431,7 @@ def merge_full_monitor(df: pd.DataFrame, raw: pd.DataFrame, tolerance_s: float =
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--label", required=True, help="workload_label column value")
-    ap.add_argument("--device", type=int, default=0)
+    ap.add_argument("--device", default="all", help="device index, or all (one row per device per second)")
     ap.add_argument("--interval", type=float, default=1.0, help="seconds (default 1 Hz)")
     ap.add_argument("--duration", type=float, default=0, help="seconds; 0 = run until the command exits")
     ap.add_argument("--output-dir", default="outputs/telemetry")
@@ -418,9 +441,17 @@ def main():
     if not cmd and args.duration <= 0:
         ap.error("give --duration or a workload command after --")
 
-    sysfs = NeuronSysfs(args.device)
-    ident = sysfs.identity()
-    gpu_name = f"AWS {ident['device_name']}"
+    if args.device == "all":
+        devices = sorted(int(p.name[6:]) for p in SYSFS_ROOT.glob("neuron[0-9]*"))
+    else:
+        devices = [int(args.device)]
+    if not devices:
+        raise SystemExit(f"no Neuron devices under {SYSFS_ROOT}")
+    sysfs = {d: NeuronSysfs(d) for d in devices}
+    idents = {d: s.identity() for d, s in sysfs.items()}
+    ident = idents[devices[0]]
+    n_phys = len(sysfs[devices[0]].cores)
+    gpu_name = f"AWS {chip_name(ident['device_name'])}"
     run_id = uuid.uuid4().hex[:8]
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     out_dir = Path(args.output_dir); out_dir.mkdir(parents=True, exist_ok=True)
@@ -433,7 +464,7 @@ def main():
     mon_ok = mon.start()
     time.sleep(1.5)  # let neuron-monitor emit its first report (hardware info)
     hw = mon.hardware
-    n_logical = int(hw.get("neuroncore_per_device_count") or len(sysfs.cores))
+    n_logical = int(hw.get("neuroncore_per_device_count") or n_phys)
     mem_total_mb = int(hw.get("neuron_device_memory_size") or 0) // 2**20 or UNAVAILABLE
 
     proc = logf = None
@@ -441,7 +472,7 @@ def main():
         logf = open(paths["log"], "w")
         proc = subprocess.Popen(cmd, stdout=logf, stderr=subprocess.STDOUT, start_new_session=True)
         print(f"[telemetry] workload pid {proc.pid}: {' '.join(cmd)}", flush=True)
-    print(f"[telemetry] {gpu_name} ({n_logical} logical / {len(sysfs.cores)} physical cores) "
+    print(f"[telemetry] {len(devices)} x {gpu_name} ({n_logical} logical / {n_phys} physical cores each) "
           f"-> {paths['parquet']}", flush=True)
 
     stop = {"flag": False}
@@ -453,17 +484,23 @@ def main():
 
     psutil.cpu_percent(None)
     rows = []
-    sysfs.sample()  # prime the cumulative counters
+    for s in sysfs.values():
+        s.sample()  # prime the cumulative counters
+    ticks = 0
     t_start = time.monotonic()
     next_t = t_start + args.interval
     while not stop["flag"]:
         time.sleep(max(0.0, next_t - time.monotonic()))
         next_t += args.interval
         now = datetime.now(timezone.utc)
-        s = sysfs.sample()
-        m = mon.sample(n_logical) if mon_ok else {"nmon_live": 0}
+        ticks += 1
         vm = psutil.virtual_memory()
-        rows.append({
+        cpu = psutil.cpu_percent(None)
+        for d in devices:
+          s = sysfs[d].sample()
+          m = mon.sample(n_logical, d) if mon_ok else {"nmon_live": 0}
+          rows.append({
+            "gpu_index": d,
             "timestamp_utc": now.isoformat(),
             "timestamp_epoch": now.timestamp(),
             "gpu_utilization_pct": m.get("nmon_nc_util_pct", 0.0),
@@ -481,13 +518,13 @@ def main():
             "fan_speed_pct": UNAVAILABLE,
             **{k: v for k, v in s.items() if k != "neuron_mem_used_bytes"},
             **m,
-            "host_cpu_util_pct": psutil.cpu_percent(None),
+            "host_cpu_util_pct": cpu,
             "host_mem_used_mb": (vm.total - vm.available) // 2**20,
             "host_mem_total_mb": vm.total // 2**20,
-        })
-        if len(rows) % 30 == 0:
+          })
+        if ticks % 30 == 0:
             r = rows[-1]
-            print(f"[telemetry] t={len(rows)*args.interval:.0f}s util={r['gpu_utilization_pct']:.1f}% "
+            print(f"[telemetry] t={ticks*args.interval:.0f}s util={r['gpu_utilization_pct']:.1f}% "
                   f"flops/s={r.get('neuron_flops_per_s', float('nan')):.3g} "
                   f"power={r['neuron_power_util_pct']:.1f}%pk hbm={r['mem_used_mb']}MB", flush=True)
         if proc is not None and proc.poll() is not None:
@@ -505,17 +542,22 @@ def main():
 
     df = pd.DataFrame(rows)
     n_curated = df.shape[1]
-    if mon_ok and paths["monitor"].exists():
+    # Per-runtime fields for 16 devices would be tens of thousands of columns, so with
+    # several devices they stay in the .neuron_monitor.jsonl file only.
+    if mon_ok and len(devices) == 1 and paths["monitor"].exists():
         df = merge_full_monitor(df, load_monitor_jsonl(paths["monitor"]))
+    host = socket.gethostname()
+    uuids = {d: i["serial_number"] or f"{host}-neuron{d}" for d, i in idents.items()}
     df = df.copy().assign(workload_label=args.label, run_id=run_id, gpu_name=gpu_name,
-                   gpu_uuid=ident["serial_number"], driver_version=ident["driver_version"],
-                   hostname=socket.gethostname(), vendor="AWS", gpu_index=args.device).copy()
+                   gpu_uuid=df["gpu_index"].map(uuids), driver_version=ident["driver_version"],
+                   hostname=host, vendor="AWS", instance_type=instance_type()).copy()
     meta = {
         "collector": "telemetry/collect_neuron_telemetry.py",
         "label": args.label, "run_id": run_id, "command": cmd, "returncode": rc,
-        "interval_sec": args.interval, "samples": len(df),
+        "interval_sec": args.interval, "samples": ticks,
+        "instance_type": instance_type(), "devices": devices,
         "identity": ident, "neuron_hardware_info": hw,
-        "sources": {"sysfs": str(sysfs.root), "neuron_monitor": mon_ok},
+        "sources": {"sysfs": str(SYSFS_ROOT), "neuron_monitor": mon_ok},
         "unavailable_columns": [c for c in df.columns if (df[c] == UNAVAILABLE).all()],
         "notes": {
             "gpu_utilization_pct": "neuron-monitor neuroncore_utilization, max over runtimes per core, mean over all logical cores",
@@ -531,7 +573,7 @@ def main():
                                            b"neuron_meta": json.dumps(meta).encode()})
     pq.write_table(table, paths["parquet"])
     paths["meta"].write_text(json.dumps(meta, indent=2))
-    print(f"[telemetry] wrote {len(df)} samples x {df.shape[1]} cols -> {paths['parquet']} "
+    print(f"[telemetry] wrote {len(df)} rows x {df.shape[1]} cols -> {paths['parquet']} "
           f"(workload rc={rc})", flush=True)
     sys.exit(rc or 0)
 

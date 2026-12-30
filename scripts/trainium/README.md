@@ -19,6 +19,33 @@ python telemetry/collect_neuron_telemetry.py --label smolvlm2_256m_vqa_infer -- 
 python telemetry/compare_vendors.py --others <dir of GPU-monitoring parquets>
 ```
 
+## Running on trn1, trn2, trn3 or inf2
+
+`queue_neuron.sh` detects the chip, rank count and software stack, then collects the
+standard workload set. It skips cells that already have enough good runs.
+
+```bash
+DUR=60 REPS=1 PREFIX=smoke_ scripts/trainium/queue_neuron.sh      # quick check first
+S3_DEST=s3://<bucket>/neuron/trn1 scripts/trainium/queue_neuron.sh  # real collection
+```
+
+| instance | chip | stack | machine image |
+|---|---|---|---|
+| trn1, inf2 | Trainium1, Inferentia2 | PyTorch/XLA | Neuron DLAMI with PyTorch 2.9 (or older) |
+| trn2, trn3 | Trainium2, Trainium3 | native torch-neuronx | Neuron DLAMI with torch-neuronx |
+
+- Native torch-neuronx supports only Trainium2 and Trainium3, so results from the two
+  stacks differ in software as well as chip.
+- Inferentia2 runs no training cells. `infer_tinylm217m` is new, for all chips.
+- Machines with several chips write one row per device per second. Execution, latency and
+  runtime memory columns then cover the whole host, and per-runtime fields stay in the
+  `.neuron_monitor.jsonl` file.
+- In `trnT<N>`, N is the number of ranks on the whole machine.
+- **Status, 2026-12-30:** tested on a simulated two-chip trn1 and with PyTorch/XLA on a
+  CPU, one process. Not yet run on a Trainium1 or Inferentia2 chip.
+- The SmolVLM2 runs still need `01_train.sh` and `02_test_model.sh` from the workshop checkout.
+  `queue_campaign.sh`, `queue_tier1.sh` and `queue_tier2.sh` are the original Trainium2 queues.
+
 ## What each run writes to `outputs/telemetry/`
 
 - `<label>_AWS_Trainium2_<run_id>_<stamp>.parquet`: one row per second. The run's
