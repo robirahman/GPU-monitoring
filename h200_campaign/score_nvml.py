@@ -3,6 +3,7 @@
 
     python -m h200_campaign.score_nvml --partition calibration --out FOLDER
     python -m h200_campaign.score_nvml --partition test --out FOLDER
+    python -m h200_campaign.score_nvml --partition test --out FOLDER --detector detectors/single_gpu_2026-12-31
 
 Reads h200_campaign/nvml/<group>/<session>/<run>.parquet and the event logs under
 data/h200_followup. A window (30 s, every 15 s) is training if an optimizer update
@@ -10,10 +11,12 @@ ran on the GPU inside it. The recordings are kept out of data/ on purpose: every
 training script there reads all of data/, and the test programs must stay unseen.
 Nothing is fitted. The detector's own decision is used first; the calibration
 runs also set a threshold with 1% false alarms (threshold.json), and the test
-runs are scored with that file as it stands.
+runs are scored with that file as it stands. With --detector, a frozen forest and
+its own threshold are used instead.
 """
 import argparse
 import gzip
+import hashlib
 import json
 import pathlib
 import sys
@@ -22,6 +25,7 @@ from concurrent.futures import ProcessPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+import joblib
 import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
@@ -76,11 +80,24 @@ def windows_of(recording):
         marker=[bool(((markers[:, 0] < e) & (markers[:, 1] > s)).any()) for s, e in zip(start, end)])
 
 
-def score(recordings, workers):
+def frozen(folder):
+    """A frozen detector and its threshold, refused if the model file has changed."""
+    record = json.loads((folder / "frozen.json").read_text())
+    raw = (folder / "detector.joblib").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != record["sha256"]["detector.joblib"]:
+        raise SystemExit(f"{folder}/detector.joblib does not match its frozen hash")
+    return joblib.load(folder / "detector.joblib"), record["threshold"]
+
+
+def score(recordings, workers, folder=None):
     detector, meta = load()
     with ProcessPoolExecutor(workers) as pool:
         table = pd.concat(pool.map(windows_of, recordings), ignore_index=True)
     X = table[meta["feature_cols"]].fillna(0).to_numpy("float32")
+    if folder:
+        bundle, threshold = frozen(folder)
+        p = bundle["model"].predict_proba(table[bundle["columns"]].fillna(0).to_numpy("float32"))[:, 1]
+        return table.drop(columns=meta["feature_cols"]).assign(training=table.updates > 0, flag=p > threshold, p_training=p)
     said = detector.predict(X)
     return table.drop(columns=meta["feature_cols"]).assign(
         training=table.updates > 0, said=said, flag=said == "ml_training",
@@ -117,6 +134,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--partition", choices=("calibration", "test", "pilot"), required=True)
     ap.add_argument("--out", type=pathlib.Path, required=True)
+    ap.add_argument("--detector", type=pathlib.Path, help="folder of a frozen single-GPU detector")
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
     manifests = {p.parent: json.loads(p.read_text()) for p in sorted(RUNS.rglob("manifest.json"))}
@@ -125,18 +143,21 @@ def main():
     missing = [p for p in recordings if not p.is_file()]
     if missing:
         raise SystemExit(f"{len(missing)} of {len(recordings)} {args.partition} recordings missing, e.g. {missing[0]}")
-    scored = score(recordings, args.workers)
+    scored = score(recordings, args.workers, args.detector)
     args.out.mkdir(parents=True, exist_ok=True)
     rule = args.out / "threshold.json"
-    if args.partition == "calibration":
+    if args.detector:
+        rule = args.detector / "frozen.json"
+    elif args.partition == "calibration":
         quiet = scored.loc[~scored.training, "p_training"]
         rule.write_text(json.dumps(dict(
             threshold=float(np.quantile(quiet, .99, method="higher")), flag_rule="p_training > threshold",
             set_on=f"{len(quiet)} calibration windows without training", target_false_alarms=0.01), indent=1) + "\n")
     threshold = json.loads(rule.read_text())["threshold"]
-    scored.to_parquet(args.out / f"{args.partition}.parquet", index=False)
+    name = args.partition + ("_retrained" if args.detector else "")
+    scored.to_parquet(args.out / f"{name}.parquet", index=False)
     table = summarize(scored, threshold)
-    table.to_csv(args.out / f"{args.partition}_summary.csv", index=False)
+    table.to_csv(args.out / f"{name}_summary.csv", index=False)
     print(f"{len(recordings)} runs, {len(scored)} windows, threshold {threshold:.4f}, "
           f"AUC {roc_auc_score(scored.training, scored.p_training):.3f}")
     clean = scored[~scored.marker & ~scored.training]
