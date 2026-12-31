@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from classifier.data_sources import accelerator_files, pointer
-from h200_campaign.score_nvml import NVML, ROOT, RUNS, truth
+from classifier.data_sources import accelerator_files, pointer, sha256
+from h200_campaign.score_nvml import NVML, ROOT, RUNS, frozen, truth
 
 
 class H200RecordingTests(unittest.TestCase):
@@ -30,6 +30,22 @@ class H200RecordingTests(unittest.TestCase):
     def test_recordings_never_enter_the_training_corpus(self):
         self.assertNotIn(ROOT / "data", NVML.parents)
         self.assertFalse([p for p in accelerator_files() if "h200_followup" in p.parts or NVML in p.parents])
+
+    def test_retrained_detector_is_frozen_and_never_saw_the_test_programs(self):
+        folder = ROOT / "detectors" / "single_gpu_2026-12-31"
+        bundle, threshold = frozen(folder)
+        record = json.loads((folder / "frozen.json").read_text())
+        self.assertEqual(threshold, record["threshold"])
+        self.assertEqual(bundle["model"].n_features_in_, len(bundle["columns"]))
+        reserved = json.loads((ROOT / "h200_campaign/partition/draw_result.json").read_text())["test"]
+        reserved = {name for names in reserved.values() for name in names}
+        self.assertFalse(reserved & set(record["programs"]))
+        table = folder / "training_windows.parquet"
+        if pointer(table) is None:
+            self.assertEqual(sha256(table), record["sha256"][table.name])
+            seen = pd.read_parquet(table, columns=["group", "programs", "kind"])
+            for name in reserved - {"dit"}:             # "dit" is part of ordinary words
+                self.assertFalse(seen.apply(lambda c: c.str.contains(name, case=False)).any().any(), name)
 
     def test_every_run_is_complete(self):
         for manifest in RUNS.rglob("manifest.json"):

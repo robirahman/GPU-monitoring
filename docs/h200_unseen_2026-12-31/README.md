@@ -24,7 +24,12 @@ Checked on calibration runs only:
 - **Not a sensor or unit mismatch.** Replacing the new values for memory activity, PCIe traffic and power with the old ones restores most of the detector's confidence. Sensors missing from the new recordings make no difference.
 - **Not the 20 seconds of idle and marker load before each program.** Cutting that off changes AUC only from 0.52 to 0.57.
 
-So the next single-GPU detector needs long, steady recordings in its training data. The 95 calibration runs here can be used for that. The test runs can't, and any later score on them is a second look, not a fresh test.
+So a better single-GPU detector needs long, steady recordings in its training data.
+
+## Second look, with a retrained detector
+
+[A detector retrained on the calibration and pilot runs](../../detectors/single_gpu_2026-12-31/README.md) ranks the test windows far better: AUC 0.88 (0.84–0.93), up from 0.29.
+Its threshold was too strict, though: it catches 2.5% of training with 0.04% false alarms. This was the second and last planned look at the test runs, so it is weaker evidence than the first.
 
 ## The plan as it was fixed beforehand
 
@@ -42,6 +47,7 @@ It was committed in `f369f37c`, before the test runs were scored.
 ## Files
 
 - `test.parquet`, `calibration.parquet`, `pilot.parquet`: one row per window, with the truth, the decision and the probability. `*_summary.csv`: the same by type of run.
+- `test_retrained.parquet` and its summary: the second look.
 - Recordings: `h200_campaign/nvml/`, 208 runs. They are kept outside `data/` so that no training script picks up the test programs.
 - One test run (`tes_benign_24`) failed and was repeated. Both attempts are counted.
 
