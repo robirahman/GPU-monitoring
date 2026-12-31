@@ -6,6 +6,9 @@ The detector's biggest weakness is workloads it has never seen ([analysis](../un
 new kinds of workload. The rest of the $10,000 plan is at the end; its split is agreed, its spending is not. It extends the "additional workloads" sections of the
 [follow-up checklist](../FOLLOWUP_CHECKLIST.md).
 
+**Run [diverse_corpus](../../diverse_corpus/README.md) first (added 31 December).** It records 61 programs on one GPU for about $110–160 and shows whether more variety helps before
+$5,500 is spent here. It covers simple single-GPU versions of several items below, but doesn't replace them, because these also test communication between servers.
+
 ## What this should tell us
 
 1. **Does averaging the two detectors work?** Freeze the all-feature detector and the averaged one before collecting anything, then score both
@@ -20,6 +23,7 @@ new kinds of workload. The rest of the $10,000 plan is at the end; its split is 
 
 ## Before spending anything
 
+- [ ] Finish [diverse_corpus](../../diverse_corpus/README.md) and follow its "What the result should decide" section.
 - [x] Freeze and hash both detectors, the 1% threshold and the scoring script: [detectors/pilot_2026-12-30](../../detectors/pilot_2026-12-30/README.md).
 - [ ] Confirm the price. Google's two pages disagree for an 8× A100 80GB machine on Flex Start: [$23.04/h](https://cloud.google.com/products/dws/pricing)
       and [$19.20/h](https://cloud.google.com/products/compute/pricing/accelerator-optimized). Costs here use the higher one.

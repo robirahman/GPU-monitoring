@@ -1,0 +1,14 @@
+# Libraries for diverse_corpus/ (Python 3.12, NVIDIA driver with CUDA 12.6 or newer).
+#     uv venv --python 3.12 venv-diverse
+#     uv pip install --python venv-diverse/bin/python --index-strategy unsafe-best-match -r diverse_corpus/requirements.txt
+--index-url https://download.pytorch.org/whl/cu126
+--extra-index-url https://pypi.org/simple
+torch==2.9.1
+cupy-cuda12x==14.3.0
+numpy==2.2.6
+nvidia-ml-py>=12.535.108
+pandas==2.3.3
+pyarrow>=14.0.0
+scikit-learn==1.7.2
+scipy
+pytest

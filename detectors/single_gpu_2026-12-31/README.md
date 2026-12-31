@@ -22,6 +22,7 @@ At the threshold it ships with, it catches 81% of training on known programs wit
   With hindsight, a threshold giving 1% false alarms on the test runs would catch 22%, and 5% would catch 52%. Those numbers can't be claimed as results, because they use the test runs to set the threshold.
 - **It depends on the program.** At that 5% setting it catches EfficientNet 98% of the time, Pythia 35% and OLMo 22%.
 - **More kinds of programs are needed**, recorded for minutes rather than seconds. Four training programs are too few to learn what training looks like in general.
+  [61 new programs](../../diverse_corpus/README.md) are ready to record.
 
 It has only learned the H200, so don't use it on other GPUs.
 

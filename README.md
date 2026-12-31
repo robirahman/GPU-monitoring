@@ -17,6 +17,7 @@ This repository has the recordings, the detectors, and the programs used to try 
   and wrongly flagged 36% of everything else ([test](docs/h200_unseen_2026-12-31/README.md)). Treat `scripts/score_recording.py` as a demo.
 - Retraining it on long H200 recordings catches 95% of training at a 1% false alarm rate for programs it knows, but only 10% for programs it doesn't
   ([retrained detector](detectors/single_gpu_2026-12-31/README.md)). Recognising unfamiliar programs is the open problem.
+- **Next step:** record [61 new programs on one H200](diverse_corpus/README.md), written to find out whether more variety fixes that. They haven't run on a GPU yet.
 
 ## Get the code without 22 GB of data
 
