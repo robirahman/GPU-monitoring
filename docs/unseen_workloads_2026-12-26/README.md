@@ -60,9 +60,9 @@ NVIDIA, unseen families, always 2,500 training windows, 6 random draws. Balanced
 
 Going from 43 to 86 families adds 4.8 points (95% interval 2.0 to 7.7), with no sign of levelling off.
 
-## Not done
+## H200 follow-up recordings
 
-Scoring on the H200 follow-up recordings: the repo holds their events and metadata, not the NVML readings.
+They are single-GPU, so the detectors above were not scored on them. The saved single-GPU detector was, [and it failed](../h200_unseen_2026-12-31/README.md).
 
 ## Reproducing
 
