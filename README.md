@@ -13,6 +13,8 @@ This repository has the recordings, the detectors, and the programs used to try 
 - On multi-server jobs from unseen workload families, the standard detector catches 33% of training windows at a 1% false alarm rate.
   A variant that also looks at the shape of the signals catches 60%, but that still has to be confirmed on new programs
   ([analysis](docs/unseen_workloads_2026-12-26/README.md), [frozen detectors](detectors/pilot_2026-12-30/README.md)).
+- The saved single-GPU detector does not work on long recordings of new programs. On H200 recordings it caught 22% of training on unseen programs
+  and wrongly flagged 36% of everything else ([test](docs/h200_unseen_2026-12-31/README.md)). Treat `scripts/score_recording.py` as a demo.
 
 ## Get the code without 22 GB of data
 

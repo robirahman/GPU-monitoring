@@ -95,7 +95,8 @@ the burst was loading, 149 ms during training).
 Raw recordings (envelopes, decimated and full-rate waveforms, polls, sensor parquet parts) stay on amodo under
 `~/campaign/sessions/<session>/<label>_<run_id>/`, about 5.6 GB per pilot session. Per-run summaries
 (manifest, validation, metrics, health intervals, alignment edges, compressed events and sensor metadata) are
-in `data/h200_followup/`.
+in `data/h200_followup/`. The NVML readings are in `nvml/`, one file per run, and
+[were scored](../docs/h200_unseen_2026-12-31/README.md) with `score_nvml.py`.
 
 ## Not verified here (needs someone at the rig)
 
