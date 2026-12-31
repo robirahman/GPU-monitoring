@@ -41,6 +41,9 @@ S3_DEST=s3://<bucket>/neuron/trn1 scripts/trainium/queue_neuron.sh  # real colle
   runtime memory columns then cover the whole host, and per-runtime fields stay in the
   `.neuron_monitor.jsonl` file.
 - In `trnT<N>`, N is the number of ranks on the whole machine.
+- `launch_smoke.sh`, run from CloudShell, starts a trn1 or inf2 machine, runs the quick check,
+  saves results to S3 and terminates the machine. It needs this branch on GitHub. AWS stopped
+  publishing new PyTorch 2.9 images after Neuron SDK 2.31, so it looks up the newest one left.
 - **Status, 2026-12-30:** tested on a simulated two-chip trn1 and with PyTorch/XLA on a
   CPU, one process. Not yet run on a Trainium1 or Inferentia2 chip.
 - The SmolVLM2 runs still need `01_train.sh` and `02_test_model.sh` from the workshop checkout.
